@@ -16,12 +16,40 @@ let embedBg = '';
 function syncEmbedBg() { try { const bg = getComputedStyle(frame.contentDocument.body).backgroundColor; if (bg && bg !== embedBg) { embedBg = bg; document.body.style.background = bg; document.documentElement.style.background = bg; viewport(); } } catch {} }
 let panelAutoKey = null; const panelGroupOpen = {}, panelExOpen = {};
 const embedView = { theme: 'light', device: 'mobile', lang: (window.RS_I18N && RS_I18N.lang) || 'vi' };
+// Mục 233: khung của màn (C().el) tính theo toạ độ cửa sổ review. Embed: C().el là iframe màn nằm TRONG prototype → rect của nó
+// theo toạ độ prototype, phải cộng vị trí iframe prototype (#preview). Thiếu bước này lớp chọn vị trí bị lệch → bấm lọt xuống
+// prototype (đổi màn) thay vì đặt bình luận.
+function cRect() {
+ const el = C().el, r = el.getBoundingClientRect();
+ if (!EMBED || el === frame) return r;
+ const f = frame.getBoundingClientRect(), fs = f.width / (frame.clientWidth || f.width || 1);
+ const left = f.left + (frame.clientLeft + r.left) * fs, top = f.top + (frame.clientTop + r.top) * fs;
+ return { left, top, width: r.width * fs, height: r.height * fs, right: left + r.width * fs, bottom: top + r.height * fs };
+}
 function C() {
  if (!EMBED) return { doc: frame.contentDocument, win: frame.contentWindow, el: frame };
  let inner = null; try { inner = frame.contentDocument && frame.contentDocument.getElementById('fr'); } catch {}
  return { doc: inner && inner.contentDocument, win: inner && inner.contentWindow, el: inner || frame };
 }
 // Máy thiết bị của prototype embed (Paave: #dev, tự co theo khung) — dùng cho nút tỷ lệ (mục 216).
+// Mục 227: bám điểm ảnh nguyên. Prototype căn giữa khung máy bằng translate(-50%) → khung rộng/cao lẻ (vd. 375) nằm ở x.5 px;
+// màn tỉ lệ 1 (Full HD) vẽ chữ/icon lệch nửa điểm ảnh → mờ (Retina không thấy). RS đo vị trí màn theo điểm ảnh thật và bớt
+// 1px rộng/cao của iframe nhúng (pxSnap; #frameBox giữ nguyên để không tự lệch .5 khi căn giữa) để phép căn giữa của
+// prototype rơi vào số nguyên. Không sửa gì trong prototype.
+var pxSnap = { dx: 0, dy: 0 }, snapTimer = 0, snapInternal = false;
+function fracPx(v) { const d = v * (window.devicePixelRatio || 1); return Math.abs(d - Math.round(d)); }
+function scheduleSnap(delay) { if (!EMBED || snapInternal) return; clearTimeout(snapTimer); snapTimer = setTimeout(() => snapEmbedPixels(10), delay || 180); }
+function snapEmbedPixels(tries) {
+ const dev = embedDev(); if (!dev || !embedReady) return;
+ // Chỉ đo khi prototype đã nhận đúng kích thước khung hiện tại (nó căn lại sau sự kiện resize) — đo sớm sẽ lật sai.
+ const fb = $('frameBox'), doc = frame.contentDocument;
+ if (doc && fb && (doc.documentElement.clientWidth !== frame.clientWidth || doc.documentElement.clientHeight !== frame.clientHeight)) { if (tries > 0) setTimeout(() => snapEmbedPixels(tries - 1), 120); return; }
+ let r; try { const t = dev.querySelector('iframe') || dev, b = t.getBoundingClientRect(), f = frame.getBoundingClientRect(); r = { x: f.left + b.left, y: f.top + b.top }; } catch { return; }
+ const fx = fracPx(r.x) > 0.25, fy = fracPx(r.y) > 0.25;
+ if (!fx && !fy) return;
+ if (fx) pxSnap.dx ^= 1; if (fy) pxSnap.dy ^= 1;
+ snapInternal = true; try { viewport(); } finally { snapInternal = false; }
+}
 function embedDev() { if (!EMBED) return null; try { return frame.contentDocument && frame.contentDocument.getElementById('dev'); } catch { return null; } }
 function manifestRow(id) { return (config.pages || []).find(p => p.manifest && p.path === id); }
 function projectPageUrl(relPath) { return new URL('project/' + relPath.replace(/^\/+/, ''), location.href).href; }
@@ -42,6 +70,7 @@ window.addEventListener('popstate', () => {
 let myEmail = '', myRole = null, viewRole = 'reviewer', identityPreview = false, pendingEmail = '';
 let records = [], page = '', status = 'open', picking = false, pending = null, width = 1440, height = 900;
 let floating = null, selectedId = null, replyTo = null;
+var boardMode = false; // mục 225: chế độ xem "Theo section" ngay trong khung review (var: viewport() đọc trước dòng này cũng được)
 function canComment() { return myRole === 'owner' || myRole === 'reviewer'; }
 function canEditComment(c) { return canComment() && c.author === myEmail; }
 async function saveCommentEdit(c, newContent, picker) {
@@ -261,7 +290,7 @@ function viewport() {
   // Mục 214: Toàn màn hình (không embed) → khung luôn rộng hết cửa sổ, panel mở thì NẰM ĐÈ lên (main không chừa chỗ), không co khung lại.
   document.body.classList.toggle('rs-fullwidth', widthMode === 'fullwidth' && !EMBED);
   // Mục 215: Toàn màn hình + 2 panel đóng → xem như web thật (ẩn header/panel, header tự hiện khi đưa chuột lên mép trên).
-  const immersive = widthMode === 'fullwidth' && !EMBED && $('pagesPanel').hidden && $('sidebar').hidden;
+  const immersive = widthMode === 'fullwidth' && !EMBED && !boardMode && $('pagesPanel').hidden && $('sidebar').hidden;
   document.body.classList.toggle('rs-immersive', immersive);
   if (!immersive) document.body.classList.remove('rs-header-peek');
   // Embed: khung lấp đầy stage (không chừa 8px) và dùng đúng màu nền của prototype → 1 vùng liền, không lộ dải nền RS.
@@ -269,6 +298,7 @@ function viewport() {
   height = Math.max(320, stage.clientHeight - (EMBED || immersive ? 0 : 8));
   // Mục 216: embed (Paave tự co #dev = min(1,(H-48)/h,(W-48)/w)) — '100%' → khung nhúng ≥ #dev + 48px để Paave vẽ 1:1, #stage cuộn.
   if (EMBED) { const dev = embedDev(); if (zoomMode === '100' && dev && dev.offsetHeight) { width = Math.max(width, dev.offsetWidth + 48); height = Math.max(height, dev.offsetHeight + 48); stage.classList.toggle('scroll-x', width > stage.clientWidth); stage.classList.toggle('scroll-y', height > stage.clientHeight); } setTimeout(updateZoomButton, 80); }
+  if (EMBED) { frame.style.width = pxSnap.dx ? 'calc(100% - 1px)' : ''; frame.style.height = pxSnap.dy ? 'calc(100% - 1px)' : ''; scheduleSnap(); }
   $('frameBox').style.cssText = `width:${width}px;height:${height}px;transform:scale(1)` + (EMBED && embedBg ? `;background:${embedBg}` : '');
  } else {
   // Zoom (mục 155): 'fit' = co vừa khoảng giữa 2 panel; '100' = đúng kích thước thật, #stage cuộn ngang nếu khung rộng hơn.
@@ -409,7 +439,7 @@ let pagesReopenBtn = null, sidebarReopenBtn = null, pagesPanelReady = false; // 
 function syncReopenButtons() {
  if (!pagesReopenBtn) pagesReopenBtn = makeReopenButton('pagesPanelReopen', 'layout', 'Hiện các trang', () => pagesPanelOpen(true));
  if (!sidebarReopenBtn) sidebarReopenBtn = makeReopenButton('sidebarReopen', 'layoutRight', 'Hiện bình luận', () => sidebar(true));
- pagesReopenBtn.hidden = !$('pagesPanel').hidden || !pagesPanelReady;
+ pagesReopenBtn.hidden = !$('pagesPanel').hidden || !pagesPanelReady || boardMode;
  sidebarReopenBtn.hidden = !$('sidebar').hidden;
 }
 // Kéo mép panel để đổi độ rộng; double-click mép → về mặc định 256px (mục 153). Độ rộng nhớ theo từng người xem (localStorage).
@@ -547,7 +577,53 @@ function showRowTip(row, lab) {
  rsTip.style.top = (r.bottom + 6) + 'px';
 }
 function hideRowTip() { if (rsTip) rsTip.style.display = 'none'; }
-function pagesPanelOpen(open) { $('pagesPanel').hidden = !open; syncPanelLayout(); }
+function pagesPanelOpen(open) { if (open && boardMode) { boardPanelWasOpen = true; return; } $('pagesPanel').hidden = !open; syncPanelLayout(); }
+// ---- Chế độ "Theo section" (mục 225) ----
+// Công tắc cố định trên header (ngay sau logo, không đổi chỗ giữa 2 chế độ). Board thay vùng xem (#stage) trong cùng khung:
+// header + panel bình luận giữ nguyên, chỉ ẩn cột Các trang (nhớ trạng thái để mở lại khi về Từng màn).
+// Thẻ là iframe HTML sống thu nhỏ (renderBoard, shell-core.js). Bấm thẻ → về Từng màn ở trang đó. URL giữ ?view=board.
+let boardPanelWasOpen = false;
+function boardCurrentPath() {
+ if (EMBED) { const r = manifestRow(embedId) || manifestRow(embedKey); return r ? r.path : embedId; }
+ return (page || '').replace(/^\//, '');
+}
+function renderBoardView() {
+ const titleOf = p => (embedView.lang === 'en' && p.titleEn) ? p.titleEn : p.title;
+ renderBoard($('boardView'), reviewPages(), {
+  scrollRoot: $('boardView'), titleOf, current: boardCurrentPath(),
+  href: p => { const u = new URL(location.href); u.searchParams.set('page', p.path); u.searchParams.delete('view'); return u.href; },
+  onOpen: p => setBoardMode(false, p.path),
+  // Mục 230: bấm 1 lần → chọn màn: khung xem (đang ẩn sau board) chuyển sang màn đó để panel Bình luận hiện đúng bình luận
+  // của màn; bấm đúp → mở màn (đã tải sẵn nên mở ngay).
+  onSelect: p => {
+   document.querySelectorAll('#boardView .board-card').forEach(a => a.classList.toggle('current', a.dataset.path === p.path));
+   if (p.path !== boardCurrentPath()) { const u = new URL(location.href); u.searchParams.set('page', p.path); history.replaceState({}, '', u); if (EMBED) embedGo(p.path); else frame.src = projectPageUrl(p.path); }
+   if (myRole && $('sidebar').hidden) sidebar(true);
+  },
+  badge: p => pageRecords(records, p).filter(c => c.status === 'open').length,
+  view: EMBED ? { theme: embedView.theme, lang: embedView.lang } : null,
+ });
+}
+function markBoardCurrent() { const cur = boardCurrentPath(); document.querySelectorAll('#boardView .board-card').forEach(a => a.classList.toggle('current', a.dataset.path === cur)); }
+function setBoardMode(on, openPath) {
+ on = !!on;
+ document.querySelectorAll('#viewMode [data-mode]').forEach(b => b.setAttribute('aria-pressed', String((b.dataset.mode === 'board') === on)));
+ const url = new URL(location.href);
+ if (on) url.searchParams.set('view', 'board'); else url.searchParams.delete('view');
+ if (on !== boardMode) {
+  boardMode = on;
+  if (on) { boardPanelWasOpen = !$('pagesPanel').hidden; $('pagesPanel').hidden = true; cancel(); }
+  else { $('pagesPanel').hidden = !boardPanelWasOpen; const bv = $('boardView'); if (bv._boardStop) bv._boardStop(); bv.replaceChildren(); }
+  document.body.classList.toggle('rs-board', on);
+  $('boardView').hidden = !on;
+  $('stage').hidden = on;
+  syncPanelLayout();
+  if (on) renderBoardView();
+ }
+ if (!on && openPath && openPath !== boardCurrentPath()) { history.replaceState({}, '', url); goToPage(openPath); try { renderPagesPanel(); } catch {} return; }
+ history.replaceState({}, '', url);
+}
+document.querySelectorAll('#viewMode [data-mode]').forEach(b => b.onclick = () => setBoardMode(b.dataset.mode === 'board'));
 $('pagesPanelClose').onclick = () => pagesPanelOpen(false);
 // Shift+A toggles the left pages panel, Shift+C toggles the right
 // comments panel — both no-ops while typing in a field, and both need a
@@ -669,7 +745,7 @@ function startPicker() {
  overlay.className='pick-surface'; overlay.setAttribute('aria-label','Bấm trên website để đặt bình luận');
  document.body.append(overlay); pickerUI = {box, dot, style, overlay};
  function targetAt(e) {
-   const bounds=C().el.getBoundingClientRect(), scale=bounds.width/C().win.innerWidth;
+   const bounds=cRect(), scale=bounds.width/C().win.innerWidth;
    const x=(e.clientX-bounds.left)/scale, y=(e.clientY-bounds.top)/scale;
    return {target:doc.elementFromPoint(x,y),clientX:x,clientY:y,preventDefault:()=>e.preventDefault(),stopImmediatePropagation:()=>e.stopImmediatePropagation()};
  }
@@ -687,7 +763,7 @@ function hoverPicker(e) {
 }
 function positionPicker() {
  if(!pickerUI?.overlay)return;
- const r=C().el.getBoundingClientRect(),stage=$('stage').getBoundingClientRect();
+ const r=cRect(),stage=$('stage').getBoundingClientRect();
  const left=Math.max(r.left,stage.left),top=Math.max(r.top,stage.top),right=Math.min(r.right,stage.right,innerWidth),bottom=Math.min(r.bottom,stage.bottom,innerHeight);
  Object.assign(pickerUI.overlay.style,{left:left+'px',top:top+'px',width:Math.max(0,right-left)+'px',height:Math.max(0,bottom-top)+'px'});
 }
@@ -727,7 +803,14 @@ async function submitComment(content, attachments) {
   pos_x:pending?.x??null,pos_y:pending?.y??null,viewport_width:width,viewport_height:height,device:EMBED?embedView.device:(width<600?'mobile':width<1000?'tablet':'desktop'),
   attachments};
  if(EMBED)payload.view_context={...embedView}; // cần cột comments.view_context (supabase/schema.sql)
- const {data,error}=await sb.from('comments').insert(payload).select('*, comment_replies(*)').single();
+ let {data,error}=await sb.from('comments').insert(payload).select('*, comment_replies(*)').single();
+ // Mục 231: DB chưa chạy supabase/view-context.sql (thiếu cột view_context) → gửi lại không kèm ngữ cảnh xem để bình luận
+ // vẫn lưu được; chỉ mất khả năng tự đổi về đúng theme/thiết bị/ngôn ngữ khi định vị bình luận.
+ if(error&&payload.view_context&&/view_context/.test(error.message||'')){
+  console.warn('[review] Thiếu cột comments.view_context — chạy supabase/view-context.sql trong Supabase SQL Editor.');
+  delete payload.view_context;
+  ({data,error}=await sb.from('comments').insert(payload).select('*, comment_replies(*)').single());
+ }
  if(error){$('hint').textContent='Không gửi được bình luận: '+error.message;return false;}
  records.push(fromRow(data));
  $('content').value=''; resizeContent(); status='open'; cancel(); sidebar(true); selectedId=data.id; render();
@@ -777,7 +860,7 @@ function anchorPoint(c){
 }
 function positionFloating(){
  if(!floating)return;
- const point=anchorPoint(floating.anchor),r=C().el.getBoundingClientRect(),scale=r.width/C().win.innerWidth;
+ const point=anchorPoint(floating.anchor),r=cRect(),scale=r.width/C().win.innerWidth;
  const x=r.left+point.x*scale,y=r.top+point.y*scale,panel=floating.panel;
  const side=$('sidebar');const limit=!side.hidden && innerWidth>800?side.getBoundingClientRect().left-12:innerWidth-12;
  const panelWidth=Math.min(360,innerWidth-24);panel.style.width=panelWidth+'px';
@@ -1010,7 +1093,7 @@ let pinRaf=0;
 function schedulePins(){if(pinRaf)return;pinRaf=requestAnimationFrame(()=>{pinRaf=0;positionPins();try{positionFloating();}catch{}});}
 function positionPins(){try{const doc=C().doc,win=C().win;doc.querySelectorAll('[data-review-pin], [data-review-draft]').forEach(pin=>{const c=pin.hasAttribute('data-review-draft')?pending:records.find(r=>r.id===pin.dataset.reviewPin);if(!c)return;let el;try{el=doc.querySelector(c.selector);}catch{}let x,y;if(el){const r=el.getBoundingClientRect();if(!r.width&&!r.height){pin.hidden=true;return;}x=r.left+r.width*c.offsetX;y=r.top+r.height*c.offsetY;}else{x=c.x*doc.documentElement.scrollWidth-win.scrollX;y=c.y*doc.documentElement.scrollHeight-win.scrollY;}pin.hidden=x<0||y<0||x>win.innerWidth||y>win.innerHeight;const half=pin.offsetWidth/2||14;pin.style.left=`${x-half+win.scrollX}px`;pin.style.top=`${y-half+win.scrollY}px`;});}catch{}}
 function installContent(){try{const doc=C().doc;try{const sb=doc.createElement('style');sb.textContent='html{scrollbar-width:none;-ms-overflow-style:none}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}';(doc.head||doc.documentElement).appendChild(sb);}catch{}doc.addEventListener('click',select,true);doc.addEventListener('pointermove',hoverPicker,true);doc.addEventListener('pointerleave',hideHover);doc.addEventListener('scroll',hideHover,true);doc.addEventListener('scroll',schedulePins,{capture:true,passive:true});try{C().win.addEventListener('resize',schedulePins);}catch{}doc.addEventListener('keydown',e=>{if(e.key==='Escape')cancel();});render();}catch(error){reportPreviewError(error);}}
-frame.addEventListener('load',()=>{cancel();if(EMBED){embedReady=false;return;}try{page=getPage();}catch{}installContent();});
+frame.addEventListener('load',()=>{cancel();if(EMBED){embedReady=false;return;}try{page=getPage();}catch{}installContent();if(boardMode)markBoardCurrent();});
 setInterval(()=>{try{const next=getPage();if(next!==page){page=next;cancel();render();}positionPins();positionPicker();positionFloating();}catch{}},80);
 
 // ---- Cầu nối với prototype (postMessage) ----
@@ -1020,6 +1103,7 @@ function setEmbedView(v) {
  if (Object.keys(msg).length > 1) { try { frame.contentWindow.postMessage(msg, '*'); } catch {} }
  if (window.RS_I18N) RS_I18N.setLang(embedView.lang);
  syncEmbedControls();
+ if (boardMode && (msg.theme || msg.lang)) renderBoardView();
 }
 function syncEmbedControls() {
  const t = $('evTheme'); if (t) t.checked = embedView.theme === 'dark';
@@ -1052,6 +1136,7 @@ if (EMBED) {
     if (m && m.contract === 1 && Array.isArray(m.pages)) {
      config.pages = m.pages.map(p => ({ path: p.id, title: p.title, titleEn: p.titleEn, group: p.group, kind: p.kind, parent: p.parent, screen: p.screen, manifest: true }));
      config.aliases = m.aliases || {};
+     if (boardMode) renderBoardView(); // vào thẳng ?view=board: vẽ lại theo manifest sống
     }
    } catch {}
    embedView.device = widthMode === 768 ? 'tablet' : 'mobile';
@@ -1061,12 +1146,14 @@ if (EMBED) {
   if (!d.ready) { embedReady = false; return; }
   const row = manifestRow(d.id);
   embedId = d.id; embedKey = (row && row.kind === 'edge') ? d.id : (d.screen || d.id);
-  embedReady = true; setTimeout(updateZoomButton, 120); page = '/' + embedKey;
+  embedReady = true; setTimeout(updateZoomButton, 120); page = '/' + embedKey; scheduleSnap(150);
+  if (boardMode) markBoardCurrent();
   syncEmbedBg(); cancel(); installContent();
  });
 }
 frame.src = EMBED ? embedEntryUrl(initialPage) : (initialPage ? projectPageUrl(initialPage) : config.entry);
 viewport();
+if (params.get('view') === 'board') setBoardMode(true);
 if(location.protocol==='file:')reportPreviewError(new Error('Local file cannot provide same-origin iframe access'));
 // Lượt truy cập (mục 166): ghi 1 lượt / phiên trình duyệt / dự án vào Supabase (bảng project_visits).
 // Không ghi khi: chạy local (app, localhost, file), xem thử ?preview=, owner đã đăng nhập, hoặc trình duyệt

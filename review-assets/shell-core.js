@@ -212,3 +212,225 @@ function emptyState(o = {}) {
   }
   return box;
 }
+
+// ---- Board "Theo section" (mục 222/225) — dùng chung cho index.html (chế độ xem trong khung review) và pages.html ----
+// Mỗi section (pages[].group; dự án nhiều file = thư mục) 1 nhóm thẻ; mỗi thẻ là iframe HTML sống thu nhỏ (không dùng
+// ảnh chụp → không vỡ/mờ), chỉ tải khi cuộn tới, tối đa 3 iframe tải cùng lúc. Prototype embed: chờ review:page ready
+// rồi cắt đúng vùng màn (#dev iframe), bỏ khung máy.
+// opts: { scrollRoot, titleOf(p), href(p), onOpen(p, event), badge(p) → số|0, current: path, view: {theme,lang} }
+const BOARD_SIZE = { mobile: [390, 844], tablet: [820, 1180], desktop: [1440, 900] };
+const BOARD_CARD_W = { mobile: 220, tablet: 300, desktop: 360 };
+function boardDevice() {
+ const d = Array.isArray(config.devices) ? config.devices : [];
+ if (config.embed) return d.includes('mobile') || !d.includes('tablet') ? 'mobile' : 'tablet';
+ if (!d.length || d.includes('desktop') || d.includes('fullwidth')) return 'desktop';
+ return d.includes('tablet') ? 'tablet' : 'mobile';
+}
+function boardSectionOf(p) {
+ if (p.group) return p.group;
+ const parts = String(p.path).split('/');
+ return parts.length > 1 ? parts.slice(0, -1).join(' / ') : 'Trang';
+}
+const BOARD_ZOOM = typeof CSS !== 'undefined' && !!CSS.supports && CSS.supports('zoom', '0.5');
+function boardRadiusKey(device) { return 'rs-board-radius:' + location.pathname.replace(/[^/]*$/, '') + device; }
+function boardRadiusRatio(device) {
+ try { const t = localStorage.getItem(boardRadiusKey(device)), v = parseFloat(t); if (t !== null && v >= 0 && v < 0.5) return v; } catch {}
+ return device === 'mobile' ? 28 / 375 : 0;
+}
+function boardAspect(device) {
+ try { const v = parseFloat(localStorage.getItem(boardRadiusKey(device) + ':aspect')); if (v > 0.2 && v < 3) return v; } catch {}
+ return device === 'mobile' ? 375 / 812 : 0;
+}
+// Đặt tỉ lệ thẻ cho cả board; trả true nếu vừa đổi (thẻ đổi cao → cần đo/cắt lại).
+function setBoardAspect(container, device, aspect) {
+ if (!(aspect > 0.2 && aspect < 3)) return false;
+ const v = aspect.toFixed(4), cur = container.style.getPropertyValue('--thumb-ratio').trim();
+ try { localStorage.setItem(boardRadiusKey(device) + ':aspect', v); } catch {}
+ if (cur === v) return false;
+ container.style.setProperty('--thumb-ratio', v);
+ return true;
+}
+function setBoardRadius(container, device, ratio) {
+ if (!(ratio >= 0 && ratio < 0.5)) return;
+ if (ratio) container.style.setProperty('--thumb-radius', (ratio * BOARD_CARD_W[device]).toFixed(1) + 'px');
+ else container.style.removeProperty('--thumb-radius'); // màn không bo góc → thẻ bo 6px như thẻ thường
+ try { localStorage.setItem(boardRadiusKey(device), ratio.toFixed(4)); } catch {}
+}
+let boardRowSeq = 0;
+function boardCollapseKey() { return 'rs-board-collapsed:' + location.pathname.replace(/[^/]*$/, ''); }
+function boardCollapsed() { try { const v = JSON.parse(localStorage.getItem(boardCollapseKey()) || '[]'); return Array.isArray(v) ? v : []; } catch { return []; } }
+function boardSetCollapsed(name, collapsed) {
+ const list = boardCollapsed().filter(x => x !== name);
+ if (collapsed) list.push(name);
+ try { localStorage.setItem(boardCollapseKey(), JSON.stringify(list)); } catch {}
+}
+function renderBoard(container, pages, opts) {
+ opts = opts || {};
+ if (container._boardStop) container._boardStop();
+ container.replaceChildren();
+ if (!pages.length) { container.append(node('p', 'Chưa có trang nào được import.', 'empty board-empty')); return; }
+ const device = boardDevice(), [vw, vh] = BOARD_SIZE[device];
+ container.style.setProperty('--card-w', BOARD_CARD_W[device] + 'px');
+ container.style.setProperty('--thumb-ratio', vw + ' / ' + vh);
+ // Mục 228: góc bo thẻ đặt chung cho cả board (biến --thumb-radius) ngay từ lúc đang tải, theo tỉ lệ đã đo lần trước
+ // (lưu localStorage), chưa có thì ước theo khung mobile phổ biến (bo 28/375) → thẻ đang tải và đã tải bo bằng nhau.
+ container.style.removeProperty('--thumb-radius');
+ if (config.embed) {
+  const q = boardRadiusRatio(device); if (q) container.style.setProperty('--thumb-radius', (q * BOARD_CARD_W[device]).toFixed(1) + 'px');
+  const ar = boardAspect(device); if (ar) container.style.setProperty('--thumb-ratio', ar.toFixed(4));
+ }
+ const titleOf = opts.titleOf || (p => p.title);
+ let queue = [], running = 0, stopped = false;
+ const MAX = 3;
+ const observer = new IntersectionObserver(entries => entries.forEach(e => {
+  if (!e.isIntersecting) return;
+  observer.unobserve(e.target); queue.push(e.target); pump();
+ }), { root: opts.scrollRoot || null, rootMargin: '300px 0px' });
+ const listeners = new Set();
+ // Khoá cuộn: prototype trong thẻ có thể gọi scrollIntoView (lan ra khung cha) → board tự nhảy. Chỉ chấp nhận cuộn
+ // khi người dùng vừa thao tác (lăn chuột, chạm, phím, bấm/kéo thanh cuộn); cuộn khác bị trả về vị trí cũ.
+ const sc = opts.scrollRoot || document.scrollingElement, evTarget = opts.scrollRoot || window;
+ let lastTop = sc.scrollTop, lastLeft = sc.scrollLeft, userAt = 0;
+ const markUser = () => { userAt = Date.now(); };
+ const onScroll = () => {
+  if (Date.now() - userAt < 800) { lastTop = sc.scrollTop; lastLeft = sc.scrollLeft; return; }
+  if (sc.scrollTop !== lastTop || sc.scrollLeft !== lastLeft) { sc.scrollTop = lastTop; sc.scrollLeft = lastLeft; }
+ };
+ const userEvents = ['wheel', 'touchstart', 'touchmove', 'keydown', 'pointerdown'];
+ userEvents.forEach(t => window.addEventListener(t, markUser, { capture: true, passive: true }));
+ evTarget.addEventListener('scroll', onScroll, { passive: true });
+ container._boardStop = () => { stopped = true; observer.disconnect(); queue = []; listeners.forEach(fn => window.removeEventListener('message', fn)); listeners.clear(); userEvents.forEach(t => window.removeEventListener(t, markUser, { capture: true })); evTarget.removeEventListener('scroll', onScroll); };
+ function pump() { while (!stopped && running < MAX && queue.length) { running++; load(queue.shift(), () => { running = Math.max(0, running - 1); pump(); }); } }
+ function load(thumb, done) {
+  const p = thumb._page, embed = !!(config.embed && p.manifest), pad = embed ? 96 : 0, fw = vw + pad, fh = vh + pad;
+  const f = document.createElement('iframe');
+  f.className = 'board-frame'; f.tabIndex = -1; f.inert = true; // không nhận focus (màn tự focus ô nhập sẽ cuộn board) f.setAttribute('aria-hidden', 'true'); f.title = '';
+  f.style.width = fw + 'px'; f.style.height = fh + 'px';
+  let finished = false, sentView = false;
+  // Mục 228: co bằng CSS zoom (trình duyệt dựng lại đúng cỡ → chữ, icon, lớp backdrop-filter như tab bar vẫn nét); không
+  // hỗ trợ zoom thì mới dùng transform scale. Kích thước thẻ lấy theo border-box (thẻ không có border, viền là box-shadow) và
+  // phủ tràn 1px mỗi cạnh để mép màn (khử răng cưa, nền khung prototype) không lộ thành vòng viền.
+  const fit = r => {
+   const tw = thumb.offsetWidth, th = thumb.offsetHeight;
+   r = r || { left: (fw - vw) / 2, top: (fh - vh) / 2, width: vw, height: vh };
+   const s = Math.max((tw + 2) / r.width, (th + 2) / r.height);
+   const ox = -r.left * s - (r.width * s - tw) / 2, oy = -r.top * s - 1;
+   if (BOARD_ZOOM) { f.style.transform = ''; f.style.zoom = s; f.style.left = ox / s + 'px'; f.style.top = oy / s + 'px'; }
+   else f.style.transform = 'translate(' + ox + 'px,' + oy + 'px) scale(' + s + ')';
+   return s;
+  };
+  // Góc bo của màn (mục 226): lấy góc bo lớn nhất của vùng màn và khung máy (#dev), quy ra px đang vẽ rồi nhân tỉ lệ thẻ
+  // → thẻ bo đúng bằng góc màn HTML, không lộ góc.
+  const radiusOf = els => {
+   let best = 0;
+   for (const el of els) {
+    if (!el) continue;
+    try {
+     const cs = el.ownerDocument.defaultView.getComputedStyle(el), px = parseFloat(cs.borderTopLeftRadius) || 0;
+     const k = el.offsetWidth ? el.getBoundingClientRect().width / el.offsetWidth : 1;
+     best = Math.max(best, px * k);
+    } catch {}
+   }
+   return best;
+  };
+  const finish = () => {
+   if (finished) return; finished = true;
+   window.removeEventListener('message', onMsg); listeners.delete(onMsg);
+   if (embed) {
+    // Đổi tỉ lệ có thể làm khung nhúng đổi cỡ 1px → prototype căn lại #dev; đo lại vài lần tới khi vị trí đứng yên.
+    let prev = '';
+    const crop = n => {
+     if (stopped) return;
+     try {
+      const doc = f.contentDocument, dev = doc && doc.getElementById('dev'), t = dev && (dev.querySelector('iframe') || dev);
+      const r = t && t.getBoundingClientRect();
+      if (r && r.width > 40 && r.height > 40) {
+       const key = [r.left, r.top, r.width, r.height, thumb.offsetWidth, thumb.offsetHeight].map(v => v.toFixed(2)).join();
+       if (key === prev) return;
+       prev = key;
+       // Mục 230: thẻ lấy đúng tỉ lệ màn thật (vd. 375×812) thay vì khung chuẩn 390×844 → không cắt mép dưới (home indicator).
+       if (setBoardAspect(container, device, r.width / r.height) && n > 0) { prev = ''; setTimeout(() => crop(n - 1), 60); return; }
+       const s = fit({ left: r.left, top: r.top, width: r.width, height: r.height });
+       setBoardRadius(container, device, radiusOf([t, dev]) * s / thumb.offsetWidth);
+      }
+     } catch {}
+     if (n > 0) setTimeout(() => crop(n - 1), 250);
+    };
+    crop(3);
+   }
+   thumb.classList.remove('loading');
+   done();
+  };
+  const onMsg = e => {
+   const d = e.data;
+   if (e.source !== f.contentWindow || !d || d.type !== 'review:page' || !d.ready) return;
+   // Theme/ngôn ngữ đang xem trong RS → gửi cho thẻ, chờ màn dựng lại (ready lần nữa) rồi mới cắt.
+   if (opts.view && !sentView) { sentView = true; try { f.contentWindow.postMessage({ type: 'review:view', ...opts.view }, '*'); } catch {} setTimeout(finish, 1500); return; }
+   setTimeout(finish, 200);
+  };
+  if (embed) { window.addEventListener('message', onMsg); listeners.add(onMsg); }
+  f.onload = () => { if (!embed) setTimeout(finish, 300); };
+  setTimeout(finish, embed ? 10000 : 6000);
+  fit();
+  f.src = embed
+   ? new URL(config.entry, location.href).href.split('#')[0] + '#' + encodeURIComponent(p.path)
+   : new URL('project/' + String(p.path).replace(/^\/+/, ''), location.href).href;
+  thumb.append(f);
+ }
+ const groups = [];
+ pages.forEach(p => { const g = boardSectionOf(p); if (!groups.includes(g)) groups.push(g); });
+ for (const g of groups) {
+  const members = pages.filter(p => boardSectionOf(p) === g);
+  const ordered = [...members.filter(p => p.kind !== 'edge'), ...members.filter(p => p.kind === 'edge')];
+  const sec = node('section', undefined, 'board-section');
+  // Mục 229: tiêu đề section là nút thu gọn/mở rộng (chevron lên = đang mở, xuống = đã thu); trạng thái nhớ theo dự án.
+  const head = node('h2', undefined, 'board-head');
+  const tog = document.createElement('button');
+  tog.type = 'button'; tog.className = 'board-toggle';
+  const rowId = 'board-row-' + (++boardRowSeq);
+  tog.setAttribute('aria-controls', rowId);
+  tog.append(node('span', g, 'board-head-title'), node('span', ordered.length + ' màn', 'board-head-count'), typeof iconEl === 'function' ? iconEl('chevronDown') : node('span'));
+  head.append(tog);
+  const row = node('div', undefined, 'board-row');
+  row.id = rowId;
+  const setOpen = open => {
+   tog.setAttribute('aria-expanded', String(open)); row.hidden = !open; sec.classList.toggle('collapsed', !open);
+   tog.title = open ? 'Thu gọn section' : 'Mở rộng section';
+  };
+  setOpen(!boardCollapsed().includes(g));
+  tog.onclick = () => { const open = row.hidden; setOpen(open); boardSetCollapsed(g, !open); };
+  for (const p of ordered) {
+   const a = document.createElement('a');
+   a.className = 'board-card' + (p.kind === 'edge' ? ' edge' : '') + (opts.current && opts.current === p.path ? ' current' : '');
+   a.href = opts.href ? opts.href(p) : '#';
+   a.dataset.path = p.path;
+   a.title = titleOf(p);
+   // Mục 230: có onSelect (board trong khung review) → bấm 1 lần = chọn màn (xem bình luận), bấm đúp = mở màn; Enter
+   // (click từ bàn phím, detail 0) = mở. Không có onSelect (trang Các trang) → bấm là mở như cũ.
+   if (opts.onOpen) a.onclick = e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+    e.preventDefault();
+    if (!opts.onSelect || e.detail === 0) { opts.onOpen(p, e); return; }
+    if (e.detail === 1) opts.onSelect(p, e);
+   };
+   if (opts.onOpen && opts.onSelect) {
+    a.ondblclick = e => { e.preventDefault(); opts.onOpen(p, e); };
+    a.title = titleOf(p) + ' — bấm để xem bình luận, bấm đúp để mở màn';
+   }
+   const thumb = node('div', undefined, 'board-thumb loading');
+   thumb._page = p;
+   const meta = node('div', undefined, 'board-meta');
+   const name = node('span', undefined, 'board-title');
+   if (p.kind === 'edge') name.append(node('span', 'Ngoại lệ', 'board-edge-tag'));
+   name.append(document.createTextNode(titleOf(p)));
+   meta.append(name);
+   const n = opts.badge ? opts.badge(p) : 0;
+   if (n) { const b = node('span', String(n), 'board-badge'); b.title = n + ' bình luận đang sửa'; meta.append(b); }
+   a.append(thumb, meta);
+   row.append(a);
+   observer.observe(thumb);
+  }
+  sec.append(head, row);
+  container.append(sec);
+ }
+}

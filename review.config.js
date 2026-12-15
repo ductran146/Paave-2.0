@@ -10,21 +10,24 @@ window.REVIEW_CONFIG = {
       "title": "Trang chủ",
       "titleEn": "Home",
       "group": "Trang chủ",
-      "manifest": true
+      "manifest": true,
+      "shot": "review-shots/home.png"
     },
     {
       "path": "search",
       "title": "Tìm kiếm",
       "titleEn": "Search",
       "group": "Trang chủ",
-      "manifest": true
+      "manifest": true,
+      "shot": "review-shots/search.png"
     },
     {
       "path": "services",
       "title": "Tuỳ chỉnh dịch vụ nhanh",
       "titleEn": "Customize quick services",
       "group": "Trang chủ",
-      "manifest": true
+      "manifest": true,
+      "shot": "review-shots/services.png"
     },
     {
       "path": "edge:search-no-result",
@@ -33,7 +36,8 @@ window.REVIEW_CONFIG = {
       "group": "Trang chủ",
       "kind": "edge",
       "parent": "search",
-      "manifest": true
+      "manifest": true,
+      "shot": "review-shots/edge_search-no-result.png"
     },
     {
       "path": "edge:search-no-recent",
@@ -42,7 +46,8 @@ window.REVIEW_CONFIG = {
       "group": "Trang chủ",
       "kind": "edge",
       "parent": "search",
-      "manifest": true
+      "manifest": true,
+      "shot": "review-shots/edge_search-no-recent.png"
     },
     {
       "path": "edge:services-empty",
@@ -51,14 +56,16 @@ window.REVIEW_CONFIG = {
       "group": "Trang chủ",
       "kind": "edge",
       "parent": "services",
-      "manifest": true
+      "manifest": true,
+      "shot": "review-shots/edge_services-empty.png"
     },
     {
       "path": "market",
       "title": "Thị trường",
       "titleEn": "Market",
       "group": "Thị trường",
-      "manifest": true
+      "manifest": true,
+      "shot": "review-shots/market.png"
     },
     {
       "path": "stock-detail",
@@ -66,7 +73,8 @@ window.REVIEW_CONFIG = {
       "titleEn": "Stock details",
       "group": "Thị trường",
       "screen": "stock-agr",
-      "manifest": true
+      "manifest": true,
+      "shot": "review-shots/stock-detail.png"
     },
     {
       "path": "index-detail",
@@ -74,7 +82,8 @@ window.REVIEW_CONFIG = {
       "titleEn": "Index details",
       "group": "Thị trường",
       "screen": "idx-vn30",
-      "manifest": true
+      "manifest": true,
+      "shot": "review-shots/index-detail.png"
     },
     {
       "path": "theme-detail",
@@ -82,7 +91,8 @@ window.REVIEW_CONFIG = {
       "titleEn": "Sector themes",
       "group": "Thị trường",
       "screen": "theme-automobiles",
-      "manifest": true
+      "manifest": true,
+      "shot": "review-shots/theme-detail.png"
     },
     {
       "path": "edge:market-suggest-none",
@@ -91,7 +101,8 @@ window.REVIEW_CONFIG = {
       "group": "Thị trường",
       "kind": "edge",
       "parent": "market",
-      "manifest": true
+      "manifest": true,
+      "shot": "review-shots/edge_market-suggest-none.png"
     },
     {
       "path": "edge:events-empty",
@@ -100,21 +111,24 @@ window.REVIEW_CONFIG = {
       "group": "Thị trường",
       "kind": "edge",
       "parent": "stock-detail",
-      "manifest": true
+      "manifest": true,
+      "shot": "review-shots/edge_events-empty.png"
     },
     {
       "path": "trade",
       "title": "Giao dịch, đặt lệnh",
       "titleEn": "Trade, place order",
       "group": "Giao dịch",
-      "manifest": true
+      "manifest": true,
+      "shot": "review-shots/trade.png"
     },
     {
       "path": "orderbook",
       "title": "Sổ lệnh",
       "titleEn": "Order book",
       "group": "Giao dịch",
-      "manifest": true
+      "manifest": true,
+      "shot": "review-shots/orderbook.png"
     },
     {
       "path": "order-detail",
@@ -122,7 +136,8 @@ window.REVIEW_CONFIG = {
       "titleEn": "Order details",
       "group": "Giao dịch",
       "screen": "order-ld-290001",
-      "manifest": true
+      "manifest": true,
+      "shot": "review-shots/order-detail.png"
     },
     {
       "path": "order-modify",
@@ -130,7 +145,8 @@ window.REVIEW_CONFIG = {
       "titleEn": "Modify order",
       "group": "Giao dịch",
       "screen": "modify-ld-290001",
-      "manifest": true
+      "manifest": true,
+      "shot": "review-shots/order-modify.png"
     },
     {
       "path": "edge:orderbook-empty",
@@ -139,7 +155,8 @@ window.REVIEW_CONFIG = {
       "group": "Giao dịch",
       "kind": "edge",
       "parent": "orderbook",
-      "manifest": true
+      "manifest": true,
+      "shot": "review-shots/edge_orderbook-empty.png"
     },
     {
       "path": "edge:orderbook-search-none",
@@ -148,7 +165,8 @@ window.REVIEW_CONFIG = {
       "group": "Giao dịch",
       "kind": "edge",
       "parent": "orderbook",
-      "manifest": true
+      "manifest": true,
+      "shot": "review-shots/edge_orderbook-search-none.png"
     },
     {
       "path": "edge:orderhist-empty",
@@ -157,80 +175,92 @@ window.REVIEW_CONFIG = {
       "group": "Giao dịch",
       "kind": "edge",
       "parent": "orderbook",
-      "manifest": true
+      "manifest": true,
+      "shot": "review-shots/edge_orderhist-empty.png"
     },
     {
       "path": "club",
       "title": "Câu lạc bộ",
       "titleEn": "Club",
       "group": "Câu lạc bộ",
-      "manifest": true
+      "manifest": true,
+      "shot": "review-shots/club.png"
     },
     {
       "path": "post-detail",
       "title": "Chi tiết bài đăng",
       "titleEn": "Post details",
       "group": "Câu lạc bộ",
-      "manifest": true
+      "manifest": true,
+      "shot": "review-shots/post-detail.png"
     },
     {
       "path": "chat",
       "title": "Paave AI",
       "titleEn": "Paave AI",
       "group": "Câu lạc bộ",
-      "manifest": true
+      "manifest": true,
+      "shot": "review-shots/chat.png"
     },
     {
       "path": "asset",
       "title": "Tài sản",
       "titleEn": "Assets",
       "group": "Tài sản",
-      "manifest": true
+      "manifest": true,
+      "shot": "review-shots/asset.png"
     },
     {
       "path": "more",
       "title": "Thêm",
       "titleEn": "More",
       "group": "Tài sản",
-      "manifest": true
+      "manifest": true,
+      "shot": "review-shots/more.png"
     },
     {
       "path": "profile",
       "title": "Hồ sơ",
       "titleEn": "Profile",
       "group": "Tài sản",
-      "manifest": true
+      "manifest": true,
+      "shot": "review-shots/profile.png"
     },
     {
       "path": "security",
       "title": "Xác thực hai bước",
       "titleEn": "Two-factor authentication",
       "group": "Tài sản",
-      "manifest": true
+      "manifest": true,
+      "shot": "review-shots/security.png"
     },
     {
       "path": "community",
       "title": "Cộng đồng",
       "titleEn": "Community",
       "group": "Tài sản",
-      "manifest": true
+      "manifest": true,
+      "shot": "review-shots/community.png"
     },
     {
       "path": "app-settings",
       "title": "Cài đặt ứng dụng",
       "titleEn": "App settings",
       "group": "Tài sản",
-      "manifest": true
+      "manifest": true,
+      "shot": "review-shots/app-settings.png"
     },
     {
       "path": "account-manage",
       "title": "Quản lý tài khoản",
       "titleEn": "Account management",
       "group": "Tài sản",
-      "manifest": true
+      "manifest": true,
+      "shot": "review-shots/account-manage.png"
     }
   ],
   "devices": [
+    "tablet",
     "mobile"
   ],
   "reviewerEmails": [],
@@ -300,5 +330,6 @@ window.REVIEW_CONFIG = {
     "modify-ld-290002": "order-modify",
     "modify-ld-290004": "order-modify",
     "modify-ld-290006": "order-modify"
-  }
+  },
+  "shotsVersion": "20261215T031142"
 };

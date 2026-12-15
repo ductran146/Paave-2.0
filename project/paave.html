@@ -4205,7 +4205,7 @@ html[data-theme="dark"] { color-scheme: dark; }
   .nav a:hover { background: var(--ds-ui-state-layer-on-bright-hovered); }
   .nav a[aria-current="page"] { background: var(--ds-gradient-primary-button); color: #fff; }
   .stage { position: relative; min-height: 0; overflow: hidden; }
-  .dev { position: absolute; left: 50%; top: 50%; width: 375px; height: 812px; border-radius: 28px; overflow: hidden; background: var(--ds-ui-background-surface); box-shadow: var(--ds-shadow-soft-shadow); transform-origin: center; }
+  .dev { position: absolute; left: 0; top: 0; width: 375px; height: 812px; border-radius: 28px; overflow: hidden; background: var(--ds-ui-background-surface); box-shadow: var(--ds-shadow-soft-shadow); }  /* vị trí, tỉ lệ (zoom) do fit() tính và làm tròn theo điểm ảnh thật, tránh rơi vào nửa pixel gây mờ trên màn dpr 1 */
   .dev[data-d="tablet"] { width: 768px; height: 1068px; }
   .dev iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: var(--ds-ui-background-surface); }
   /* thanh trạng thái iOS lấy từ DS (375×44): nửa trái (giờ) ghim trái, nửa phải (sóng, pin) ghim phải để không giãn hình trên tablet */
@@ -7148,7 +7148,16 @@ window.__paaveGo = function (id, q, hash) { if (!__SC[id]) return; if (window.__
   function fit() {
     var r = stage.getBoundingClientRect(), w = dev.offsetWidth, h = dev.offsetHeight;
     var s = Math.min(1, (r.height - (window.__EMB ? 48 : 112)) / h, (r.width - 48) / w);
-    dev.style.transform = 'translate(-50%, calc(-50% + ' + (window.__EMB ? 0 : 32) + 'px)) scale(' + s + ')';
+    // căn giữa bằng toạ độ đã làm tròn theo điểm ảnh thiết bị: translate(-50%) với khung 375px rơi vào x.5 → mờ trên màn Full HD
+    var k = window.devicePixelRatio || 1, off = window.__EMB ? 0 : 32;
+    // co bằng CSS zoom thay transform scale: trình duyệt dựng lại màn đúng cỡ nên chữ, icon và lớp backdrop-filter (tab bar)
+    // vẫn nét; scale thì vẽ lớp đó ở tỉ lệ 1 rồi co ảnh → mờ. Làm tròn tỉ lệ để bề ngang màn ra số nguyên điểm ảnh thật
+    // (bên trong vẫn đúng w px CSS, không bị hụt 1px làm xô bố cục).
+    if (s < 1) s = Math.floor(s * w * k) / (w * k);
+    var x = Math.round((r.left + (r.width - w * s) / 2) * k) / k - r.left;
+    var y = Math.round((r.top + (r.height - h * s) / 2 + off) * k) / k - r.top;
+    dev.style.transform = ''; dev.style.zoom = s; // zoom nhân cả left/top → chia lại cho s
+    dev.style.left = x / s + 'px'; dev.style.top = y / s + 'px';
   }
   addEventListener('resize', fit); fit();
   if (window.__startEdge) showEdge(window.__startEdge); else show(location.hash.slice(1) || 'home');

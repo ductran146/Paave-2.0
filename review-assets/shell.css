@@ -400,3 +400,79 @@ body.rs-immersive #pagesPanelReopen,body.rs-immersive #sidebarReopen{display:non
 .ev-switch input:focus-visible{box-shadow:0 0 0 3px rgba(47,85,231,.25)}
 /* Mục 220: nhãn "Chế độ tối" đứng trước, công tắc sau */
 .ev-switch{flex-direction:row-reverse}
+/* Mục 222: trang Các trang — chế độ Theo section (board kiểu Zeplin) */
+.pages-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+main.screen-page .pages-heading .panel-caption{padding:0;margin:4px 0 0}
+.pages-view-toggle{display:inline-flex;gap:2px;padding:3px;background:#fff;border:1px solid #dce0e9;border-radius:10px}
+.pages-view-toggle button{display:inline-flex;align-items:center;gap:6px;height:30px;border:0;border-radius:7px;padding:0 12px;background:none;color:#687186;font-size:13px}
+.pages-view-toggle button:hover{background:#f3f5fa}
+.pages-view-toggle button[aria-pressed=true]{background:#eef2ff;color:#3155df;font-weight:600}
+.pages-view-toggle .icon{display:inline-flex}
+main.screen-page:has(#pagesBoard:not([hidden])){max-width:none}
+.pages-board{margin-top:24px;display:flex;flex-direction:column;gap:40px}
+.board-section{min-width:0}
+.board-head{display:flex;align-items:baseline;gap:10px;margin-bottom:16px}
+.board-head h2{font-size:20px;font-weight:500;margin:0;color:#202637}
+.board-head-count{font-size:12px;color:#687186}
+.board-row{display:grid;grid-template-columns:repeat(auto-fill,var(--card-w,220px));gap:28px 32px}
+.board-card{display:flex;flex-direction:column;gap:10px;text-decoration:none;color:inherit;min-width:0}
+.board-thumb{position:relative;width:var(--card-w,220px);aspect-ratio:var(--thumb-ratio,390/844);background:#fff;border:0;box-shadow:0 0 0 1px #dce0e9;border-radius:var(--thumb-radius,6px);overflow:hidden;transition:box-shadow .15s}
+.board-card:hover .board-thumb{box-shadow:0 0 0 1.5px #3155df,0 6px 18px #2026371a}
+.board-card:focus-visible{outline:none}
+.board-card:focus-visible .board-thumb{outline:3px solid #8d9fff;outline-offset:2px}
+.board-thumb img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center}
+.board-thumb iframe.board-frame{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none;border:0;max-width:none;display:block}
+.board-thumb.loading::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#f3f5fa 30%,#e8ebf2 50%,#f3f5fa 70%);background-size:200% 100%;animation:board-shimmer 1.2s linear infinite}
+@keyframes board-shimmer{from{background-position:100% 0}to{background-position:-100% 0}}
+@media (prefers-reduced-motion:reduce){.board-thumb.loading::after{animation:none}}
+.board-meta{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;min-width:0}
+.board-title{font-size:14px;color:#202637;line-height:1.4;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.board-card:hover .board-title{color:#3155df}
+.board-edge-tag{display:inline-block;font-size:11px;font-weight:600;color:#d1342b;background:#fdf1f0;border-radius:4px;padding:1px 6px;margin-right:6px;vertical-align:1px}
+.board-badge{flex-shrink:0;min-width:22px;height:22px;padding:0 7px;border-radius:999px;background:#fff4e0;color:#b45309;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.board-empty{background:#fff;border:1px solid #dce0e9;border-radius:12px}
+@media(max-width:600px){.board-row{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:20px 16px}.board-thumb{width:100%}}
+/* Mục 224: nút mở board "Theo section" trên panel Các trang của màn review */
+.pages-side-panel .panel-head{gap:4px}
+#pagesPanel .panel-head h1{margin-right:auto}
+.panel-head-link{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:8px;color:#687186;text-decoration:none}
+.panel-head-link:hover{background:#f3f5fa;color:#3155df}
+.panel-head-link:focus-visible{outline:3px solid #8d9fff;outline-offset:2px}
+/* Mục 225: công tắc chế độ xem cố định trên header (ngay sau logo) + board trong khung review */
+.view-mode{display:inline-flex;gap:2px;padding:3px;background:#f3f5fa;border-radius:10px;flex-shrink:0}
+.view-mode button{width:34px;height:30px;padding:0;border:0;border-radius:7px;background:none;color:#687186;display:inline-flex;align-items:center;justify-content:center}
+.view-mode button:hover{background:#e9ecf3;color:#202637}
+.view-mode button[aria-pressed=true]{background:#fff;color:#3155df;box-shadow:0 1px 2px #2026371f}
+.view-mode .icon{display:inline-flex}
+.board-in-viewer{margin:0;height:calc(100vh - var(--rs-header-h,76px) - 40px);overflow:auto;padding:4px 8px 40px}
+.board-in-viewer[hidden],#stage[hidden]{display:none!important}
+body.rs-board .devices{visibility:hidden}
+.board-card.current .board-thumb{box-shadow:0 0 0 2px #3155df}
+.board-card.current .board-title{color:#3155df;font-weight:600}
+.board-thumb{overflow:clip}
+/* Mục 226: công tắc chế độ xem nhỏ lại; thẻ màn thiết bị bo theo góc màn thật (radius do JS đặt), không viền lộ góc */
+.view-mode{padding:2px;border-radius:8px;gap:2px}
+.view-mode button{width:28px;height:26px;border-radius:6px}
+.view-mode .icon svg{width:16px;height:16px}
+/* Mục 228: thẻ không dùng border (viền = box-shadow) để kích thước không đổi lúc tải; góc bo theo --thumb-radius do JS đặt */
+.view-mode .icon{width:16px;height:16px}
+/* Mục 229: tiêu đề section đậm + chevron thu gọn/mở rộng; divider giữa các section */
+.pages-board{gap:0}
+.board-section{padding:24px 0}
+.board-section:first-child{padding-top:0}
+.board-section+.board-section{border-top:1px solid #e3e6ee}
+.board-section.collapsed{padding-bottom:20px}
+.board-head{margin:0 0 16px;font-size:inherit;font-weight:inherit}
+.board-section.collapsed .board-head{margin-bottom:0}
+.board-toggle{display:inline-flex;align-items:center;gap:10px;padding:4px 8px;margin-left:-8px;border:0;border-radius:8px;background:none;color:#202637;font:inherit;cursor:pointer;text-align:left}
+.board-toggle:hover{background:#eef1f7}
+.board-toggle:focus-visible{outline:3px solid #8d9fff;outline-offset:1px}
+.board-head-title{font-size:20px;font-weight:700;line-height:1.3}
+.board-toggle .board-head-count{font-size:12px;font-weight:400;color:#687186}
+.board-toggle .icon{display:inline-flex;color:#687186;transition:transform .15s;transform:rotate(180deg)}
+.board-toggle[aria-expanded=false] .icon{transform:none}
+.board-toggle:hover .icon{color:#202637}
+@media (prefers-reduced-motion:reduce){.board-toggle .icon{transition:none}}
+.board-row[hidden]{display:none}
+/* Mục 232: lớp phủ trong suốt trên thẻ → chuột/lăn/chạm không bao giờ tới màn bên trong (kể cả trình duyệt có lỗi pointer-events trên iframe) */
+.board-thumb::before{content:"";position:absolute;inset:0;z-index:1}
