@@ -626,6 +626,9 @@ body{--rs-l:0px;--rs-r:0px}
 body.rs-pages-open{--rs-l:var(--rs-pages-w,var(--rs-panel-w))}
 body.rs-comments-open{--rs-r:var(--rs-comments-w,var(--rs-panel-w))}
 @media(min-width:1024px){
- body.rs-pages-open main,body.rs-comments-open main{padding-left:calc(max(var(--rs-l),var(--rs-r)) + 24px);padding-right:calc(max(var(--rs-l),var(--rs-r)) + 24px)}
- body.embed-mode.rs-pages-open main,body.embed-mode.rs-comments-open main{padding-left:max(var(--rs-l),var(--rs-r));padding-right:max(var(--rs-l),var(--rs-r))}
+ /* Mục 246: chế độ xem theo section (rs-board) giữ bố cục cũ; zoom 100% / Toàn màn hình theo luật riêng */
+ body:not(.rs-board):not(.rs-zoom-100):not(.rs-fullwidth).rs-pages-open main,body:not(.rs-board):not(.rs-zoom-100):not(.rs-fullwidth).rs-comments-open main{padding-left:calc(max(var(--rs-l),var(--rs-r)) + 24px);padding-right:calc(max(var(--rs-l),var(--rs-r)) + 24px)}
+ body.embed-mode:not(.rs-board):not(.rs-zoom-100):not(.rs-fullwidth).rs-pages-open main,body.embed-mode:not(.rs-board):not(.rs-zoom-100):not(.rs-fullwidth).rs-comments-open main{padding-left:max(var(--rs-l),var(--rs-r));padding-right:max(var(--rs-l),var(--rs-r))}
 }
+/* Mục 247: có số → ngoại lệ ngay sau màn cha, thụt vào */
+.page-section .page-row.edge-child{padding-left:32px}

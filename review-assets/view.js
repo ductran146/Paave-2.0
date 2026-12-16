@@ -592,9 +592,10 @@ function boardCurrentPath() {
  return (page || '').replace(/^\//, '');
 }
 function renderBoardView() {
- const titleOf = p => (embedView.lang === 'en' && p.titleEn) ? p.titleEn : p.title;
+ const en = embedView.lang === 'en';
+ const titleOf = p => pageLabel(p, (en && p.titleEn) ? p.titleEn : p.title);
  renderBoard($('boardView'), reviewPages(), {
-  scrollRoot: $('boardView'), titleOf, current: boardCurrentPath(),
+  scrollRoot: $('boardView'), titleOf, groupTitle: g => groupLabel(g, en), current: boardCurrentPath(),
   href: p => { const u = new URL(location.href); u.searchParams.set('page', p.path); u.searchParams.delete('view'); return u.href; },
   onOpen: p => setBoardMode(false, p.path),
   // Mục 230: bấm 1 lần → chọn màn: khung xem (đang ẩn sau board) chuyển sang màn đó để panel Bình luận hiện đúng bình luận
@@ -672,10 +673,14 @@ function renderPagesPanel() {
  function orderManifest(list) { const groups = []; list.forEach(p => { if (!groups.includes(p.group)) groups.push(p.group); }); return groups.flatMap(g => [...list.filter(p => p.group === g && p.kind !== 'edge'), ...list.filter(p => p.group === g && p.kind === 'edge')]); }
  const manifestMode = pages.some(p => p.manifest);
  const isCurrent = p => manifestMode ? (embedReady && p.path === embedId) : ('/' + p.path === page);
- const titleOf = p => (embedView.lang === 'en' && p.titleEn) ? p.titleEn : p.title;
+ const en = embedView.lang === 'en';
+ const titleOf = p => (en && p.titleEn) ? p.titleEn : p.title;
+ // Ngoại lệ: bỏ tiền tố "Tên màn cha · " (đã có màn cha ngay trên / nhóm Ngoại lệ).
+ const edgeTitle = p => { const parent = manifestRow(p.parent), prefix = parent ? titleOf(parent) + ' · ' : '', t = titleOf(p); return prefix && t.startsWith(prefix) ? t.slice(prefix.length) : t; };
+ const numbered = hasPageNumbers();
  const makeRow = (p, label) => {
   const row = document.createElement('button'); row.type = 'button';
-  row.className = 'page-row' + (isCurrent(p) ? ' current' : '') + (p.kind === 'edge' ? ' edge' : '');
+  row.className = 'page-row' + (isCurrent(p) ? ' current' : '') + (p.kind === 'edge' ? ' edge' : '') + (numbered && p.kind === 'edge' && p.parent ? ' edge-child' : '');
   const name = node('span'); const lab = node('strong', label); name.append(iconEl(p.kind === 'edge' ? 'pageAlert' : 'pageDoc'), lab); row.addEventListener('mouseenter', () => showRowTip(row, lab)); row.addEventListener('mouseleave', hideRowTip);
   row.append(name);
   if (myRole) { const count = isOwner ? openCount(p) : pageRecords(records, p).length; row.append(node('span', String(count), 'page-badge')); }
@@ -700,19 +705,18 @@ function renderPagesPanel() {
    const members = pages.filter(p => p.group === g);
    const normal = members.filter(p => p.kind !== 'edge'), edges = members.filter(p => p.kind === 'edge');
    const sec = node('div', undefined, 'page-section' + (open ? ' open' : ''));
-   sec.append(toggleHead('page-group-head', open, [node('span', g || '')], () => { panelGroupOpen[g] = !open; renderPagesPanel(); }));
+   sec.append(toggleHead('page-group-head', open, [node('span', groupLabel(g, en))], () => { panelGroupOpen[g] = !open; renderPagesPanel(); }));
    const body = node('div', undefined, 'page-section-body');
-   normal.forEach(p => body.append(makeRow(p, titleOf(p))));
-   if (edges.length) {
+   if (numbered) {
+    // Mục 247: có số → giữ thứ tự số, ngoại lệ nằm ngay sau màn cha (thụt vào), không gom nhóm "Ngoại lệ".
+    members.forEach(p => body.append(makeRow(p, pageLabel(p, p.kind === 'edge' ? edgeTitle(p) : titleOf(p)))));
+   } else normal.forEach(p => body.append(makeRow(p, titleOf(p))));
+   if (edges.length && !numbered) {
     const exOpen = !!panelExOpen[g];
     const ex = node('div', undefined, 'page-ex' + (exOpen ? ' open' : ''));
     ex.append(toggleHead('page-ex-head', exOpen, [iconEl('pageAlert'), node('span', (embedView.lang === 'en' ? 'Exceptions (' : 'Ngoại lệ (') + edges.length + ')')], () => { panelExOpen[g] = !exOpen; renderPagesPanel(); }));
     const exBody = node('div', undefined, 'page-section-body');
-    edges.forEach(p => {
-     const parent = manifestRow(p.parent), prefix = parent ? titleOf(parent) + ' · ' : '';
-     const t = titleOf(p);
-     exBody.append(makeRow(p, prefix && t.startsWith(prefix) ? t.slice(prefix.length) : t));
-    });
+    edges.forEach(p => exBody.append(makeRow(p, edgeTitle(p))));
     ex.append(exBody); body.append(ex);
    }
    sec.append(body); list.append(sec);
@@ -1128,6 +1132,8 @@ if (!EMBED && $('embedView')) {
  document.querySelectorAll('.ev-lang [data-lang]').forEach(b => b.onclick = () => { if (window.RS_I18N) RS_I18N.setLang(b.dataset.lang); embedView.lang = b.dataset.lang; syncLangButtons(); try { renderPagesPanel(); } catch {} try { syncPanelLayout(); } catch {} });
  syncLangButtons();
 }
+// Mục 247: số nhóm/màn từ review-numbers.json cạnh file entry (manifest có groups/no thì manifest thắng — xem applyPageNumbers).
+loadNumbersFile().then(() => { if (!applyPageNumbers()) return; if (pagesPanelReady) renderPagesPanel(); if (boardMode) renderBoardView(); specsHook('data'); });
 if (EMBED) {
  document.body.classList.add('embed-mode');
  $('embedView').hidden = false;
@@ -1144,6 +1150,8 @@ if (EMBED) {
     if (m && (m.contract === 1 || m.contract === 2) && Array.isArray(m.pages)) {
      config.pages = m.pages.map(p => ({ path: p.id, title: p.title, titleEn: p.titleEn, group: p.group, kind: p.kind, parent: p.parent, screen: p.screen, manifest: true }));
      config.aliases = m.aliases || {};
+     applyPageNumbers(m); // mục 247: manifest có groups/no thì ưu tiên, không thì review-numbers.json
+     if (pagesPanelReady) renderPagesPanel();
      if (m.specs && typeof m.specs === 'object') config.specs = m.specs; // hợp đồng 2 (mục 234)
      if (Array.isArray(m.flows)) config.flows = m.flows;
      specsHook('data');

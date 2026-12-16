@@ -106,6 +106,49 @@ function reviewPages() {
  // không phải đường dẫn file → không lọc theo đuôi .html.
  return (config.pages||[]).filter(p=>p.manifest||(/\.html?$/i.test(p.path)&&!p.path.split('/').some(part=>['components','partials','includes','assets','css','js','images'].includes(part.toLowerCase()))));
 }
+// ---- Mục 247: số nhóm / màn / ngoại lệ (1. Trang chủ › 1.2. Tìm kiếm › 1.2.1. …) ----
+// Nguồn: REVIEW_MANIFEST.groups + pages[].no (ưu tiên), hoặc file review-numbers.json cạnh file entry
+// ({ groups:[{name,nameEn,no}], pages:[{id,no}], retired }). Không có cả 2 → giữ như cũ (không số, thứ tự cũ).
+// Chỉ đổi cách hiển thị + thứ tự; id trang (khoá bình luận) giữ nguyên. "retired" bỏ qua.
+function cmpNo(a, b) {
+ const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number);
+ for (let i = 0; i < Math.max(x.length, y.length); i++) { const d = (x[i] ?? -1) - (y[i] ?? -1); if (d) return d; }
+ return 0;
+}
+function normNumbers(groups, pageList, source) {
+ const pages = {};
+ (pageList || []).forEach(p => { if (p && p.id && p.no != null && p.no !== '') pages[p.id] = String(p.no); });
+ const gs = (Array.isArray(groups) ? groups : []).filter(g => g && g.name && g.no != null && g.no !== '').map(g => ({ name: g.name, nameEn: g.nameEn || '', no: String(g.no) }));
+ return gs.length || Object.keys(pages).length ? { groups: gs, pages, source } : null;
+}
+let rsNumbersFile = null, rsNumbersManifest = null, pageNumbers = null;
+async function loadNumbersFile() {
+ rsNumbersFile = null;
+ try {
+  if (!config.entry) return null;
+  const u = new URL('review-numbers.json', new URL(config.entry, location.href));
+  const r = await fetch(u, { cache: 'no-store' });
+  if (r.ok) { const d = await r.json(); rsNumbersFile = normNumbers(d.groups, d.pages, 'file'); }
+ } catch {}
+ return rsNumbersFile;
+}
+// manifest: REVIEW_MANIFEST vừa đọc (undefined = dùng lại manifest lần trước). Gắn p.no, xếp config.pages theo số.
+function applyPageNumbers(manifest) {
+ if (manifest !== undefined) rsNumbersManifest = manifest ? normNumbers(manifest.groups, manifest.pages, 'manifest') : null;
+ const n = rsNumbersManifest || rsNumbersFile; pageNumbers = n;
+ if (!Array.isArray(config.pages)) return false;
+ config.pages.forEach(p => { const no = n && n.pages[p.path]; if (no) p.no = no; else delete p.no; });
+ if (!n) return false;
+ config.pages = [...config.pages.filter(p => p.no).sort((a, b) => cmpNo(a.no, b.no)), ...config.pages.filter(p => !p.no)];
+ return true;
+}
+const hasPageNumbers = () => !!pageNumbers && (config.pages || []).some(p => p.no);
+function groupLabel(name, en) {
+ const g = pageNumbers && pageNumbers.groups.find(x => x.name === name);
+ const t = (en && g && g.nameEn) || name || '';
+ return g ? g.no + '. ' + t : t;
+}
+const pageLabel = (p, title) => (p && p.no ? p.no + '. ' : '') + (title || '');
 // Bình luận của 1 dòng trang. Trang thường: page === '/'+path. Trang manifest:
 // khoá bình luận = id dòng, hoặc mã màn thật (p.screen), hoặc 1 mã màn được
 // gom vào dòng này qua config.aliases (xem docs/review-manifest-contract.md).
@@ -393,7 +436,8 @@ function renderBoard(container, pages, opts) {
  pages.forEach(p => { const g = boardSectionOf(p); if (!groups.includes(g)) groups.push(g); });
  for (const g of groups) {
   const members = pages.filter(p => boardSectionOf(p) === g);
-  const ordered = [...members.filter(p => p.kind !== 'edge'), ...members.filter(p => p.kind === 'edge')];
+  // Có số (mục 247): giữ thứ tự số — ngoại lệ ngay sau màn cha. Không số: ngoại lệ dồn cuối section như cũ.
+  const ordered = members.some(p => p.no) ? members : [...members.filter(p => p.kind !== 'edge'), ...members.filter(p => p.kind === 'edge')];
   const sec = node('section', undefined, 'board-section');
   // Mục 229: tiêu đề section là nút thu gọn/mở rộng (chevron lên = đang mở, xuống = đã thu); trạng thái nhớ theo dự án.
   const head = node('h2', undefined, 'board-head');
@@ -401,7 +445,7 @@ function renderBoard(container, pages, opts) {
   tog.type = 'button'; tog.className = 'board-toggle';
   const rowId = 'board-row-' + (++boardRowSeq);
   tog.setAttribute('aria-controls', rowId);
-  tog.append(node('span', g, 'board-head-title'), node('span', ordered.length + ' màn', 'board-head-count'), typeof iconEl === 'function' ? iconEl('chevronDown') : node('span'));
+  tog.append(node('span', opts.groupTitle ? opts.groupTitle(g) : g, 'board-head-title'), node('span', ordered.length + ' màn', 'board-head-count'), typeof iconEl === 'function' ? iconEl('chevronDown') : node('span'));
   head.append(tog);
   const row = node('div', undefined, 'board-row');
   row.id = rowId;

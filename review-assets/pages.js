@@ -10,6 +10,7 @@
  const isOwner = member && identity.role === 'owner';
 
  const records = member ? await loadComments() : [];
+ await loadNumbersFile(); applyPageNumbers(); // mục 247
  let pages = reviewPages();
  // Prototype 1 file: đọc manifest sống từ file (handoff mới không cần import lại).
  if (config.embed) {
@@ -19,6 +20,7 @@
    if (m) {
     config.pages = m.pages.map(p => ({ path: p.id, title: p.title, titleEn: p.titleEn, group: p.group, kind: p.kind, parent: p.parent, screen: p.screen, manifest: true }));
     config.aliases = m.aliases || {};
+    applyPageNumbers(m);
     pages = reviewPages();
    }
   } catch {}
@@ -32,7 +34,8 @@
  const previewQ = new URLSearchParams(location.search).get('preview');
 
  const pageHref = p => 'index.html?page=' + encodeURIComponent(p.path) + (previewQ ? '&preview=' + encodeURIComponent(previewQ) : '');
- const titleOf = p => (window.RS_I18N && RS_I18N.lang === 'en' && p.titleEn) ? p.titleEn : p.title;
+ const isEnUi = () => !!(window.RS_I18N && RS_I18N.lang === 'en');
+ const titleOf = p => pageLabel(p, (isEnUi() && p.titleEn) ? p.titleEn : p.title);
  const counts = p => { const r = pageRecords(records, p), open = r.filter(c => c.status === 'open').length; return { open, resolved: r.length - open }; };
 
  const VIEW_KEY = 'rs-pages-view';
@@ -73,7 +76,7 @@
   $('pagesList').hidden = true;
   const board = $('pagesBoard');
   board.hidden = false;
-  renderBoard(board, pages, { titleOf, href: pageHref, badge: p => isOwner ? counts(p).open : 0 });
+  renderBoard(board, pages, { titleOf, groupTitle: g => groupLabel(g, isEnUi()), href: pageHref, badge: p => isOwner ? counts(p).open : 0 });
  }
  function stopThumbs() { const b = $('pagesBoard'); if (b._boardStop) b._boardStop(); }
 

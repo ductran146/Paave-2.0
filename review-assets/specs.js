@@ -185,10 +185,8 @@
  function positionBar() {
   const hide = isMobileChromeless() || document.body.classList.contains('rs-immersive');
   bar.hidden = hide; if (hide) return;
-  const host = boardMode ? $('boardView') : $('stage');
-  const r = host && host.getBoundingClientRect();
-  if (!r || !r.width) return;
-  bar.style.left = Math.round(r.left + r.width / 2) + 'px';
+  // Mục 246: luôn giữa cửa sổ (từng màn: khung cũng ở giữa; theo section: không nhảy theo bố cục lệch trái).
+  bar.style.left = Math.round(innerWidth / 2) + 'px';
  }
  function toggle(key) {
   if (key === 'spec') { // Mục 242/243: đặc tả hiện ở panel phải; bấm khi đang hiện → đóng panel
@@ -233,7 +231,7 @@
   pane.replaceChildren();
   const row = (EMBED ? manifestRow(embedId) : null) || reviewPages().find(p => keys.includes(p.path));
   const top = node('div', undefined, 'spec-pane-top');
-  top.append(node('strong', row ? ((isEn() && row.titleEn) || row.title) : (keys[0] || ''), 'spec-pane-page'));
+  top.append(node('strong', row ? pageLabel(row, (isEn() && row.titleEn) || row.title) : (keys[0] || ''), 'spec-pane-page'));
   top.append(node('span', canEdit() ? 'Sửa được · lưu vào review-specs.json' : (canSave ? 'Chỉ owner sửa được' : 'Chỉ đọc'), 'spec-pane-mode'));
   pane.append(top);
   const nUi = uiItems(items).length, nFn = funcItems(items).length;
