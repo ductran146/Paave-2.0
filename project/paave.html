@@ -7156,9 +7156,11 @@ window.__paaveGo = function (id, q, hash) { if (!__SC[id]) return; if (window.__
     if (s < 1) s = Math.floor(s * w * k) / (w * k);
     var x = Math.round((r.left + (r.width - w * s) / 2) * k) / k - r.left;
     var y = Math.round((r.top + (r.height - h * s) / 2 + off) * k) / k - r.top;
-    dev.style.transform = ''; dev.style.zoom = s; // zoom nhân cả left/top → chia lại cho s
-    dev.style.left = x / s + 'px'; dev.style.top = y / s + 'px';
+    if (ZOOM_OK) { dev.style.transform = ''; dev.style.zoom = s; dev.style.left = x / s + 'px'; dev.style.top = y / s + 'px'; } // zoom nhân cả left/top → chia lại cho s
+    else { dev.style.zoom = ''; dev.style.transformOrigin = '0 0'; dev.style.transform = 'scale(' + s + ')'; dev.style.left = x + 'px'; dev.style.top = y + 'px'; }
   }
+  // Chỉ Chromium ≥ 128 và Firefox có CSS zoom chuẩn hoá. Safari co nội dung iframe thêm 1 lần → màn nhỏ hơn khung: dùng scale.
+  var ZOOM_OK = (function () { var ua = navigator.userAgent, m = ua.match(/Chrome\/(\d+)/); return !!(window.CSS && CSS.supports && CSS.supports('zoom', '0.5')) && ((!!m && +m[1] >= 128) || /Firefox\//.test(ua)); })();
   addEventListener('resize', fit); fit();
   if (window.__startEdge) showEdge(window.__startEdge); else show(location.hash.slice(1) || 'home');
 })();

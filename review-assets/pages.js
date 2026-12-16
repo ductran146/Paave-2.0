@@ -94,7 +94,7 @@ function extractManifestText(html) {
   if (ch === '"') inStr = true;
   else if (ch === '{') depth++;
   else if (ch === '}' && --depth === 0) {
-   try { const o = JSON.parse(html.slice(i, j + 1)); return o && o.contract === 1 && Array.isArray(o.pages) && o.pages.length ? o : null; } catch { return null; }
+   try { const o = JSON.parse(html.slice(i, j + 1)); return o && (o.contract === 1 || o.contract === 2) && Array.isArray(o.pages) && o.pages.length ? o : null; } catch { return null; }
   }
  }
  return null;

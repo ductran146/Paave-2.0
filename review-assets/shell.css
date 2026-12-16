@@ -476,3 +476,156 @@ body.rs-board .devices{visibility:hidden}
 .board-row[hidden]{display:none}
 /* Mục 232: lớp phủ trong suốt trên thẻ → chuột/lăn/chạm không bao giờ tới màn bên trong (kể cả trình duyệt có lỗi pointer-events trên iframe) */
 .board-thumb::before{content:"";position:absolute;inset:0;z-index:1}
+/* Mục 234: thanh công cụ nổi (Flow · Đặc tả giao diện · Đặc tả chức năng) — dùng chung 2 chế độ xem */
+.rs-toolbar{position:fixed;bottom:8px;left:50%;transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:2px;padding:4px;background:#fff;border:1px solid #e3e6ee;border-radius:12px;box-shadow:0 10px 30px #19264c26,0 2px 6px #19264c14}
+.rs-toolbar[hidden]{display:none}
+.rs-tb-btn,.rs-tb-more{height:36px;border:0;border-radius:8px;background:none;color:#3a4256;display:inline-flex;align-items:center;justify-content:center;padding:0}
+.rs-tb-btn{width:40px}
+.rs-tb-btn .icon,.rs-tb-btn .icon svg{width:20px;height:20px;display:inline-flex}
+.rs-tb-btn:hover,.rs-tb-more:hover{background:#f1f3f8;color:#202637}
+.rs-tb-btn[aria-pressed=true]{background:#3155df;color:#fff}
+.rs-tb-btn[aria-pressed=true]:hover{background:#2a4bc8;color:#fff}
+.rs-tb-btn.rs-tb-empty:not([aria-pressed=true]){color:#a3a9b8}
+.rs-tb-split{display:inline-flex;align-items:center}
+.rs-tb-more{width:22px;color:#687186}
+.rs-tb-more .icon{display:inline-flex}
+.rs-tb-sep{width:1px;height:24px;background:#e3e6ee;margin:0 4px}
+.rs-toolbar [data-tooltip]::after{top:auto;bottom:calc(100% + 12px);left:50%;right:auto;transform:translate(-50%,4px)}
+.rs-toolbar [data-tooltip]:hover::after,.rs-toolbar [data-tooltip]:focus-visible::after{transform:translate(-50%,0)}
+.rs-flow-menu{min-width:280px}
+.rs-flow-menu-note{margin:6px 10px 6px;padding-top:8px;border-top:1px solid #edf0f5;font-size:12px;line-height:1.5;color:#687186}
+/* Thẻ mô tả 2 bên khung máy + đường đứt nối tới chấm số trên màn */
+.rs-spec-layer{position:fixed;inset:0;z-index:6;pointer-events:none}
+.rs-spec-layer[hidden]{display:none}
+.rs-spec-lines{position:absolute;left:0;top:0;overflow:visible}
+.rs-spec-line{fill:none;stroke:#e4572e;stroke-width:1.5;stroke-dasharray:4 4}
+.rs-spec-dot{fill:#e4572e}
+.rs-spec-card{position:absolute;pointer-events:auto;background:#fff;border-radius:12px;padding:10px 12px;box-shadow:0 4px 16px #19264c1f,0 0 0 1px #edf0f5;font-size:13px;line-height:1.5;color:#202637;cursor:pointer;max-height:40vh;overflow:auto}
+.rs-spec-card.on{box-shadow:0 4px 16px #19264c1f,0 0 0 2px #e4572e}
+.rs-spec-card-top{display:flex;align-items:flex-start;gap:8px}
+.rs-spec-card p{margin:4px 0 0 28px;white-space:pre-wrap;color:#3a4256}
+.spec-num{flex:none;width:20px;height:20px;border-radius:50%;background:#e4572e;color:#fff;font-size:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;margin-top:1px}
+/* Tab Bình luận / Đặc tả trong panel phải */
+.panel-title.has-tabs h1{display:none}
+.rs-side-tabs{display:inline-flex;gap:2px;padding:2px;background:#f3f5fa;border-radius:8px}
+.rs-side-tabs[hidden]{display:none}
+#sidebar .panel-head .rs-side-tab{height:30px;border:0;border-radius:6px;background:none;padding:0 12px;font-size:13px;font-weight:600;line-height:30px;color:#687186}
+#sidebar .panel-head .rs-side-tab:hover{background:#e9ecf3;color:#202637}
+#sidebar .panel-head .rs-side-tab[aria-selected=true]{background:#fff;color:#202637;box-shadow:0 1px 2px #2026371f}
+#sidebar.rs-spec-tab>.filters,#sidebar.rs-spec-tab #comments,#sidebar.rs-spec-tab .compose-dock{display:none}
+.spec-pane{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:4px 16px 24px}
+.spec-pane[hidden]{display:none}
+.spec-pane-top{display:flex;flex-direction:column;gap:2px;padding:4px 0 12px;border-bottom:1px solid #edf0f5}
+.spec-pane-page{font-size:14px}
+.spec-pane-mode{font-size:12px;color:#687186}
+.spec-group{padding:12px 0 4px}
+.spec-group-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;font-weight:700;color:#687186;text-transform:uppercase;letter-spacing:.02em;margin-bottom:6px}
+.spec-add{height:28px;padding:0 8px;gap:4px;display:inline-flex;align-items:center;font-size:12px;font-weight:600;text-transform:none;letter-spacing:0;border-color:transparent;background:none;color:#3155df}
+.spec-add .icon,.spec-add .icon svg{width:16px;height:16px;display:inline-flex}
+.spec-add:hover{background:#edf1ff}
+.spec-empty{font-size:13px;color:#9aa1b1;margin:4px 0 8px}
+.spec-item{padding:10px 8px;margin:0 -8px;border-radius:8px;cursor:default}
+.spec-item:hover,.spec-item.on{background:#f6f7fb}
+.spec-item.on{box-shadow:inset 0 0 0 1.5px #e4572e}
+.spec-item-top{display:flex;align-items:flex-start;gap:8px}
+.spec-item-title{flex:1;min-width:0;font-size:13px;line-height:1.5}
+#specPane .spec-item-text{margin:2px 0 0;font-size:13px;line-height:1.6;color:#3a4256;white-space:pre-wrap;overflow-wrap:anywhere}
+.spec-item-top+.spec-item-text{padding-left:0}
+.spec-item:has(.spec-num) .spec-item-text{padding-left:28px}
+.spec-chip{flex:none;font-size:11px;font-weight:600;padding:1px 6px;border-radius:4px;background:#eef1f7;color:#55617a;margin-top:2px}
+.spec-chip.warn{background:#fff4e0;color:#b45309}
+.spec-acts{display:inline-flex;gap:2px;margin:-6px -4px 0 0;opacity:0;transition:opacity .1s}
+.spec-item:hover .spec-acts,.spec-acts:focus-within{opacity:1}
+.spec-acts button{width:30px;height:30px;border:0;padding:0;background:none;color:#687186;display:inline-flex;align-items:center;justify-content:center}
+.spec-acts button:hover{background:#e9ecf3;color:#202637}
+.spec-acts .icon,.spec-acts .icon svg{width:16px;height:16px;display:inline-flex}
+.spec-edit{display:flex;flex-direction:column;gap:6px;padding:8px 0}
+.spec-edit input,.spec-edit textarea{margin:0}
+.spec-edit textarea{min-height:96px}
+.spec-edit .edit-comment-actions{display:flex;justify-content:flex-end;gap:8px}
+.spec-error{margin:0;font-size:12px;color:#d1342b}
+.spec-conflict{background:#fff8ec;border-radius:8px;padding:8px 10px;font-size:12px}
+.spec-conflict p{margin:4px 0 8px;white-space:pre-wrap}
+/* Board: chấm số trong thẻ, nhãn số đặc tả, lớp đường flow */
+#boardView{position:relative}
+.rs-thumb-mark{position:absolute;z-index:2;width:16px;height:16px;border-radius:50%;background:#e4572e;color:#fff;font-size:10px;font-weight:700;line-height:16px;text-align:center;transform:translate(-50%,-50%);box-shadow:0 0 0 2px #fff,0 1px 3px #0004;pointer-events:none}
+.board-spec-badge{flex-shrink:0;min-width:22px;height:22px;padding:0 7px;border-radius:999px;background:#fdeee8;color:#c2410c;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.board-meta .board-spec-badge{margin-left:auto}
+.board-meta .board-spec-badge+.board-badge,.board-meta .board-badge+.board-spec-badge{margin-left:0}
+.rs-flow-svg{position:absolute;left:0;top:0;z-index:3;pointer-events:none;overflow:visible}
+.rs-flow-line{fill:none;stroke:#3b4150;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;opacity:.55}
+.rs-flow-line.hot{stroke:#3155df;opacity:1}
+.rs-flow-dot{fill:#3b4150;stroke:#fff;stroke-width:2;opacity:.55}
+.rs-flow-dot.hot{fill:#3155df;opacity:1}
+body.rs-board .board-in-viewer{padding-bottom:96px}
+body:has(#rsToolbar:not([hidden])) .rs-toast{bottom:68px}
+/* Mục 235: thanh công cụ nhỏ lại; tên màn trên board 12px */
+.rs-toolbar{padding:3px;gap:1px;border-radius:10px;bottom:10px}
+.rs-tb-btn,.rs-tb-more{height:30px;border-radius:7px}
+.rs-tb-btn{width:32px}
+.rs-tb-btn .icon,.rs-tb-btn .icon svg{width:17px;height:17px}
+.rs-tb-more{width:18px}
+.rs-tb-more .icon svg{width:14px;height:14px}
+.rs-tb-sep{height:18px;margin:0 3px}
+.rs-toolbar [data-tooltip]::after{bottom:calc(100% + 10px)}
+.board-title{font-size:12px;line-height:1.4}
+.board-edge-tag{font-size:10px;padding:0 5px}
+body:has(#rsToolbar:not([hidden])) .rs-toast{bottom:56px}
+/* Mục 236: công tắc chế độ xem nằm đầu thanh công cụ nổi */
+.rs-toolbar .view-mode{background:none;padding:0;gap:1px;border-radius:0}
+.rs-toolbar .view-mode button{width:32px;height:30px;border-radius:7px;color:#3a4256}
+.rs-toolbar .view-mode button:hover{background:#f1f3f8;color:#202637}
+.rs-toolbar .view-mode button[aria-pressed=true]{background:#edf1ff;color:#3155df;box-shadow:none}
+.rs-toolbar .view-mode .icon,.rs-toolbar .view-mode .icon svg{width:17px;height:17px}
+.rs-toast{max-width:min(560px,calc(100vw - 32px));text-align:center}
+/* Mục 240: nút Bình luận trên thanh công cụ (kèm số bình luận đang sửa của màn) */
+.rs-tb-com{position:relative}
+.rs-tb-badge{position:absolute;top:0;right:0;min-width:14px;height:14px;padding:0 3px;border-radius:7px;background:#e4572e;color:#fff;font-size:9px;font-weight:700;line-height:14px;text-align:center;box-shadow:0 0 0 2px #fff;pointer-events:none}
+.rs-tb-badge[hidden]{display:none}
+/* Mục 241: đặc tả giao diện/chức năng loại trừ nhau, thẻ bấm nổi lên, số đối chiếu */
+.spec-num.func{border-radius:6px;width:auto;min-width:20px;padding:0 5px;background:#3a4256;box-sizing:border-box}
+.spec-item:has(.spec-num.func) .spec-item-text{padding-left:0}
+.spec-legend{border-top:1px solid #edf0f5;margin-top:8px}
+.spec-legend-row{display:flex;align-items:center;gap:8px;width:100%;padding:5px 8px;margin:0 -8px;width:calc(100% + 16px);border:0;background:none;border-radius:8px;font:inherit;font-size:13px;color:#202637;text-align:left;cursor:pointer}
+.spec-legend-row .spec-num{margin-top:0}
+.spec-legend-row:hover,.spec-legend-row.on{background:#f6f7fb}
+.spec-legend-row.on{box-shadow:inset 0 0 0 1.5px #e4572e}
+.rs-spec-card .spec-acts{margin-left:auto;display:inline-flex;gap:2px;opacity:0}
+.rs-spec-card:hover .spec-acts,.rs-spec-card .spec-acts:focus-within{opacity:1}
+.rs-spec-card .spec-acts button{width:24px;height:24px;padding:0;border:0;background:none;border-radius:6px;color:#687186;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.rs-spec-card .spec-acts button:hover{background:#f1f3f8;color:#202637}
+.rs-spec-card .spec-acts svg{width:15px;height:15px}
+.rs-spec-card.editing{cursor:default;max-height:none}
+.rs-spec-card .spec-edit input,.rs-spec-card .spec-edit textarea{width:100%;box-sizing:border-box}
+.rs-spec-card .spec-chip{flex:none}
+.rs-spec-add{position:fixed;pointer-events:auto;display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 10px;border:1px dashed #e4572e;border-radius:8px;background:#fff;color:#c2411f;font-family:inherit;font-size:12px;font-weight:600;line-height:1;cursor:pointer;box-shadow:0 2px 8px #19264c14}
+.rs-spec-add:hover{background:#fff5f2}
+.rs-spec-add svg{width:14px;height:14px}
+/* Mục 242: cả 2 loại đặc tả ở panel phải; số C trên màn cho đặc tả chức năng */
+.spec-item.linked{cursor:pointer}
+.rs-thumb-mark.func{border-radius:4px;background:#3a4256;width:auto;min-width:14px;padding:0 3px;box-sizing:border-box}
+.spec-item{position:relative}
+.spec-item .spec-acts{position:absolute;top:4px;right:4px;margin:0;background:#f6f7fb;border-radius:8px}
+.spec-item-meta{margin:4px 0 0;font-size:12px;color:#8a93a6}
+.spec-item:has(.spec-num) .spec-item-meta{padding-left:28px}
+.spec-item:has(.spec-num.func) .spec-item-meta{padding-left:0}
+/* Mục 243: công tắc Giao diện | Chức năng trong panel Đặc tả */
+.spec-switch{display:flex;gap:2px;padding:3px;margin:12px 0 0;background:#f1f3f8;border-radius:10px}
+.spec-switch button{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:30px;border:0;border-radius:8px;background:none;font:inherit;font-size:13px;font-weight:600;color:#687186;cursor:pointer}
+.spec-switch button[aria-selected=true]{background:#fff;color:#202637;box-shadow:0 1px 3px #19264c1f}
+.spec-switch-n{min-width:18px;height:18px;padding:0 5px;box-sizing:border-box;border-radius:9px;background:#e3e7ef;color:#55617a;font-size:11px;line-height:18px}
+.spec-switch button[aria-selected=true] .spec-switch-n{background:#202637;color:#fff}
+.spec-group-head:has(> span:empty:first-child){justify-content:flex-end}
+.spec-group-head:has(> span:empty:only-child){display:none}
+#specPane .spec-switch button{white-space:nowrap;padding:0 8px;min-width:0}
+/* Mục 244: công tắc loại đặc tả dính đầu panel khi cuộn */
+.spec-switch-wrap{position:sticky;top:-4px;z-index:3;background:#fff;margin:0 -16px;padding:0 16px 8px}
+.spec-switch-wrap .spec-switch{margin-top:12px}
+/* Mục 244: khung demo + thanh công cụ luôn ở giữa màn hình — main chừa chỗ 2 bên bằng nhau (= panel đang mở rộng hơn) */
+body{--rs-l:0px;--rs-r:0px}
+body.rs-pages-open{--rs-l:var(--rs-pages-w,var(--rs-panel-w))}
+body.rs-comments-open{--rs-r:var(--rs-comments-w,var(--rs-panel-w))}
+@media(min-width:1024px){
+ body.rs-pages-open main,body.rs-comments-open main{padding-left:calc(max(var(--rs-l),var(--rs-r)) + 24px);padding-right:calc(max(var(--rs-l),var(--rs-r)) + 24px)}
+ body.embed-mode.rs-pages-open main,body.embed-mode.rs-comments-open main{padding-left:max(var(--rs-l),var(--rs-r));padding-right:max(var(--rs-l),var(--rs-r))}
+}

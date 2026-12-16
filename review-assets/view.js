@@ -7,6 +7,8 @@
 // loadComments, subscribeRealtime, reviewPages, pageRecords, resolveSession)
 // come from shell-core.js, loaded before this file.
 const frame = $('preview');
+// Mục 234: đặc tả + flow + thanh công cụ nổi nằm ở specs.js (nạp sau file này); view.js chỉ báo sự kiện qua specsHook.
+function specsHook(type, arg) { if (window.RS_SPECS) { try { RS_SPECS.hook(type, arg); } catch (e) { console.error('[specs]', e); } } }
 // ---- Prototype 1 file (REVIEW_MANIFEST + ?embed=1) — xem docs/review-manifest-contract.md ----
 // EMBED: màn thật nằm trong iframe con (#fr) bên trong file prototype; mọi thao tác
 // chọn/ghim/định vị phải làm trên iframe con đó, với scale = rect.width / innerWidth.
@@ -432,13 +434,13 @@ window.addEventListener('keydown', e => {
 $('stage').addEventListener('scroll', () => { try { positionFloating(); } catch {} }, { passive: true });
 // Panel kiểu Figma (mục 151): panel dính sát header/mép, main chừa chỗ khi panel mở → preview nằm giữa 2 panel.
 // Đo chiều cao header thật (header có thể xuống dòng ở màn hẹp) rồi tính lại khung preview.
-function syncPanelLayout() { const h = document.querySelector('header'); if (h && h.offsetHeight) document.documentElement.style.setProperty('--rs-header-h', h.offsetHeight + 'px'); document.body.classList.toggle('rs-pages-open', !$('pagesPanel').hidden); document.body.classList.toggle('rs-comments-open', !$('sidebar').hidden); syncReopenButtons(); try { viewport(); } catch {} }
+function syncPanelLayout() { const h = document.querySelector('header'); if (h && h.offsetHeight) document.documentElement.style.setProperty('--rs-header-h', h.offsetHeight + 'px'); document.body.classList.toggle('rs-pages-open', !$('pagesPanel').hidden); document.body.classList.toggle('rs-comments-open', !$('sidebar').hidden); syncReopenButtons(); try { viewport(); } catch {} specsHook('shell'); }
 // Nút nổi mở lại panel (mục 152): khi panel ẩn vẫn còn icon layout ở góc trên, bấm để mở lại.
 function makeReopenButton(id, iconName, label, onClick) { const b = document.createElement('button'); b.type = 'button'; b.id = id; b.hidden = true; b.setAttribute('aria-label', label); b.dataset.tooltip = label; b.append(iconEl(iconName)); b.onclick = onClick; document.body.append(b); return b; }
 let pagesReopenBtn = null, sidebarReopenBtn = null, pagesPanelReady = false; // pagesPanelReady: danh sách trang đã vẽ (thay cho nút "Các trang" cũ trên header — mục 154)
 function syncReopenButtons() {
  if (!pagesReopenBtn) pagesReopenBtn = makeReopenButton('pagesPanelReopen', 'layout', 'Hiện các trang', () => pagesPanelOpen(true));
- if (!sidebarReopenBtn) sidebarReopenBtn = makeReopenButton('sidebarReopen', 'layoutRight', 'Hiện bình luận', () => sidebar(true));
+ if (!sidebarReopenBtn) sidebarReopenBtn = makeReopenButton('sidebarReopen', 'layoutRight', 'Hiện bình luận', () => { specsHook('comments'); sidebar(true); });
  pagesReopenBtn.hidden = !$('pagesPanel').hidden || !pagesPanelReady || boardMode;
  sidebarReopenBtn.hidden = !$('sidebar').hidden;
 }
@@ -491,7 +493,9 @@ function sidebar(open) { $('sidebar').hidden = !open; const tg = $('toggle'); if
 // Bình luận — đóng panel (Shift+C, nút X, hoặc chế độ Toàn màn hình) thì ẩn
 // ghim; mở lại panel thì hiện lại đúng vị trí cũ.
 function setPinsVisible(visible) { try { C().doc.querySelectorAll('[data-review-pin]').forEach(p => { p.style.display = visible ? '' : 'none'; }); } catch {} }
-if ($('toggle')) $('toggle').onclick = () => sidebar($('sidebar').hidden);
+// Mục 240: panel phải có 2 nội dung (Bình luận | Đặc tả, chọn ở thanh công cụ nổi). Nút bình luận trên header luôn đưa về Bình luận.
+function commentsOpenWanted() { return $('sidebar').hidden || $('sidebar').classList.contains('rs-spec-tab'); }
+if ($('toggle')) $('toggle').onclick = () => { const open = commentsOpenWanted(); specsHook('comments'); sidebar(open); };
 $('close').onclick = () => sidebar(false);
 // Fullwidth ẩn cả 2 panel (không cần thiết khi đang xem site tràn hết
 // chiều rộng) và nhớ lại trạng thái cũ để mở lại đúng như trước khi rời
@@ -599,12 +603,15 @@ function renderBoardView() {
    document.querySelectorAll('#boardView .board-card').forEach(a => a.classList.toggle('current', a.dataset.path === p.path));
    if (p.path !== boardCurrentPath()) { const u = new URL(location.href); u.searchParams.set('page', p.path); history.replaceState({}, '', u); if (EMBED) embedGo(p.path); else frame.src = projectPageUrl(p.path); }
    if (myRole && $('sidebar').hidden) sidebar(true);
+   specsHook('select', p.path);
   },
+  onThumbReady: t => specsHook('thumb', t),
+  onLayout: () => specsHook('board-layout'),
   badge: p => pageRecords(records, p).filter(c => c.status === 'open').length,
   view: EMBED ? { theme: embedView.theme, lang: embedView.lang } : null,
  });
 }
-function markBoardCurrent() { const cur = boardCurrentPath(); document.querySelectorAll('#boardView .board-card').forEach(a => a.classList.toggle('current', a.dataset.path === cur)); }
+function markBoardCurrent() { const cur = boardCurrentPath(); document.querySelectorAll('#boardView .board-card').forEach(a => a.classList.toggle('current', a.dataset.path === cur)); specsHook('select', cur); }
 function setBoardMode(on, openPath) {
  on = !!on;
  document.querySelectorAll('#viewMode [data-mode]').forEach(b => b.setAttribute('aria-pressed', String((b.dataset.mode === 'board') === on)));
@@ -619,6 +626,7 @@ function setBoardMode(on, openPath) {
   $('stage').hidden = on;
   syncPanelLayout();
   if (on) renderBoardView();
+  specsHook('mode', on);
  }
  if (!on && openPath && openPath !== boardCurrentPath()) { history.replaceState({}, '', url); goToPage(openPath); try { renderPagesPanel(); } catch {} return; }
  history.replaceState({}, '', url);
@@ -636,7 +644,7 @@ window.addEventListener('keydown', e => {
  if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
  e.preventDefault();
  if (key === 'a') pagesPanelOpen($('pagesPanel').hidden);
- else sidebar($('sidebar').hidden);
+ else { const open = commentsOpenWanted(); specsHook('comments'); sidebar(open); }
 });
 function renderPagesPanel() {
  pagesPanelReady = true; try { syncReopenButtons(); } catch {} // danh sách trang hiển thị cho cả người chưa đăng nhập
@@ -780,7 +788,7 @@ function cancel() { resetReply(); closeFloating(); picking = false; pending = nu
 $('cancel').onclick = () => { cancel(); sidebar(true); };
 // Mục 193: 1 nút duy nhất — đang chọn / đã chọn vị trí thì nút thành "Hủy chọn"/"Bỏ vị trí" (icon X), bấm để hủy; Esc vẫn hủy.
 function setPinButton(mode) { const lbl = { idle: 'Chọn vị trí', picking: 'Hủy chọn', pending: 'Bỏ vị trí' }[mode] || 'Chọn vị trí'; $('pinLabel').textContent = lbl; const ic = $('pin').querySelector('.icon'); if (ic) ic.innerHTML = ICONS[mode === 'idle' ? 'target' : 'closeX'] || ''; $('pin').classList.toggle('is-cancel', mode !== 'idle'); }
-$('pin').onclick = () => { if (picking || pending) { cancel(); sidebar(true); return; } if (!canComment()) return; cancel(); selectedId=null; sidebar(true); try { C().doc.documentElement.style.cursor = 'crosshair'; picking = true; $('cancel').hidden=false; startPicker(); setPinButton('picking'); $('hint').textContent = 'Bấm vào phần tử muốn góp ý. Nhấn Esc để hủy chọn vị trí.'; } catch (error) { picking=false; clearPicker(); setPinButton('idle'); reportPreviewError(error); } };
+$('pin').onclick = () => { if (picking || pending) { cancel(); sidebar(true); return; } if (!canComment()) return; cancel(); selectedId=null; specsHook('comments'); sidebar(true); try { C().doc.documentElement.style.cursor = 'crosshair'; picking = true; $('cancel').hidden=false; startPicker(); setPinButton('picking'); $('hint').textContent = 'Bấm vào phần tử muốn góp ý. Nhấn Esc để hủy chọn vị trí.'; } catch (error) { picking=false; clearPicker(); setPinButton('idle'); reportPreviewError(error); } };
 window.addEventListener('keydown', e => { if (e.key === 'Escape') { if (document.body.classList.contains('rs-immersive') && !picking && !pending) { exitFullwidth(); return; } cancel(); sidebar(true); } });
 document.querySelectorAll('[data-status]').forEach(b => b.onclick = () => { status = b.dataset.status; render(); });
 function selectorFor(el) { if (el.id) return '#' + CSS.escape(el.id); const parts = []; while (el && el.tagName !== 'HTML') { const tag = el.tagName.toLowerCase(); const siblings = [...el.parentElement.children].filter(x => x.tagName === el.tagName); parts.unshift(`${tag}:nth-of-type(${siblings.indexOf(el)+1})`); el = el.parentElement; } return parts.join(' > '); }
@@ -818,7 +826,7 @@ async function submitComment(content, attachments) {
  return true;
 }
 function resetReply(){replyTo=null;$('replyContext').hidden=true;$('pin').hidden=false;$('content').placeholder='Viết bình luận cho trang này…';}
-function startReply(c){cancel();replyTo=c.id;selectedId=c.id;sidebar(true);$('replyContext').hidden=false;$('replyLabel').textContent='Trả lời '+c.author;$('pin').hidden=true;$('content').value='';resizeContent();$('content').placeholder='Viết trả lời…';render();$('content').focus();}
+function startReply(c){specsHook('comments');cancel();replyTo=c.id;selectedId=c.id;sidebar(true);$('replyContext').hidden=false;$('replyLabel').textContent='Trả lời '+c.author;$('pin').hidden=true;$('content').value='';resizeContent();$('content').placeholder='Viết trả lời…';render();$('content').focus();}
 $('cancelReply').onclick=()=>{resetReply();$('content').value='';resizeContent();$('content').focus();};
 const composerAttach = createAttachPicker($('hint'));
 const composerEmoji = createEmojiPicker(() => $('content'));
@@ -1000,7 +1008,7 @@ function openFloating(anchor,record=null){
  }
  document.body.append(panel);floating={panel,anchor};positionFloating();if(!record)panel.querySelector('textarea').focus();
 }
-function focusRecord(c) { if (EMBED && c.viewContext && ['theme','device','lang'].some(k => c.viewContext[k] && c.viewContext[k] !== embedView[k])) { setEmbedView(c.viewContext); setTimeout(() => focusRecord(c), 900); return; } selectedId=c.id; render(); if (!c.selector) {closeFloating();return;} openFloating(c,c); const doc=C().doc; let el; try { el=doc.querySelector(c.selector); } catch {} if (el) el.scrollIntoView({block:'center',behavior:'smooth'}); else C().win.scrollTo({top:c.y*doc.documentElement.scrollHeight-height/2,behavior:'smooth'}); }
+function focusRecord(c) { specsHook('comments'); if (EMBED && c.viewContext && ['theme','device','lang'].some(k => c.viewContext[k] && c.viewContext[k] !== embedView[k])) { setEmbedView(c.viewContext); setTimeout(() => focusRecord(c), 900); return; } selectedId=c.id; render(); if (!c.selector) {closeFloating();return;} openFloating(c,c); const doc=C().doc; let el; try { el=doc.querySelector(c.selector); } catch {} if (el) el.scrollIntoView({block:'center',behavior:'smooth'}); else C().win.scrollTo({top:c.y*doc.documentElement.scrollHeight-height/2,behavior:'smooth'}); }
 function finishJump(){
  if(!jumpCommentId)return;
  const c=records.find(r=>r.id===jumpCommentId && r.page===page);
@@ -1091,10 +1099,10 @@ function renderPins() {
 // Mục 217: pin neo theo tài liệu (absolute + scroll offset) → cuộn trang trình duyệt tự kéo theo; cuộn vùng con → cập nhật 1 lần/khung hình.
 let pinRaf=0;
 function schedulePins(){if(pinRaf)return;pinRaf=requestAnimationFrame(()=>{pinRaf=0;positionPins();try{positionFloating();}catch{}});}
-function positionPins(){try{const doc=C().doc,win=C().win;doc.querySelectorAll('[data-review-pin], [data-review-draft]').forEach(pin=>{const c=pin.hasAttribute('data-review-draft')?pending:records.find(r=>r.id===pin.dataset.reviewPin);if(!c)return;let el;try{el=doc.querySelector(c.selector);}catch{}let x,y;if(el){const r=el.getBoundingClientRect();if(!r.width&&!r.height){pin.hidden=true;return;}x=r.left+r.width*c.offsetX;y=r.top+r.height*c.offsetY;}else{x=c.x*doc.documentElement.scrollWidth-win.scrollX;y=c.y*doc.documentElement.scrollHeight-win.scrollY;}pin.hidden=x<0||y<0||x>win.innerWidth||y>win.innerHeight;const half=pin.offsetWidth/2||14;pin.style.left=`${x-half+win.scrollX}px`;pin.style.top=`${y-half+win.scrollY}px`;});}catch{}}
-function installContent(){try{const doc=C().doc;try{const sb=doc.createElement('style');sb.textContent='html{scrollbar-width:none;-ms-overflow-style:none}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}';(doc.head||doc.documentElement).appendChild(sb);}catch{}doc.addEventListener('click',select,true);doc.addEventListener('pointermove',hoverPicker,true);doc.addEventListener('pointerleave',hideHover);doc.addEventListener('scroll',hideHover,true);doc.addEventListener('scroll',schedulePins,{capture:true,passive:true});try{C().win.addEventListener('resize',schedulePins);}catch{}doc.addEventListener('keydown',e=>{if(e.key==='Escape')cancel();});render();}catch(error){reportPreviewError(error);}}
+function positionPins(){try{const doc=C().doc,win=C().win;doc.querySelectorAll('[data-review-pin], [data-review-draft]').forEach(pin=>{const c=pin.hasAttribute('data-review-draft')?pending:records.find(r=>r.id===pin.dataset.reviewPin);if(!c)return;let el;try{el=doc.querySelector(c.selector);}catch{}let x,y;if(el){const r=el.getBoundingClientRect();if(!r.width&&!r.height){pin.hidden=true;return;}x=r.left+r.width*c.offsetX;y=r.top+r.height*c.offsetY;}else{x=c.x*doc.documentElement.scrollWidth-win.scrollX;y=c.y*doc.documentElement.scrollHeight-win.scrollY;}pin.hidden=x<0||y<0||x>win.innerWidth||y>win.innerHeight;const half=pin.offsetWidth/2||14;pin.style.left=`${x-half+win.scrollX}px`;pin.style.top=`${y-half+win.scrollY}px`;});}catch{}specsHook('position');}
+function installContent(){try{const doc=C().doc;try{const sb=doc.createElement('style');sb.textContent='html{scrollbar-width:none;-ms-overflow-style:none}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}';(doc.head||doc.documentElement).appendChild(sb);}catch{}doc.addEventListener('click',select,true);doc.addEventListener('pointermove',hoverPicker,true);doc.addEventListener('pointerleave',hideHover);doc.addEventListener('scroll',hideHover,true);doc.addEventListener('scroll',schedulePins,{capture:true,passive:true});try{C().win.addEventListener('resize',schedulePins);}catch{}doc.addEventListener('keydown',e=>{if(e.key==='Escape')cancel();});render();specsHook('screen');}catch(error){reportPreviewError(error);}}
 frame.addEventListener('load',()=>{cancel();if(EMBED){embedReady=false;return;}try{page=getPage();}catch{}installContent();if(boardMode)markBoardCurrent();});
-setInterval(()=>{try{const next=getPage();if(next!==page){page=next;cancel();render();}positionPins();positionPicker();positionFloating();}catch{}},80);
+setInterval(()=>{try{const next=getPage();if(next!==page){page=next;cancel();render();specsHook('screen');}positionPins();positionPicker();positionFloating();}catch{}},80);
 
 // ---- Cầu nối với prototype (postMessage) ----
 function setEmbedView(v) {
@@ -1133,9 +1141,12 @@ if (EMBED) {
    synced = true;
    try {
     const m = frame.contentWindow.REVIEW_MANIFEST;
-    if (m && m.contract === 1 && Array.isArray(m.pages)) {
+    if (m && (m.contract === 1 || m.contract === 2) && Array.isArray(m.pages)) {
      config.pages = m.pages.map(p => ({ path: p.id, title: p.title, titleEn: p.titleEn, group: p.group, kind: p.kind, parent: p.parent, screen: p.screen, manifest: true }));
      config.aliases = m.aliases || {};
+     if (m.specs && typeof m.specs === 'object') config.specs = m.specs; // hợp đồng 2 (mục 234)
+     if (Array.isArray(m.flows)) config.flows = m.flows;
+     specsHook('data');
      if (boardMode) renderBoardView(); // vào thẳng ?view=board: vẽ lại theo manifest sống
     }
    } catch {}

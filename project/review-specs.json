@@ -1,0 +1,1910 @@
+{
+  "version": 1,
+  "specs": {
+    "home": [
+      {
+        "id": "home.appbar",
+        "kind": "ui",
+        "target": ".ds-appbar",
+        "title": "Thanh đầu",
+        "titleEn": "Top bar",
+        "text": "Bộ chọn tài khoản bên trái; Tìm kiếm, Thông báo, Danh mục thêm bên phải. Dính đầu, nền mờ 85%. (Appbar --sticky)",
+        "textEn": "Account selector on the left; Search, Notifications and More on the right. Sticky, 85% translucent background. (Appbar --sticky)"
+      },
+      {
+        "id": "home.message",
+        "kind": "ui",
+        "target": ".ds-message",
+        "title": "Thông điệp ra mắt",
+        "titleEn": "Launch message",
+        "text": "Báo Paave 2.0 đã ra mắt và dự kiến có gói trả phí. Bấm × để đóng.",
+        "textEn": "Announces the Paave 2.0 launch and planned paid plans. Tap × to dismiss."
+      },
+      {
+        "id": "home.index",
+        "kind": "ui",
+        "target": ".ds-index-row",
+        "title": "Dải chỉ số",
+        "titleEn": "Index strip",
+        "text": "VN30, HNX30, HNX, UPCoM; cuộn ngang, màu theo token giao dịch. Bấm thẻ mở màn Chỉ số. (Index)",
+        "textEn": "VN30, HNX30, HNX, UPCoM; scrolls sideways, coloured by trading tokens. Tap a card to open Index details. (Index)"
+      },
+      {
+        "id": "home.account",
+        "kind": "ui",
+        "target": ".ds-account",
+        "title": "Thẻ tài sản",
+        "titleEn": "Asset card",
+        "text": "Tổng tài sản, biến động hôm nay, thanh phân bổ, lãi/lỗ danh mục và nút Nộp tiền. Con mắt ẩn số. (Account)",
+        "textEn": "Total assets, today's change, allocation bar, portfolio profit/loss and the Deposit button. The eye hides the figures. (Account)"
+      },
+      {
+        "id": "home.pnl",
+        "kind": "ui",
+        "target": ".ds-investorpnl",
+        "title": "Lãi lỗ nhà đầu tư",
+        "titleEn": "Investor P&L",
+        "text": "Tỷ lệ nhà đầu tư lãi, hoà vốn, lỗ theo loại tài khoản; thu gọn được. (Investor P&L)",
+        "textEn": "Share of investors in profit, break-even and loss by account type; collapsible. (Investor P&L)"
+      },
+      {
+        "id": "home.watch",
+        "kind": "ui",
+        "target": ".ds-quote-list",
+        "title": "Danh mục yêu thích",
+        "titleEn": "Watchlist",
+        "text": "Theo nhóm bằng Chip tab; giá và % theo 5 trạng thái. Bấm một mã mở Thông tin mã; mũi tên ở tiêu đề mở tab Yêu thích của Thị trường. (Quote)",
+        "textEn": "Grouped by chip tabs; price and % in 5 states. Tap a stock to open Stock details; the heading arrow opens the Watchlist tab in Market. (Quote)"
+      },
+      {
+        "id": "home.services",
+        "kind": "ui",
+        "target": ".ds-service-grid",
+        "title": "Dịch vụ nhanh",
+        "titleEn": "Quick services",
+        "text": "Lưới 3 cột, tối đa 6 ô. Nút ở tiêu đề mở Tuỳ chỉnh dịch vụ nhanh. (Service)",
+        "textEn": "3-column grid, up to 6 tiles. The heading button opens Customize quick services. (Service)"
+      },
+      {
+        "id": "home.tabbar",
+        "kind": "ui",
+        "target": ".ds-tabbar",
+        "title": "Thanh tab dưới",
+        "titleEn": "Bottom tab bar",
+        "text": "5 mục: Trang chủ, Thị trường, Giao dịch, Câu lạc bộ, Tài sản. Dính đáy, nền mờ 85%, chừa vùng an toàn 34px. (Tabbar --fixed)",
+        "textEn": "5 items: Home, Market, Trade, Club, Assets. Fixed to the bottom, 85% translucent background, 34px safe area. (Tabbar --fixed)"
+      },
+      {
+        "id": "home.index-go",
+        "kind": "func",
+        "target": ".ds-index-row",
+        "title": "Theo dõi thị trường",
+        "titleEn": "Follow the market",
+        "text": "Xem nhanh VN30, HNX30, HNX, UPCoM cùng xu hướng trong ngày.",
+        "textEn": "Quick view of VN30, HNX30, HNX and UPCoM with the day's trend."
+      },
+      {
+        "id": "home.account-view",
+        "kind": "func",
+        "target": ".ds-account",
+        "title": "Tài sản của tôi",
+        "titleEn": "My assets",
+        "text": "Xem tổng tài sản, lãi lỗ trong ngày và nộp tiền nhanh; đổi được tài khoản, gồm cả tài khoản ảo.",
+        "textEn": "See total assets, today's profit/loss and deposit quickly; switch accounts, including the virtual account."
+      },
+      {
+        "id": "home.services-rule",
+        "kind": "func",
+        "target": ".ds-service-grid",
+        "title": "Dịch vụ nhanh",
+        "titleEn": "Quick services",
+        "text": "Chỉ hiện dịch vụ đã chọn, đúng thứ tự đã lưu ở Tuỳ chỉnh dịch vụ nhanh.",
+        "textEn": "Shows only the selected services, in the order saved in Customize quick services."
+      }
+    ],
+    "search": [
+      {
+        "id": "search.bar",
+        "kind": "ui",
+        "target": ".ds-search__bar",
+        "title": "Ô tìm kiếm",
+        "titleEn": "Search field",
+        "text": "Mở màn là đặt sẵn con trỏ. Nút × chỉ hiện khi đã có chữ. (Appbar --sticky, Input)",
+        "textEn": "Focused as soon as the screen opens. The × button appears only when there is text. (Appbar --sticky, Input)"
+      },
+      {
+        "id": "search.recent",
+        "kind": "ui",
+        "target": ".ds-search__recent .ds-search__head",
+        "title": "Tìm kiếm gần đây",
+        "titleEn": "Recent searches",
+        "text": "Nút thùng rác xoá cả danh sách.",
+        "textEn": "The bin button clears the whole list."
+      },
+      {
+        "id": "search.recent-row",
+        "kind": "ui",
+        "target": ".ds-search__recent .ds-search__list",
+        "title": "Dòng tìm gần đây",
+        "titleEn": "Recent search row",
+        "text": "Cao 44px. Bấm mã để điền vào ô tìm; × xoá riêng dòng đó.",
+        "textEn": "44px high. Tap a code to fill the search field; × removes that row only."
+      },
+      {
+        "id": "search.rule",
+        "kind": "func",
+        "target": ".ds-search__bar",
+        "title": "Cách tìm",
+        "titleEn": "How search works",
+        "text": "Tìm theo mã hoặc tên công ty, không phân biệt dấu. Lọc ngay khi gõ, mã khớp đầu tiên nằm trên cùng.",
+        "textEn": "Searches by code or company name, ignoring accents. Filters as you type, with the best code match on top."
+      },
+      {
+        "id": "search.follow",
+        "kind": "func",
+        "target": ".ds-search__bar",
+        "title": "Theo dõi mã",
+        "titleEn": "Follow a stock",
+        "text": "Bấm ngôi sao để thêm hoặc bỏ khỏi danh mục theo dõi; sao vàng là đang theo dõi.",
+        "textEn": "Tap the star to add or remove from the watchlist; a yellow star means followed."
+      },
+      {
+        "id": "search.empty",
+        "kind": "func",
+        "target": ".ds-search__recent",
+        "title": "Khi không có dữ liệu",
+        "titleEn": "When there is no data",
+        "text": "Chưa tìm gì: \"Chưa có tìm kiếm nào gần đây.\" Không khớp: \"Không tìm thấy mã phù hợp.\"",
+        "textEn": "No history: \"Chưa có tìm kiếm nào gần đây.\" No match: \"Không tìm thấy mã phù hợp.\""
+      }
+    ],
+    "services": [
+      {
+        "id": "services.hint",
+        "kind": "ui",
+        "target": ".ds-svcedit__hint",
+        "title": "Hướng dẫn và bộ đếm",
+        "titleEn": "Hint and counter",
+        "text": "Cho biết đã chọn bao nhiêu trên tối đa 6 dịch vụ.",
+        "textEn": "Shows how many of the maximum 6 services are selected."
+      },
+      {
+        "id": "services.tile",
+        "kind": "ui",
+        "target": ".ds-svcedit__tile",
+        "title": "Thẻ dịch vụ",
+        "titleEn": "Service tile",
+        "text": "Giữ và kéo để đổi vị trí (cảm ứng giữ 250ms); dấu trừ đỏ để bỏ. (Svcedit, Reorder)",
+        "textEn": "Press and drag to reorder (250ms hold on touch); the red minus removes it. (Svcedit, Reorder)"
+      },
+      {
+        "id": "services.list",
+        "kind": "ui",
+        "target": ".ds-svcedit__list",
+        "title": "Danh sách dịch vụ",
+        "titleEn": "Service list",
+        "text": "Xếp theo Giao dịch chứng khoán và Giao dịch tiền, dòng cao 56px. Dịch vụ đã chọn không hiện nút thêm.",
+        "textEn": "Grouped into Securities and Cash transactions, 56px rows. Selected services have no add button."
+      },
+      {
+        "id": "services.save",
+        "kind": "ui",
+        "target": "[data-svc-save]",
+        "title": "Nút Lưu",
+        "titleEn": "Save button",
+        "text": "Khoá khi chưa thay đổi gì. (Button --primary --xl)",
+        "textEn": "Disabled until something changes. (Button --primary --xl)"
+      },
+      {
+        "id": "services.limit",
+        "kind": "func",
+        "target": ".ds-svcedit__hint",
+        "title": "Giới hạn",
+        "titleEn": "Limit",
+        "text": "Tối đa 6 dịch vụ. Đủ 6 thì nút thêm bị khoá.",
+        "textEn": "Up to 6 services. Add buttons are disabled once 6 are selected."
+      },
+      {
+        "id": "services.save-rule",
+        "kind": "func",
+        "target": "[data-svc-save]",
+        "title": "Lưu thay đổi",
+        "titleEn": "Saving",
+        "text": "Bấm Lưu để áp dụng, quay về Trang chủ và hiện thông báo. Bản mẫu chỉ lưu trong phiên.",
+        "textEn": "Save applies the changes, returns to Home and shows a toast. The prototype keeps them for the session only."
+      }
+    ],
+    "edge:search-no-result": [
+      {
+        "id": "search-no-result.state",
+        "kind": "func",
+        "target": "[data-ds-search-none]",
+        "title": "Tìm không thấy mã",
+        "titleEn": "No matching stock",
+        "text": "Nhập mã không có trong danh sách.",
+        "textEn": "Search for a code that is not listed."
+      }
+    ],
+    "edge:search-no-recent": [
+      {
+        "id": "search-no-recent.state",
+        "kind": "func",
+        "target": ".ds-search__recent",
+        "title": "Chưa có tìm kiếm gần đây",
+        "titleEn": "No recent searches",
+        "text": "Xoá hết mã tìm gần đây.",
+        "textEn": "Remove all recent searches."
+      }
+    ],
+    "edge:services-empty": [
+      {
+        "id": "services-empty.state",
+        "kind": "func",
+        "target": ".ds-svcedit__grid",
+        "title": "Chưa có dịch vụ nhanh",
+        "titleEn": "No quick services",
+        "text": "Bỏ hết dịch vụ đang chọn.",
+        "textEn": "Remove all selected services."
+      }
+    ],
+    "market": [
+      {
+        "id": "market.tabs",
+        "kind": "ui",
+        "target": ".ds-tabs--lg > .ds-tablist",
+        "title": "Tab nội dung",
+        "titleEn": "Section tabs",
+        "text": "7 mục cuộn ngang: Tổng quan, Bảng giá, Danh mục, Yêu thích, Top cổ phiếu, Chủ đề, Chỉ số. Trên tablet thành thanh bên. (Tab tiêu đề)",
+        "textEn": "7 scrolling items: Overview, Price board, Portfolio, Watchlist, Top stocks, Themes, Indices. Becomes a side panel on tablet. (Title tab)"
+      },
+      {
+        "id": "market.views",
+        "kind": "ui",
+        "target": ".ds-chip-tabs--sm",
+        "title": "Góc nhìn thị trường",
+        "titleEn": "Market view",
+        "text": "Biến động, Khối ngoại, Tự doanh, Thanh khoản. Cao 32px. (Chip tab --sm)",
+        "textEn": "Movement, Foreign, Proprietary, Liquidity. 32px high. (Chip tab --sm)"
+      },
+      {
+        "id": "market.exchange",
+        "kind": "ui",
+        "target": ".ds-tabpanel .ds-tabs--pill",
+        "title": "Chọn sàn",
+        "titleEn": "Exchange switch",
+        "text": "HOSE, HNX, UPCoM; giữ lựa chọn khi đổi góc nhìn. (Tab viên)",
+        "textEn": "HOSE, HNX, UPCoM; keeps the choice when the view changes. (Pill tab)"
+      },
+      {
+        "id": "market.breadth",
+        "kind": "ui",
+        "target": ".ds-donut",
+        "title": "Độ rộng thị trường",
+        "titleEn": "Market breadth",
+        "text": "Số mã tăng, giảm, đứng; giữa vòng là tổng số mã. Chạm giữ 250ms một cung để xem số liệu của cung đó. (Donut)",
+        "textEn": "Stocks up, down and unchanged, with the total in the centre. Hold a segment for 250ms to see its figures. (Donut)"
+      },
+      {
+        "id": "market.tabbar",
+        "kind": "ui",
+        "target": ".ds-tabbar",
+        "title": "Thanh tab dưới",
+        "titleEn": "Bottom tab bar",
+        "text": "5 mục: Trang chủ, Thị trường, Giao dịch, Câu lạc bộ, Tài sản. Dính đáy, nền mờ 85%, chừa vùng an toàn 34px. (Tabbar --fixed)",
+        "textEn": "5 items: Home, Market, Trade, Club, Assets. Fixed to the bottom, 85% translucent background, 34px safe area. (Tabbar --fixed)"
+      },
+      {
+        "id": "market.overview",
+        "kind": "func",
+        "target": ".ds-tabs--lg > .ds-tablist > :nth-child(1)",
+        "title": "Tổng quan theo sàn",
+        "titleEn": "Overview by exchange",
+        "text": "Xem độ rộng, dòng tiền chủ động (hôm nay và 5 phiên trước), mã tác động chỉ số và phân bố thay đổi giá.",
+        "textEn": "Breadth, active money flow (today and 5 past sessions), index movers and price change distribution."
+      },
+      {
+        "id": "market.board",
+        "kind": "func",
+        "target": ".ds-tabs--lg > .ds-tablist > :nth-child(2)",
+        "title": "Bảng giá",
+        "titleEn": "Price board",
+        "text": "Sắp xếp theo mã, % thay đổi, giá, khối lượng. Giá có 5 trạng thái: tăng, giảm, đứng, trần, sàn.",
+        "textEn": "Sort by code, % change, price or volume. Prices have 5 states: up, down, unchanged, ceiling, floor."
+      },
+      {
+        "id": "market.watchlists",
+        "kind": "func",
+        "target": ".ds-tabs--lg > .ds-tablist > :nth-child(4)",
+        "title": "Danh sách yêu thích",
+        "titleEn": "Watchlists",
+        "text": "Tạo nhiều danh sách, thêm mã bằng ô tìm, bỏ mã bằng ngôi sao, kéo để đổi thứ tự. Danh sách trống thì gợi ý cổ phiếu blue-chip.",
+        "textEn": "Create several lists, add stocks by search, remove with the star, drag to reorder. Empty lists suggest blue chips."
+      }
+    ],
+    "stock-detail": [
+      {
+        "id": "stock-detail.appbar",
+        "kind": "ui",
+        "target": ".ds-appbar",
+        "title": "Thanh đầu co giãn",
+        "titleEn": "Condensing top bar",
+        "text": "Mã và giá hiện dần khi cuộn; ngôi sao đổi vàng khi theo dõi. (Appbar --condense)",
+        "textEn": "Code and price fade in while scrolling; the star turns yellow when followed. (Appbar --condense)"
+      },
+      {
+        "id": "stock-detail.price",
+        "kind": "ui",
+        "target": ".ds-pricehead",
+        "title": "Giá khớp",
+        "titleEn": "Last price",
+        "text": "Cỡ lớn, màu theo biến động so với tham chiếu. (Pricehead)",
+        "textEn": "Large figure coloured by the change from the reference price. (Pricehead)"
+      },
+      {
+        "id": "stock-detail.hold",
+        "kind": "ui",
+        "target": ".ds-stock-hold",
+        "title": "Đang sở hữu",
+        "titleEn": "Holding",
+        "text": "Số cổ phiếu đang giữ, giá vốn và lãi/lỗ tạm tính. (Kv)",
+        "textEn": "Shares held, cost price and unrealised profit/loss. (Kv)"
+      },
+      {
+        "id": "stock-detail.stats",
+        "kind": "ui",
+        "target": ".ds-statgrid",
+        "title": "Chỉ số trong phiên",
+        "titleEn": "Session figures",
+        "text": "Trần, tham chiếu, sàn, cao, thấp, trung bình; mũi tên mở thêm chỉ số. (Statgrid)",
+        "textEn": "Ceiling, reference, floor, high, low, average; the arrow reveals more. (Statgrid)"
+      },
+      {
+        "id": "stock-detail.tabs",
+        "kind": "ui",
+        "target": ".ds-chip-tabs",
+        "title": "Tab thông tin",
+        "titleEn": "Information tabs",
+        "text": "Thông tin giao dịch, Tin tức, Sự kiện, Tài chính, Doanh nghiệp, Kỹ thuật. (Chip tab)",
+        "textEn": "Trading, News, Events, Financials, Company, Technical. (Chip tab)"
+      },
+      {
+        "id": "stock-detail.chart",
+        "kind": "ui",
+        "target": ".ds-chart",
+        "title": "Biểu đồ giá",
+        "titleEn": "Price chart",
+        "text": "Nến hoặc đường, cùng chiều cao; 1 ngày đến 5 năm. Đường gióng chỉ hiện khi rê chuột hoặc chạm giữ 250ms. (Chart)",
+        "textEn": "Candles or line at the same height; 1 day to 5 years. The crosshair shows only on hover or a 250ms hold. (Chart)"
+      },
+      {
+        "id": "stock-detail.depth",
+        "kind": "ui",
+        "target": ".ds-depth",
+        "title": "Bước giá",
+        "titleEn": "Market depth",
+        "text": "Dư mua bên trái, dư bán bên phải, thanh nền theo khối lượng. (Depth)",
+        "textEn": "Bids on the left, asks on the right, background bars by volume. (Depth)"
+      },
+      {
+        "id": "stock-detail.actions",
+        "kind": "ui",
+        "target": ".ds-actionbar",
+        "title": "Mua, Bán",
+        "titleEn": "Buy, Sell",
+        "text": "Luôn dính đáy, mở màn đặt lệnh của mã. (Action bar --fixed)",
+        "textEn": "Always fixed to the bottom; opens the order screen for this stock. (Action bar --fixed)"
+      },
+      {
+        "id": "stock-detail.trade-info",
+        "kind": "func",
+        "target": ".ds-depth",
+        "title": "Thông tin giao dịch",
+        "titleEn": "Trading information",
+        "text": "3 mức giá mua bán tốt nhất, khối ngoại hôm nay và 10 phiên, khớp lệnh gần nhất: M là mua chủ động, B là bán chủ động.",
+        "textEn": "Best 3 bid and ask levels, foreign trading today and over 10 sessions, latest matches: M is active buy, B is active sell."
+      },
+      {
+        "id": "stock-detail.events",
+        "kind": "func",
+        "target": ".ds-page__tabbed > .ds-page__block > .ds-chip-tabs [role=\"tab\"]:nth-child(3)",
+        "title": "Sự kiện",
+        "titleEn": "Events",
+        "text": "Cổ tức, công bố kết quả kinh doanh, đại hội cổ đông; lọc theo khoảng ngày.",
+        "textEn": "Dividends, earnings releases, shareholder meetings; filter by date range."
+      },
+      {
+        "id": "stock-detail.financials",
+        "kind": "func",
+        "target": ".ds-page__tabbed > .ds-page__block > .ds-chip-tabs [role=\"tab\"]:nth-child(4)",
+        "title": "Tài chính",
+        "titleEn": "Financials",
+        "text": "Xem theo quý hoặc năm: ROE, ROA, EPS, lợi nhuận, doanh thu, cân đối kế toán, lưu chuyển tiền tệ.",
+        "textEn": "By quarter or year: ROE, ROA, EPS, profit, revenue, balance sheet, cash flow."
+      },
+      {
+        "id": "stock-detail.order",
+        "kind": "func",
+        "target": ".ds-actionbar",
+        "title": "Đặt lệnh từ mã",
+        "titleEn": "Order from here",
+        "text": "Mua hoặc Bán mở màn đặt lệnh với sẵn mã và chiều lệnh.",
+        "textEn": "Buy or Sell opens the order screen with the stock and side already set."
+      },
+      {
+        "id": "stock-detail.same",
+        "kind": "func",
+        "target": ".ds-symbol",
+        "title": "Dùng chung cho mọi mã",
+        "titleEn": "Shared by all stocks",
+        "text": "Mọi mã cùng một mẫu màn, chỉ khác dữ liệu.",
+        "textEn": "Every stock uses this template with different data."
+      }
+    ],
+    "index-detail": [
+      {
+        "id": "index-detail.price",
+        "kind": "ui",
+        "target": ".ds-pricehead",
+        "title": "Điểm chỉ số",
+        "titleEn": "Index level",
+        "text": "Điểm và mức thay đổi, màu theo token giao dịch. Khi cuộn, thanh đầu hiện tên và điểm. (Pricehead)",
+        "textEn": "Level and change, coloured by trading tokens. On scroll the top bar shows name and level. (Pricehead)"
+      },
+      {
+        "id": "index-detail.chart",
+        "kind": "ui",
+        "target": ".ds-chart",
+        "title": "Biểu đồ",
+        "titleEn": "Chart",
+        "text": "Nến hoặc đường; nút đổi luôn hiện chế độ sẽ chuyển tới. (Chart)",
+        "textEn": "Candles or line; the toggle shows the mode it will switch to. (Chart)"
+      },
+      {
+        "id": "index-detail.perf",
+        "kind": "ui",
+        "target": ".ds-perf-row",
+        "title": "Hiệu suất",
+        "titleEn": "Performance",
+        "text": "7 ngày, 1 tháng, 1 năm, 5 năm. (Perf)",
+        "textEn": "7 days, 1 month, 1 year, 5 years. (Perf)"
+      },
+      {
+        "id": "index-detail.breadth",
+        "kind": "ui",
+        "target": ".ds-breadth",
+        "title": "Độ rộng",
+        "titleEn": "Breadth",
+        "text": "Số mã tăng, đứng, giảm trong chỉ số. (Breadth)",
+        "textEn": "Stocks up, unchanged and down within the index. (Breadth)"
+      },
+      {
+        "id": "index-detail.heat",
+        "kind": "ui",
+        "target": ".ds-heat",
+        "title": "Bản đồ nhiệt",
+        "titleEn": "Heat map",
+        "text": "Các mã vốn hoá lớn trong chỉ số. (Heat)",
+        "textEn": "Large-cap stocks in the index. (Heat)"
+      },
+      {
+        "id": "index-detail.flow",
+        "kind": "func",
+        "target": ".ds-dtable:has(+ .ds-bars)",
+        "title": "Dòng tiền",
+        "titleEn": "Money flow",
+        "text": "Giá trị mua ròng 5 phiên của khối ngoại và toàn thị trường.",
+        "textEn": "Net buying over 5 sessions for foreign investors and the whole market."
+      },
+      {
+        "id": "index-detail.top",
+        "kind": "func",
+        "target": ".ds-podium",
+        "title": "Cổ phiếu nổi bật",
+        "titleEn": "Top stocks",
+        "text": "Xếp theo giá trị, khối lượng và khối ngoại mua ròng.",
+        "textEn": "Ranked by value, volume and net foreign buying."
+      },
+      {
+        "id": "index-detail.same",
+        "kind": "func",
+        "target": ".ds-appbar",
+        "title": "Dùng chung cho mọi chỉ số",
+        "titleEn": "Shared by all indices",
+        "text": "VN30, HNX30, HNX, UPCoM cùng một mẫu màn.",
+        "textEn": "VN30, HNX30, HNX and UPCoM use this template."
+      }
+    ],
+    "theme-detail": [
+      {
+        "id": "theme-detail.hero",
+        "kind": "ui",
+        "target": ".ds-hero",
+        "title": "Ảnh chủ đề",
+        "titleEn": "Theme image",
+        "text": "Cao 168px, nút quay lại và tìm kiếm nằm trên ảnh. (Hero)",
+        "textEn": "168px high, with back and search buttons over the image. (Hero)"
+      },
+      {
+        "id": "theme-detail.head",
+        "kind": "ui",
+        "target": ".ds-theme-head",
+        "title": "Tên chủ đề",
+        "titleEn": "Theme heading",
+        "text": "Thay đổi trung bình và số mã trong chủ đề. (Theme head)",
+        "textEn": "Average change and number of stocks in the theme. (Theme head)"
+      },
+      {
+        "id": "theme-detail.metrics",
+        "kind": "ui",
+        "target": ".ds-metric-row",
+        "title": "Chỉ số chính",
+        "titleEn": "Key metrics",
+        "text": "Vốn hoá, khối lượng khớp, P/E và P/B trung bình. (Metric)",
+        "textEn": "Market cap, matched volume, average P/E and P/B. (Metric)"
+      },
+      {
+        "id": "theme-detail.stocks",
+        "kind": "ui",
+        "target": ".ds-stockrow-list",
+        "title": "Cổ phiếu trong chủ đề",
+        "titleEn": "Stocks in the theme",
+        "text": "Giá, %, khối lượng; ngôi sao để theo dõi. (Stock row)",
+        "textEn": "Price, %, volume; star to follow. (Stock row)"
+      },
+      {
+        "id": "theme-detail.owners",
+        "kind": "ui",
+        "target": ".ds-splitbar",
+        "title": "Cơ cấu sở hữu",
+        "titleEn": "Ownership",
+        "text": "Tỷ lệ nước ngoài, tổ chức, cá nhân. (Split bar)",
+        "textEn": "Foreign, institutional and individual shares. (Split bar)"
+      },
+      {
+        "id": "theme-detail.tabbar",
+        "kind": "ui",
+        "target": ".ds-tabbar",
+        "title": "Thanh tab dưới",
+        "titleEn": "Bottom tab bar",
+        "text": "5 mục: Trang chủ, Thị trường, Giao dịch, Câu lạc bộ, Tài sản. Dính đáy, nền mờ 85%, chừa vùng an toàn 34px. (Tabbar --fixed)",
+        "textEn": "5 items: Home, Market, Trade, Club, Assets. Fixed to the bottom, 85% translucent background, 34px safe area. (Tabbar --fixed)"
+      },
+      {
+        "id": "theme-detail.follow",
+        "kind": "func",
+        "target": ".ds-stockrow-list > :first-child .ds-fav",
+        "title": "Theo dõi cổ phiếu",
+        "titleEn": "Follow stocks",
+        "text": "Ngôi sao thêm hoặc bỏ mã khỏi danh mục theo dõi.",
+        "textEn": "The star adds or removes a stock from the watchlist."
+      },
+      {
+        "id": "theme-detail.same",
+        "kind": "func",
+        "target": ".ds-theme-head",
+        "title": "Dùng chung cho mọi chủ đề",
+        "titleEn": "Shared by all themes",
+        "text": "Mọi chủ đề ngành cùng một mẫu màn, chỉ khác dữ liệu.",
+        "textEn": "Every sector theme uses this template with different data."
+      }
+    ],
+    "edge:market-suggest-none": [
+      {
+        "id": "market-suggest-none.state",
+        "kind": "func",
+        "target": "[data-ds-suggest-none]",
+        "title": "Thêm mã: không có mã phù hợp",
+        "titleEn": "Add stock: no match",
+        "text": "Tìm mã để thêm vào danh mục nhưng không có kết quả.",
+        "textEn": "Search for a stock to add to the watchlist, no results."
+      }
+    ],
+    "edge:events-empty": [
+      {
+        "id": "events-empty.state",
+        "kind": "func",
+        "target": "[data-ds-events-empty]",
+        "title": "Sự kiện: không có trong khoảng ngày",
+        "titleEn": "Events: none in date range",
+        "text": "Chọn khoảng ngày không có sự kiện.",
+        "textEn": "Pick a date range with no events."
+      }
+    ],
+    "trade": [
+      {
+        "id": "trade.account",
+        "kind": "ui",
+        "target": ".ds-acctsel",
+        "title": "Chọn tiểu khoản",
+        "titleEn": "Sub-account selector",
+        "text": "Xổ danh sách hết chiều ngang. (Acctsel, Dropdown)",
+        "textEn": "Opens a full-width list. (Acctsel, Dropdown)"
+      },
+      {
+        "id": "trade.orderbook",
+        "kind": "ui",
+        "target": ".ds-appbar__tools [data-ds-go=\"orderbook\"]",
+        "title": "Mở Sổ lệnh",
+        "titleEn": "Open order book",
+        "text": "Xem lệnh trong ngày và lịch sử lệnh.",
+        "textEn": "Today's orders and order history."
+      },
+      {
+        "id": "trade.portfolio",
+        "kind": "ui",
+        "target": ".ds-appbar__tools [data-ds-go=\"asset\"]",
+        "title": "Mở Danh mục",
+        "titleEn": "Open portfolio",
+        "text": "Mở màn Tài sản.",
+        "textEn": "Opens the Assets screen."
+      },
+      {
+        "id": "trade.mode",
+        "kind": "ui",
+        "target": ".ds-symbol .ds-tabs",
+        "title": "Lite hoặc Pro",
+        "titleEn": "Lite or Pro",
+        "text": "Lite đặt nhanh, Pro có đủ sổ lệnh. (Tab viên)",
+        "textEn": "Lite for quick orders, Pro with the full order book. (Pill tab)"
+      },
+      {
+        "id": "trade.price",
+        "kind": "ui",
+        "target": ".ds-pricehead",
+        "title": "Giá khớp",
+        "titleEn": "Last price",
+        "text": "Màu theo biến động; Thông tin CP mở Thông tin mã. (Pricehead --lg)",
+        "textEn": "Coloured by change; the info link opens Stock details. (Pricehead --lg)"
+      },
+      {
+        "id": "trade.side",
+        "kind": "ui",
+        "target": ".ds-trade--pro .ds-side",
+        "title": "Chiều lệnh",
+        "titleEn": "Order side",
+        "text": "Mua hoặc Bán; đổi luôn màu nút đặt lệnh. Cao 40px. (Side)",
+        "textEn": "Buy or Sell; also recolours the order button. 40px high. (Side)"
+      },
+      {
+        "id": "trade.type",
+        "kind": "ui",
+        "target": ".ds-trade--pro .ds-selectsheet",
+        "title": "Loại lệnh",
+        "titleEn": "Order type",
+        "text": "Mở bảng chọn LO, MP, ATO, ATC. (Select sheet)",
+        "textEn": "Opens a sheet with LO, MP, ATO, ATC. (Select sheet)"
+      },
+      {
+        "id": "trade.price-field",
+        "kind": "ui",
+        "target": ".ds-trade--pro [data-ds-field=\"price\"]",
+        "title": "Ô giá",
+        "titleEn": "Price field",
+        "text": "Nút − và + tăng giảm theo bước giá. (Stepper)",
+        "textEn": "− and + move by the price step. (Stepper)"
+      },
+      {
+        "id": "trade.qty-field",
+        "kind": "ui",
+        "target": ".ds-trade--pro [data-ds-field=\"qty\"]",
+        "title": "Ô khối lượng",
+        "titleEn": "Quantity field",
+        "text": "Bước 100 cổ phiếu. (Stepper)",
+        "textEn": "Steps of 100 shares. (Stepper)"
+      },
+      {
+        "id": "trade.submit",
+        "kind": "ui",
+        "target": ".ds-trade--pro [data-ds-order-cta]",
+        "title": "Nút đặt lệnh",
+        "titleEn": "Place order button",
+        "text": "Mở hộp xác nhận lệnh. Cao 44px. (Button --xl)",
+        "textEn": "Opens the order confirmation. 44px high. (Button --xl)"
+      },
+      {
+        "id": "trade.confirm",
+        "kind": "func",
+        "target": ".ds-trade--pro [data-ds-order-cta]",
+        "title": "Xác nhận trước khi gửi",
+        "titleEn": "Confirm before sending",
+        "text": "Hộp xác nhận hiện mã, loại lệnh, giá, khối lượng, giá trị ước tính. Xác nhận xong báo đặt lệnh thành công.",
+        "textEn": "The confirmation shows stock, order type, price, quantity and estimated value. A success message follows."
+      },
+      {
+        "id": "trade.steps",
+        "kind": "func",
+        "target": ".ds-trade--pro [data-ds-field=\"price\"]",
+        "title": "Bước giá, bước khối lượng",
+        "titleEn": "Price and quantity steps",
+        "text": "Theo dữ liệu mẫu HOSE: bước giá 0,01 / 0,05 / 0,10 tuỳ mức giá, khối lượng bước 100. Giả định, chờ xác nhận luật của Paave.",
+        "textEn": "Based on HOSE sample data: price steps of 0.01 / 0.05 / 0.10 by price level, quantity steps of 100. Assumption, pending Paave's own rules."
+      },
+      {
+        "id": "trade.value",
+        "kind": "func",
+        "target": ".ds-trade--pro .ds-kv__row--total",
+        "title": "Giá trị ước tính",
+        "titleEn": "Estimated value",
+        "text": "Giá × khối lượng × 1.000 đồng, tính lại mỗi khi đổi giá hoặc khối lượng.",
+        "textEn": "Price × quantity × 1,000 VND, recalculated on every change."
+      },
+      {
+        "id": "trade.lite-quick",
+        "kind": "func",
+        "target": ".ds-symbol [data-mode=\"lite\"]",
+        "title": "Chọn nhanh ở Lite",
+        "titleEn": "Quick picks in Lite",
+        "text": "Giá: Sàn, Tham chiếu, Trần. Khối lượng: 25%, 50%, 75%, Tối đa sức mua.",
+        "textEn": "Price: Floor, Reference, Ceiling. Quantity: 25%, 50%, 75% or Max of buying power."
+      },
+      {
+        "id": "trade.validation",
+        "kind": "func",
+        "target": ".ds-trade--pro [data-ds-field=\"qty\"]",
+        "title": "Lỗi nhập liệu (chưa có)",
+        "titleEn": "Input errors (not built)",
+        "text": "Màn chưa báo lỗi khi để trống, sai giá hoặc sai bước. Cần chủ dự án chốt luật.",
+        "textEn": "The screen does not yet report empty, invalid price or wrong step errors. The project owner needs to define the rules."
+      }
+    ],
+    "orderbook": [
+      {
+        "id": "orderbook.select",
+        "kind": "ui",
+        "target": "[data-ob-select]",
+        "title": "Chọn nhiều lệnh",
+        "titleEn": "Select orders",
+        "text": "Đổi thành Xong khi đang chọn; nhấn giữ một lệnh cũng bật. Ẩn ở tab Lịch sử lệnh.",
+        "textEn": "Turns into Done while selecting; holding an order also starts it. Hidden on the Order history tab."
+      },
+      {
+        "id": "orderbook.tabs",
+        "kind": "ui",
+        "target": ".ds-orderbook__tabbed > .ds-tabs",
+        "title": "Sổ lệnh, Lịch sử lệnh",
+        "titleEn": "Order book, Order history",
+        "text": "Lệnh trong ngày và các phiên trước. Màn này không có thanh tab dưới. (Tab tiêu đề)",
+        "textEn": "Today's orders and past sessions. This screen has no bottom tab bar. (Title tab)"
+      },
+      {
+        "id": "orderbook.search",
+        "kind": "ui",
+        "target": ".ds-orderbook__search",
+        "title": "Tìm mã",
+        "titleEn": "Find stock",
+        "text": "Lọc ngay khi gõ. (Input)",
+        "textEn": "Filters as you type. (Input)"
+      },
+      {
+        "id": "orderbook.status",
+        "kind": "ui",
+        "target": ".ds-orderbook__chips",
+        "title": "Lọc trạng thái",
+        "titleEn": "Status filter",
+        "text": "Kèm số lệnh, cuộn ngang. (Chip tab --sm)",
+        "textEn": "With order counts, scrolls sideways. (Chip tab --sm)"
+      },
+      {
+        "id": "orderbook.side",
+        "kind": "ui",
+        "target": ".ds-orderbook__head .ds-tabs",
+        "title": "Lọc chiều lệnh",
+        "titleEn": "Side filter",
+        "text": "Tất cả, Mua, Bán. (Tab viên)",
+        "textEn": "All, Buy, Sell. (Pill tab)"
+      },
+      {
+        "id": "orderbook.row",
+        "kind": "ui",
+        "target": ".ds-orderrow",
+        "title": "Dòng lệnh",
+        "titleEn": "Order row",
+        "text": "Màu theo chiều lệnh; thanh sát đáy là phần trăm đã khớp. Bấm mở Chi tiết lệnh. (Order row)",
+        "textEn": "Coloured by side; the bar at the bottom shows the matched percentage. Tap for Order details. (Order row)"
+      },
+      {
+        "id": "orderbook.cancel-many",
+        "kind": "func",
+        "target": "[data-ob-select]",
+        "title": "Huỷ nhiều lệnh",
+        "titleEn": "Cancel several orders",
+        "text": "Chỉ chọn được lệnh còn hiệu lực trong tab Sổ lệnh.",
+        "textEn": "Only active orders on the Order book tab can be selected."
+      },
+      {
+        "id": "orderbook.history",
+        "kind": "func",
+        "target": "[data-ob-tab=\"history\"]",
+        "title": "Lịch sử lệnh",
+        "titleEn": "Order history",
+        "text": "7 ngày, 30 ngày (mặc định), 3 tháng hoặc tự chọn; nhóm theo ngày, có tổng giá trị mua và bán đã khớp.",
+        "textEn": "7 days, 30 days (default), 3 months or custom; grouped by day, with total matched buy and sell value."
+      },
+      {
+        "id": "orderbook.filter",
+        "kind": "func",
+        "target": "[data-ob-tab=\"history\"]",
+        "title": "Bộ lọc lịch sử",
+        "titleEn": "History filter",
+        "text": "Trạng thái: Đã khớp, Khớp một phần, Đã huỷ, Từ chối. Chiều: Mua, Bán. Nút chính ghi số lệnh kết quả.",
+        "textEn": "Status: Matched, Partly matched, Cancelled, Rejected. Side: Buy, Sell. The main button shows the result count."
+      }
+    ],
+    "order-detail": [
+      {
+        "id": "order-detail.head",
+        "kind": "ui",
+        "target": ".ds-orderdetail__head",
+        "title": "Đầu lệnh",
+        "titleEn": "Order heading",
+        "text": "Chiều lệnh theo màu Mua, Bán; trạng thái và mã. (Badge)",
+        "textEn": "Side in Buy/Sell colour; status and stock code. (Badge)"
+      },
+      {
+        "id": "order-detail.info",
+        "kind": "ui",
+        "target": ".ds-kv",
+        "title": "Thông tin lệnh",
+        "titleEn": "Order information",
+        "text": "Số hiệu, thời gian, loại, giá, khối lượng, giá trị và phí ước tính. Dòng cao tối thiểu 44px. (Kv --lines)",
+        "textEn": "Number, time, type, price, quantity, estimated value and fee. Rows at least 44px high. (Kv --lines)"
+      },
+      {
+        "id": "order-detail.actions",
+        "kind": "ui",
+        "target": ".ds-actionbar",
+        "title": "Huỷ lệnh, Sửa lệnh",
+        "titleEn": "Cancel, Modify",
+        "text": "Dính đáy. (Action bar --fixed)",
+        "textEn": "Fixed to the bottom. (Action bar --fixed)"
+      },
+      {
+        "id": "order-detail.cancel",
+        "kind": "func",
+        "target": "[data-od-cancel]",
+        "title": "Huỷ lệnh",
+        "titleEn": "Cancel order",
+        "text": "Chỉ với lệnh chờ khớp hoặc khớp một phần; luôn hỏi xác nhận trước.",
+        "textEn": "Only for pending or partly matched orders; always asks for confirmation."
+      },
+      {
+        "id": "order-detail.modify",
+        "kind": "func",
+        "target": ".ds-actionbar [data-ds-go]",
+        "title": "Sửa lệnh",
+        "titleEn": "Modify order",
+        "text": "Chỉ bật với lệnh LO còn hiệu lực. Lệnh MP, ATO, ATC không sửa được.",
+        "textEn": "Enabled only for active LO orders. MP, ATO and ATC orders cannot be modified."
+      },
+      {
+        "id": "order-detail.same",
+        "kind": "func",
+        "target": ".ds-orderdetail__head",
+        "title": "Dùng chung cho mọi lệnh",
+        "titleEn": "Shared by all orders",
+        "text": "Các trạng thái lệnh là biến thể của màn này.",
+        "textEn": "Order statuses are variants of this screen."
+      }
+    ],
+    "order-modify": [
+      {
+        "id": "order-modify.mode",
+        "kind": "ui",
+        "target": ".ds-symbol .ds-tabs",
+        "title": "Lite hoặc Pro",
+        "titleEn": "Lite or Pro",
+        "text": "Giá và khối lượng đang sửa giữ nguyên khi đổi chế độ. (Tab viên)",
+        "textEn": "Edited price and quantity are kept when the mode changes. (Pill tab)"
+      },
+      {
+        "id": "order-modify.price",
+        "kind": "ui",
+        "target": ".ds-pricehead",
+        "title": "Giá khớp",
+        "titleEn": "Last price",
+        "text": "Thông tin CP mở Thông tin mã. (Pricehead --lg)",
+        "textEn": "The info link opens Stock details. (Pricehead --lg)"
+      },
+      {
+        "id": "order-modify.locked",
+        "kind": "ui",
+        "target": ".ds-trade--pro .ds-locked",
+        "title": "Phần bị khoá",
+        "titleEn": "Locked fields",
+        "text": "Chiều lệnh và loại lệnh mờ 60%, không bấm được. (Side, Select sheet)",
+        "textEn": "Side and order type are at 60% opacity and cannot be changed. (Side, Select sheet)"
+      },
+      {
+        "id": "order-modify.price-field",
+        "kind": "ui",
+        "target": ".ds-trade--pro [data-ds-field=\"price\"]",
+        "title": "Ô giá",
+        "titleEn": "Price field",
+        "text": "Bắt đầu từ giá lệnh gốc. (Stepper)",
+        "textEn": "Starts from the original price. (Stepper)"
+      },
+      {
+        "id": "order-modify.qty-field",
+        "kind": "ui",
+        "target": ".ds-trade--pro [data-ds-field=\"qty\"]",
+        "title": "Ô khối lượng",
+        "titleEn": "Quantity field",
+        "text": "Bắt đầu từ khối lượng lệnh gốc, bước 100. (Stepper)",
+        "textEn": "Starts from the original quantity, steps of 100. (Stepper)"
+      },
+      {
+        "id": "order-modify.submit",
+        "kind": "ui",
+        "target": "[data-om-submit]",
+        "title": "Nút Sửa lệnh",
+        "titleEn": "Modify button",
+        "text": "Khoá cho tới khi giá hoặc khối lượng khác lệnh gốc. (Button --primary --xl)",
+        "textEn": "Disabled until price or quantity differs from the original. (Button --primary --xl)"
+      },
+      {
+        "id": "order-modify.scope",
+        "kind": "func",
+        "target": ".ds-trade--pro [data-ds-field=\"price\"]",
+        "title": "Được sửa gì",
+        "titleEn": "What can change",
+        "text": "Chỉ sửa giá và khối lượng của lệnh LO đang chờ khớp hoặc khớp một phần.",
+        "textEn": "Only price and quantity of an LO order that is pending or partly matched."
+      },
+      {
+        "id": "order-modify.confirm",
+        "kind": "func",
+        "target": "[data-om-submit]",
+        "title": "Xác nhận",
+        "titleEn": "Confirmation",
+        "text": "Hộp xác nhận hiện giá, khối lượng, loại lệnh, giá trị ước tính. Xong thì báo thành công và về Sổ lệnh.",
+        "textEn": "The confirmation shows price, quantity, type and estimated value. Success then leads back to the Order book."
+      },
+      {
+        "id": "order-modify.validation",
+        "kind": "func",
+        "target": ".ds-trade--pro [data-ds-field=\"qty\"]",
+        "title": "Lỗi nhập liệu (chưa có)",
+        "titleEn": "Input errors (not built)",
+        "text": "Màn chưa báo lỗi nhập liệu. Cần chủ dự án chốt luật.",
+        "textEn": "The screen does not yet report input errors. The project owner needs to define the rules."
+      }
+    ],
+    "edge:orderbook-empty": [
+      {
+        "id": "orderbook-empty.state",
+        "kind": "func",
+        "target": "[data-ob-empty]",
+        "title": "Lọc không còn lệnh",
+        "titleEn": "Filter leaves no orders",
+        "text": "Lọc Đã huỷ và Bán.",
+        "textEn": "Filter Cancelled and Sell."
+      }
+    ],
+    "edge:orderbook-search-none": [
+      {
+        "id": "orderbook-search-none.state",
+        "kind": "func",
+        "target": "[data-ob-empty]",
+        "title": "Tìm mã không thấy",
+        "titleEn": "Stock code not found",
+        "text": "Gõ mã không có trong sổ lệnh.",
+        "textEn": "Type a code that is not in the order book."
+      }
+    ],
+    "edge:orderhist-empty": [
+      {
+        "id": "orderhist-empty.state",
+        "kind": "func",
+        "target": "[data-oh-empty]",
+        "title": "Lịch sử lệnh: không có lệnh phù hợp",
+        "titleEn": "Order history: no matching orders",
+        "text": "Lọc Từ chối và Bán trong 30 ngày.",
+        "textEn": "Filter Rejected and Sell over 30 days."
+      }
+    ],
+    "club": [
+      {
+        "id": "club.tabs",
+        "kind": "ui",
+        "target": ".ds-tabs--lg > .ds-tablist",
+        "title": "Tab Câu lạc bộ",
+        "titleEn": "Club tabs",
+        "text": "Cộng đồng, Bảng xếp hạng, Tác nhân. (Tab tiêu đề)",
+        "textEn": "Community, Leaderboard, Agents. (Title tab)"
+      },
+      {
+        "id": "club.scope",
+        "kind": "ui",
+        "target": ".ds-chip-tabs--sm",
+        "title": "Phạm vi xếp hạng",
+        "titleEn": "Ranking scope",
+        "text": "Tổng, Tất cả thử thách, Thử thách. (Chip tab --sm)",
+        "textEn": "Overall, All challenges, Challenge. (Chip tab --sm)"
+      },
+      {
+        "id": "club.period",
+        "kind": "ui",
+        "target": ".ds-tabpanel .ds-tabs--pill",
+        "title": "Kỳ xếp hạng",
+        "titleEn": "Ranking period",
+        "text": "Hôm nay, Tuần, Tháng, Năm, Tất cả. (Tab viên)",
+        "textEn": "Today, Week, Month, Year, All. (Pill tab)"
+      },
+      {
+        "id": "club.podium",
+        "kind": "ui",
+        "target": ".ds-podium",
+        "title": "Ba người dẫn đầu",
+        "titleEn": "Top three",
+        "text": "Ảnh đại diện có vòng màu, lợi nhuận %. (Podium, Avatar --ring)",
+        "textEn": "Ringed avatars with % return. (Podium, Avatar --ring)"
+      },
+      {
+        "id": "club.list",
+        "kind": "ui",
+        "target": ".ds-ranklist",
+        "title": "Danh sách xếp hạng",
+        "titleEn": "Ranking list",
+        "text": "Thứ hạng, mức đổi hạng, lợi nhuận %. (Rank list, Delta)",
+        "textEn": "Rank, rank change, % return. (Rank list, Delta)"
+      },
+      {
+        "id": "club.ai",
+        "kind": "ui",
+        "target": ".ds-fab",
+        "title": "Nút Paave AI",
+        "titleEn": "Paave AI button",
+        "text": "Nút nổi kéo được, mở Paave AI. (FAB)",
+        "textEn": "Draggable floating button that opens Paave AI. (FAB)"
+      },
+      {
+        "id": "club.tabbar",
+        "kind": "ui",
+        "target": ".ds-tabbar",
+        "title": "Thanh tab dưới",
+        "titleEn": "Bottom tab bar",
+        "text": "5 mục: Trang chủ, Thị trường, Giao dịch, Câu lạc bộ, Tài sản. Dính đáy, nền mờ 85%, chừa vùng an toàn 34px. (Tabbar --fixed)",
+        "textEn": "5 items: Home, Market, Trade, Club, Assets. Fixed to the bottom, 85% translucent background, 34px safe area. (Tabbar --fixed)"
+      },
+      {
+        "id": "club.rank-rule",
+        "kind": "func",
+        "target": ".ds-accordion",
+        "title": "Quy tắc xếp hạng",
+        "titleEn": "Ranking rule",
+        "text": "Theo chữ trên màn: có ít nhất một lệnh đã khớp là được xếp hạng theo tỷ suất sinh lời; cập nhật 30 phút một lần trong giờ giao dịch (09:00–15:30, thứ Hai đến thứ Sáu).",
+        "textEn": "As stated on screen: at least one matched order is needed, ranked by return; updated every 30 minutes in trading hours (09:00–15:30, Monday to Friday)."
+      },
+      {
+        "id": "club.rank-conflict",
+        "kind": "func",
+        "target": ".ds-ranklist",
+        "title": "Cần thống nhất số lệnh tối thiểu",
+        "titleEn": "Minimum orders to be settled",
+        "text": "Dòng chú thích ghi \"từ 5 lệnh khớp trong kỳ\", còn quy tắc ghi \"ít nhất một lệnh\". Chờ chủ dự án xác nhận.",
+        "textEn": "The note says \"5 or more matched orders in the period\" but the rule says \"at least one\". Pending the project owner."
+      },
+      {
+        "id": "club.virtual",
+        "kind": "func",
+        "target": ".ds-podium",
+        "title": "Kết quả đầu tư ảo",
+        "titleEn": "Virtual results",
+        "text": "Thứ hạng không dự báo kết quả giao dịch thật.",
+        "textEn": "Rankings do not predict real trading results."
+      },
+      {
+        "id": "club.pending",
+        "kind": "func",
+        "target": ".ds-tabs--lg > .ds-tablist",
+        "title": "Nội dung chưa có",
+        "titleEn": "Content not ready",
+        "text": "Tab Cộng đồng, Tác nhân và mục thử thách đang ghi \"Nội dung đang được hoàn thiện.\"",
+        "textEn": "The Community and Agents tabs and the challenge views show \"Nội dung đang được hoàn thiện.\""
+      }
+    ],
+    "post-detail": [
+      {
+        "id": "post-detail.author",
+        "kind": "ui",
+        "target": ".ds-post--detail .ds-avatar",
+        "title": "Người đăng",
+        "titleEn": "Author",
+        "text": "Ảnh đại diện, tên, nhãn Tác nhân và thời gian đăng. (Post, Avatar)",
+        "textEn": "Avatar, name, Agent label and posting time. (Post, Avatar)"
+      },
+      {
+        "id": "post-detail.more",
+        "kind": "ui",
+        "target": ".ds-post__more",
+        "title": "Tuỳ chọn bài đăng",
+        "titleEn": "Post options",
+        "text": "Sao chép liên kết, Chia sẻ, Tắt thông báo, Báo cáo. (Offcanvas --bottom)",
+        "textEn": "Copy link, Share, Mute, Report. (Offcanvas --bottom)"
+      },
+      {
+        "id": "post-detail.figures",
+        "kind": "ui",
+        "target": ".ds-statgrid",
+        "title": "Số liệu chính",
+        "titleEn": "Key figures",
+        "text": "Các số nổi bật của bài, tăng giảm theo token giao dịch. (Statgrid)",
+        "textEn": "Headline figures of the post, coloured by trading tokens. (Statgrid)"
+      },
+      {
+        "id": "post-detail.stock",
+        "kind": "ui",
+        "target": ".ds-stockcard",
+        "title": "Thẻ mã liên quan",
+        "titleEn": "Related stock card",
+        "text": "Giá, biến động 30 phiên, khối lượng và ngày dữ liệu. (Stock card)",
+        "textEn": "Price, 30-session change, volume and data date. (Stock card)"
+      },
+      {
+        "id": "post-detail.comments",
+        "kind": "ui",
+        "target": ".ds-comments",
+        "title": "Bình luận",
+        "titleEn": "Comments",
+        "text": "Danh sách bình luận, có nhãn cho tác nhân. (Comments)",
+        "textEn": "Comment list, with a label for agents. (Comments)"
+      },
+      {
+        "id": "post-detail.source",
+        "kind": "func",
+        "target": ".ds-post__sources",
+        "title": "Nguồn và miễn trừ",
+        "titleEn": "Sources and disclaimer",
+        "text": "Bài do tác nhân tổng hợp, có danh sách nguồn và dòng \"Không phải khuyến nghị đầu tư\".",
+        "textEn": "Written by an agent, with a source list and a \"not investment advice\" notice."
+      },
+      {
+        "id": "post-detail.comment",
+        "kind": "func",
+        "target": ".ds-comments",
+        "title": "Bình luận",
+        "titleEn": "Comments",
+        "text": "Chỉ xem. Theo chữ trên màn, bình luận sẽ mở cho thành viên ở bản sau.",
+        "textEn": "Read only. As stated on screen, commenting opens to members in a later version."
+      }
+    ],
+    "chat": [
+      {
+        "id": "chat.header",
+        "kind": "ui",
+        "target": ".ds-chat__header",
+        "title": "Đầu khung chat",
+        "titleEn": "Chat header",
+        "text": "Tên trợ lý và nút × để đóng. Chat luôn hết bề rộng. (Chat --page)",
+        "textEn": "Assistant name and × to close. Chat is always full width. (Chat --page)"
+      },
+      {
+        "id": "chat.ask",
+        "kind": "ui",
+        "target": "[data-ds-chat-ask]",
+        "title": "Câu hỏi gợi ý",
+        "titleEn": "Suggested question",
+        "text": "Bấm để gửi ngay câu hỏi đó. (Button --outline2 --sm)",
+        "textEn": "Tap to send that question. (Button --outline2 --sm)"
+      },
+      {
+        "id": "chat.compose",
+        "kind": "ui",
+        "target": ".ds-chat__foot",
+        "title": "Ô soạn",
+        "titleEn": "Composer",
+        "text": "Tự cao tới 120px; nút gửi khoá khi trống. Lưu ý về AI nằm bên dưới. (Control --xl)",
+        "textEn": "Grows up to 120px; send is disabled when empty. The AI notice sits below. (Control --xl)"
+      },
+      {
+        "id": "chat.scope",
+        "kind": "func",
+        "target": ".x-ai__list",
+        "title": "Paave AI làm được gì",
+        "titleEn": "What Paave AI does",
+        "text": "Dữ liệu thị trường, doanh nghiệp, đầu tư ảo, cảnh báo và danh mục theo dõi. Gõ /help để xem mọi việc.",
+        "textEn": "Market data, companies, virtual investing, alerts and watchlists. Type /help to see everything."
+      },
+      {
+        "id": "chat.order-confirm",
+        "kind": "func",
+        "target": ".ds-chat__foot",
+        "title": "Đặt lệnh qua chat",
+        "titleEn": "Orders by chat",
+        "text": "Chỉ với đầu tư ảo và chỉ sau khi người dùng xác nhận.",
+        "textEn": "Virtual investing only, and only after the user confirms."
+      },
+      {
+        "id": "chat.feedback",
+        "kind": "func",
+        "target": ".ds-chat__msg--ai:not(.ds-chat__msg--ai ~ .ds-chat__msg--ai) .ds-chat__actions",
+        "title": "Phản hồi câu trả lời",
+        "titleEn": "Answer feedback",
+        "text": "Chép, Hữu ích, Chưa tốt, Trả lời lại.",
+        "textEn": "Copy, Helpful, Not good, Regenerate."
+      },
+      {
+        "id": "chat.notice",
+        "kind": "func",
+        "target": ".ds-chat__note",
+        "title": "Lưu ý bắt buộc",
+        "titleEn": "Required notice",
+        "text": "Luôn hiện: câu trả lời của AI có thể sai, không phải khuyến nghị đầu tư.",
+        "textEn": "Always shown: AI answers can be wrong and are not investment advice."
+      }
+    ],
+    "asset": [
+      {
+        "id": "asset.account",
+        "kind": "ui",
+        "target": ".ds-acctsel",
+        "title": "Chọn tiểu khoản",
+        "titleEn": "Sub-account selector",
+        "text": "Mở sẵn tiểu khoản ký quỹ. (Acctsel, Dropdown)",
+        "textEn": "Opens on the margin sub-account. (Acctsel, Dropdown)"
+      },
+      {
+        "id": "asset.tabs",
+        "kind": "ui",
+        "target": ".ds-tabs--lg > .ds-tablist",
+        "title": "Tab tài sản",
+        "titleEn": "Asset tabs",
+        "text": "Tài sản, Danh mục, Lãi lỗ, Sao kê tiền. (Tab tiêu đề)",
+        "textEn": "Assets, Portfolio, Profit/loss, Cash statement. (Title tab)"
+      },
+      {
+        "id": "asset.total",
+        "kind": "ui",
+        "target": ".ds-assetcard",
+        "title": "Tổng tài sản",
+        "titleEn": "Total assets",
+        "text": "Kèm lãi lỗ hôm nay; con mắt ẩn số dư. (Asset card)",
+        "textEn": "With today's profit/loss; the eye hides the balance. (Asset card)"
+      },
+      {
+        "id": "asset.metrics",
+        "kind": "ui",
+        "target": ".ds-metric-row",
+        "title": "Chỉ số tài sản",
+        "titleEn": "Asset metrics",
+        "text": "Lãi đã thực hiện, tài sản ròng, tiền có thể rút. (Metric)",
+        "textEn": "Realised profit, net assets, withdrawable cash. (Metric)"
+      },
+      {
+        "id": "asset.debt",
+        "kind": "ui",
+        "target": ".ds-debtcard",
+        "title": "Cảnh báo dư nợ margin",
+        "titleEn": "Margin debt alert",
+        "text": "Nền và viền màu lỗi, kèm nút Trả nợ. (Debt card)",
+        "textEn": "Error-tinted background and border, with a Repay button. (Debt card)"
+      },
+      {
+        "id": "asset.structure",
+        "kind": "ui",
+        "target": ".ds-donut",
+        "title": "Cơ cấu tài sản",
+        "titleEn": "Asset structure",
+        "text": "Cổ phiếu và tiền; phần lớn nhất hiện giữa vòng. (Donut)",
+        "textEn": "Stocks and cash; the largest share is shown in the centre. (Donut)"
+      },
+      {
+        "id": "asset.cash",
+        "kind": "ui",
+        "target": ".ds-breakdown",
+        "title": "Chi tiết tiền",
+        "titleEn": "Cash breakdown",
+        "text": "Dòng có mũi tên mở thành phần con. (Breakdown, Collapse)",
+        "textEn": "Rows with an arrow expand. (Breakdown, Collapse)"
+      },
+      {
+        "id": "asset.actions",
+        "kind": "ui",
+        "target": ".ds-asset-actions",
+        "title": "Rút tiền, Nộp tiền",
+        "titleEn": "Withdraw, Deposit",
+        "text": "Hai nút chia đôi hàng, cao 44px. (Button --xl)",
+        "textEn": "Two equal buttons, 44px high. (Button --xl)"
+      },
+      {
+        "id": "asset.tabbar",
+        "kind": "ui",
+        "target": ".ds-tabbar",
+        "title": "Thanh tab dưới",
+        "titleEn": "Bottom tab bar",
+        "text": "5 mục: Trang chủ, Thị trường, Giao dịch, Câu lạc bộ, Tài sản. Dính đáy, nền mờ 85%, chừa vùng an toàn 34px. (Tabbar --fixed)",
+        "textEn": "5 items: Home, Market, Trade, Club, Assets. Fixed to the bottom, 85% translucent background, 34px safe area. (Tabbar --fixed)"
+      },
+      {
+        "id": "asset.hide",
+        "kind": "func",
+        "target": "[data-ds-asset-eye]",
+        "title": "Ẩn số dư",
+        "titleEn": "Hide balance",
+        "text": "Con mắt ẩn mọi số tiền trong tab.",
+        "textEn": "The eye hides every amount in the tab."
+      },
+      {
+        "id": "asset.portfolio",
+        "kind": "func",
+        "target": ".ds-tabs--lg > .ds-tablist > :nth-child(2)",
+        "title": "Danh mục",
+        "titleEn": "Portfolio",
+        "text": "Phân bổ và lãi lỗ theo mã; danh sách đang nắm giữ sắp xếp được, bấm mã mở Thông tin mã.",
+        "textEn": "Allocation and profit/loss by stock; the holdings list can be sorted and opens Stock details."
+      },
+      {
+        "id": "asset.pnl",
+        "kind": "func",
+        "target": ".ds-tabs--lg > .ds-tablist > :nth-child(3)",
+        "title": "Lãi lỗ",
+        "titleEn": "Profit/loss",
+        "text": "Đường luỹ kế theo ngày trong kỳ chọn; tổng lãi, lỗ, phí thuế và các lệnh đã bán.",
+        "textEn": "Cumulative daily line for the chosen period; total profit, loss, fees and taxes, and sold orders."
+      },
+      {
+        "id": "asset.statement",
+        "kind": "func",
+        "target": ".ds-tabs--lg > .ds-tablist > :nth-child(4)",
+        "title": "Sao kê tiền",
+        "titleEn": "Cash statement",
+        "text": "Số dư đầu kỳ, cuối kỳ và từng giao dịch, tách tiền tại công ty và tiền tại VSD.",
+        "textEn": "Opening and closing balance and each transaction, split between cash at the broker and at VSD."
+      }
+    ],
+    "more": [
+      {
+        "id": "more.account",
+        "kind": "ui",
+        "target": ".ds-navlist",
+        "title": "Nhóm Tài khoản",
+        "titleEn": "Account group",
+        "text": "Hồ sơ, Bảo mật, Cộng đồng, Cài đặt ứng dụng, Quản lý tài khoản. (Navlist --card)",
+        "textEn": "Profile, Security, Community, App settings, Account management. (Navlist --card)"
+      },
+      {
+        "id": "more.ai",
+        "kind": "ui",
+        "target": "[data-ds-go=\"chat\"]",
+        "title": "Hỏi Paave AI",
+        "titleEn": "Ask Paave AI",
+        "text": "Mở khung chat Paave AI. (Navlist)",
+        "textEn": "Opens the Paave AI chat. (Navlist)"
+      },
+      {
+        "id": "more.logout",
+        "kind": "ui",
+        "target": ".ds-btn--danger",
+        "title": "Đăng xuất",
+        "titleEn": "Log out",
+        "text": "Nền và viền màu lỗi, cao 48px; không dùng màu Bán. (Button --danger --xxl)",
+        "textEn": "Error-tinted, 48px high; never uses the Sell colour. (Button --danger --xxl)"
+      },
+      {
+        "id": "more.links",
+        "kind": "func",
+        "target": ".ds-navlist:nth-of-type(3)",
+        "title": "Mục chưa có màn",
+        "titleEn": "Items without a screen",
+        "text": "Ngoài nhóm Tài khoản và Hỏi Paave AI, các mục còn lại mới là giữ chỗ, chưa mở màn nào.",
+        "textEn": "Apart from the Account group and Ask Paave AI, the remaining items are placeholders and open nothing yet."
+      },
+      {
+        "id": "more.plans",
+        "kind": "func",
+        "target": ".ds-note",
+        "title": "Thông báo gói trả phí",
+        "titleEn": "Paid plan notice",
+        "text": "Hiện mọi tính năng đang mở; sẽ báo trong ứng dụng trước khi đổi quyền truy cập.",
+        "textEn": "All features are open for now; changes to access will be announced in the app first."
+      }
+    ],
+    "profile": [
+      {
+        "id": "profile.card",
+        "kind": "ui",
+        "target": ".ds-profile",
+        "title": "Thẻ hồ sơ",
+        "titleEn": "Profile card",
+        "text": "Ảnh đại diện, tên và tên đăng nhập. (Profile --center)",
+        "textEn": "Avatar, name and username. (Profile --center)"
+      },
+      {
+        "id": "profile.info",
+        "kind": "ui",
+        "target": ".ds-navlist",
+        "title": "Thông tin cá nhân",
+        "titleEn": "Personal information",
+        "text": "Họ và tên, Tên đăng nhập, Email, Tiểu sử. (Navlist --card)",
+        "textEn": "Full name, Username, Email, Bio. (Navlist --card)"
+      },
+      {
+        "id": "profile.security",
+        "kind": "ui",
+        "target": "[data-ds-go=\"security\"]",
+        "title": "Xác thực hai bước",
+        "titleEn": "Two-factor authentication",
+        "text": "Mở màn Xác thực hai bước.",
+        "textEn": "Opens Two-factor authentication."
+      },
+      {
+        "id": "profile.community",
+        "kind": "ui",
+        "target": "[data-ds-go=\"community\"]",
+        "title": "Cài đặt cộng đồng",
+        "titleEn": "Community settings",
+        "text": "Mở màn Cộng đồng.",
+        "textEn": "Opens Community."
+      },
+      {
+        "id": "profile.items",
+        "kind": "func",
+        "target": ".ds-navlist:has([data-ds-go=\"security\"])",
+        "title": "Mục chưa có màn",
+        "titleEn": "Items without a screen",
+        "text": "Đổi mật khẩu và Phương thức đăng nhập chưa có màn riêng trong bản này.",
+        "textEn": "Change password and Sign-in methods have no screen in this version."
+      }
+    ],
+    "security": [
+      {
+        "id": "security.verify",
+        "kind": "ui",
+        "target": "form[data-2fa]",
+        "title": "Xác minh khi đăng nhập",
+        "titleEn": "Login verification",
+        "text": "Chọn Tắt, Mã qua email, Ứng dụng xác thực hoặc Passkey rồi bấm Lưu. Lựa chọn chưa dùng được thì mờ, kèm lý do. (Card --flat, Radio)",
+        "textEn": "Choose Off, Email code, Authenticator app or Passkey, then Save. Unavailable options are dimmed with a reason. (Card --flat, Radio)"
+      },
+      {
+        "id": "security.app",
+        "kind": "ui",
+        "target": "[data-2fa] ~ .ds-card",
+        "title": "Ứng dụng xác thực",
+        "titleEn": "Authenticator app",
+        "text": "Trạng thái và nút thiết lập ứng dụng tạo mã 6 chữ số. (Card --flat)",
+        "textEn": "Status and setup button for a 6-digit code app. (Card --flat)"
+      },
+      {
+        "id": "security.passkey",
+        "kind": "ui",
+        "target": "[data-2fa] ~ .ds-card:last-child",
+        "title": "Passkey",
+        "titleEn": "Passkey",
+        "text": "Trạng thái và nút Thêm passkey. (Card --flat)",
+        "textEn": "Status and the Add passkey button. (Card --flat)"
+      },
+      {
+        "id": "security.rule",
+        "kind": "func",
+        "target": "[data-2fa] [value=\"app\"]",
+        "title": "Điều kiện chọn cách xác minh",
+        "titleEn": "Method requirements",
+        "text": "Ứng dụng xác thực và Passkey chỉ chọn được sau khi đã thiết lập.",
+        "textEn": "Authenticator app and Passkey can be chosen only after setup."
+      },
+      {
+        "id": "security.login",
+        "kind": "func",
+        "target": "[data-2fa] .ds-card__title",
+        "title": "Khi bật",
+        "titleEn": "When on",
+        "text": "Đăng nhập bằng mật khẩu sẽ yêu cầu thêm một mã.",
+        "textEn": "Signing in with a password also requires a code."
+      }
+    ],
+    "community": [
+      {
+        "id": "community.intro",
+        "kind": "ui",
+        "target": ".ds-message",
+        "title": "Lời giới thiệu",
+        "titleEn": "Introduction",
+        "text": "Nêu mặc định là công khai. (Message --soft)",
+        "textEn": "States that the default is public. (Message --soft)"
+      },
+      {
+        "id": "community.public",
+        "kind": "ui",
+        "target": ".ds-card",
+        "title": "Danh mục công khai",
+        "titleEn": "Public portfolio",
+        "text": "Nhãn \"Luôn bật\", không có công tắc. (Card --flat, Badge --text)",
+        "textEn": "\"Always on\" label, no switch. (Card --flat, Badge --text)"
+      },
+      {
+        "id": "community.public-rule",
+        "kind": "func",
+        "target": ".ds-card",
+        "title": "Danh mục ảo luôn công khai",
+        "titleEn": "Virtual portfolio always public",
+        "text": "Để nhật ký và bảng xếp hạng xác thực được; không có tuỳ chọn tắt.",
+        "textEn": "So that logs and rankings can be verified; it cannot be turned off."
+      },
+      {
+        "id": "community.lists",
+        "kind": "func",
+        "target": ".ds-note:not(.ds-note ~ .ds-note)",
+        "title": "Danh sách trống",
+        "titleEn": "Empty lists",
+        "text": "Tác giả đã tắt tiếng và Báo cáo của tôi đang ở trạng thái chưa có gì.",
+        "textEn": "Muted authors and My reports are shown in their empty state."
+      }
+    ],
+    "app-settings": [
+      {
+        "id": "app-settings.lang",
+        "kind": "ui",
+        "target": ".ds-selectsheet",
+        "title": "Ngôn ngữ ứng dụng",
+        "titleEn": "App language",
+        "text": "English, 한국어, Tiếng Việt, 简体中文; ô chọn có cờ. (Select sheet)",
+        "textEn": "English, 한국어, Tiếng Việt, 简体中文; the field shows a flag. (Select sheet)"
+      },
+      {
+        "id": "app-settings.theme",
+        "kind": "ui",
+        "target": ".ds-tabs--pill",
+        "title": "Giao diện",
+        "titleEn": "Appearance",
+        "text": "Hệ thống, Sáng, Tối. (Tab viên --fill)",
+        "textEn": "System, Light, Dark. (Pill tab --fill)"
+      },
+      {
+        "id": "app-settings.font",
+        "kind": "ui",
+        "target": ".ds-slider",
+        "title": "Cỡ chữ",
+        "titleEn": "Text size",
+        "text": "5 mức, xem trước ngay bên dưới; Mặc định để trả về mức ban đầu. (Slider)",
+        "textEn": "5 steps with a live preview; Default restores the original. (Slider)"
+      },
+      {
+        "id": "app-settings.price",
+        "kind": "ui",
+        "target": "[aria-labelledby=\"set-price-h\"]",
+        "title": "Hiển thị giá",
+        "titleEn": "Price display",
+        "text": "Tự động, số thập phân (26,60) hoặc giá đầy đủ (26.600). (Choice list)",
+        "textEn": "Automatic, decimal (26,60) or full price (26.600). (Choice list)"
+      },
+      {
+        "id": "app-settings.date",
+        "kind": "ui",
+        "target": "[aria-labelledby=\"set-date-h\"]",
+        "title": "Định dạng ngày giờ",
+        "titleEn": "Date and time format",
+        "text": "Mỗi lựa chọn có ví dụ bên cạnh. (Choice list)",
+        "textEn": "Each option shows an example. (Choice list)"
+      },
+      {
+        "id": "app-settings.switches",
+        "kind": "ui",
+        "target": ".ds-navlist .ds-switch",
+        "title": "Công tắc Paave AI",
+        "titleEn": "Paave AI switch",
+        "text": "Bật, tắt ngay trên dòng. (Switch)",
+        "textEn": "Toggles in place. (Switch)"
+      },
+      {
+        "id": "app-settings.price-rule",
+        "kind": "func",
+        "target": "[aria-labelledby=\"set-price-h\"]",
+        "title": "Phạm vi của Hiển thị giá",
+        "titleEn": "Price display scope",
+        "text": "Không đổi ô nhập lệnh, số tiền và điểm chỉ số. Tự động: tiếng Việt dùng số thập phân, ngôn ngữ khác dùng giá đầy đủ.",
+        "textEn": "Order fields, amounts and index levels do not change. Automatic: Vietnamese uses decimals, other languages use full prices."
+      },
+      {
+        "id": "app-settings.time-rule",
+        "kind": "func",
+        "target": "[aria-labelledby=\"set-date-h\"]",
+        "title": "Múi giờ",
+        "titleEn": "Time zone",
+        "text": "Ngày giờ trong toàn ứng dụng theo giờ Việt Nam (ICT).",
+        "textEn": "Dates and times across the app use Vietnam time (ICT)."
+      },
+      {
+        "id": "app-settings.ai-rule",
+        "kind": "func",
+        "target": ".ds-navlist:not(.ds-navlist ~ .ds-navlist)",
+        "title": "Tắt Paave AI",
+        "titleEn": "Turning Paave AI off",
+        "text": "Ẩn hoàn toàn bong bóng và thẻ bên cạnh; bật lại thì bong bóng hiện lại.",
+        "textEn": "Hides the bubble and side card completely; turning it on brings the bubble back."
+      }
+    ],
+    "account-manage": [
+      {
+        "id": "account-manage.list",
+        "kind": "ui",
+        "target": ".ds-navlist",
+        "title": "Danh sách thao tác",
+        "titleEn": "Action list",
+        "text": "Tạm khoá tài khoản và Xoá tài khoản; mục xoá dùng màu lỗi. (Navlist --card)",
+        "textEn": "Suspend account and Delete account; delete uses the error colour. (Navlist --card)"
+      },
+      {
+        "id": "account-manage.confirm",
+        "kind": "func",
+        "target": ".ds-navlist",
+        "title": "Xác nhận khoá, xoá (chưa có)",
+        "titleEn": "Suspend/delete confirmation (not built)",
+        "text": "Chưa có màn xác nhận và chưa rõ điều kiện. Cần chủ dự án chốt.",
+        "textEn": "There is no confirmation screen and the conditions are undefined. The project owner needs to decide."
+      }
+    ]
+  },
+  "flows": [
+    {
+      "from": "home",
+      "to": "search",
+      "target": ".ds-appbar__tools [data-ds-go=\"search\"]"
+    },
+    {
+      "from": "home",
+      "to": "more",
+      "target": ".ds-appbar__tools [data-ds-go=\"more\"]"
+    },
+    {
+      "from": "home",
+      "to": "index-detail",
+      "target": "[data-ds-go=\"idx-vn30\"]"
+    },
+    {
+      "from": "home",
+      "to": "market",
+      "target": "[data-ds-go=\"market\"]"
+    },
+    {
+      "from": "home",
+      "to": "stock-detail",
+      "target": "[data-ds-go=\"stock-agr\"]"
+    },
+    {
+      "from": "home",
+      "to": "services",
+      "target": "[data-ds-go=\"services\"]"
+    },
+    {
+      "from": "home",
+      "to": "post-detail",
+      "target": "[data-ds-go=\"post-detail\"]"
+    },
+    {
+      "from": "home",
+      "to": "trade",
+      "target": ".ds-tabbar [data-ds-go=\"trade\"]"
+    },
+    {
+      "from": "home",
+      "to": "club",
+      "target": ".ds-tabbar [data-ds-go=\"club\"]"
+    },
+    {
+      "from": "home",
+      "to": "asset",
+      "target": ".ds-tabbar [data-ds-go=\"asset\"]"
+    },
+    {
+      "from": "search",
+      "to": "stock-detail"
+    },
+    {
+      "from": "market",
+      "to": "search",
+      "target": ".ds-appbar__tools [data-ds-go=\"search\"]"
+    },
+    {
+      "from": "market",
+      "to": "stock-detail",
+      "target": "[data-ds-go=\"stock-bid\"]"
+    },
+    {
+      "from": "market",
+      "to": "theme-detail"
+    },
+    {
+      "from": "market",
+      "to": "index-detail"
+    },
+    {
+      "from": "market",
+      "to": "home",
+      "target": ".ds-tabbar [data-ds-go=\"home\"]"
+    },
+    {
+      "from": "market",
+      "to": "trade",
+      "target": ".ds-tabbar [data-ds-go=\"trade\"]"
+    },
+    {
+      "from": "market",
+      "to": "club",
+      "target": ".ds-tabbar [data-ds-go=\"club\"]"
+    },
+    {
+      "from": "market",
+      "to": "asset",
+      "target": ".ds-tabbar [data-ds-go=\"asset\"]"
+    },
+    {
+      "from": "stock-detail",
+      "to": "trade",
+      "target": "[data-ds-go=\"trade-agr\"]"
+    },
+    {
+      "from": "theme-detail",
+      "to": "stock-detail",
+      "target": "[data-ds-go=\"stock-vic\"]"
+    },
+    {
+      "from": "theme-detail",
+      "to": "home",
+      "target": ".ds-tabbar [data-ds-go=\"home\"]"
+    },
+    {
+      "from": "theme-detail",
+      "to": "market",
+      "target": ".ds-tabbar [data-ds-go=\"market\"]"
+    },
+    {
+      "from": "theme-detail",
+      "to": "trade",
+      "target": ".ds-tabbar [data-ds-go=\"trade\"]"
+    },
+    {
+      "from": "theme-detail",
+      "to": "club",
+      "target": ".ds-tabbar [data-ds-go=\"club\"]"
+    },
+    {
+      "from": "theme-detail",
+      "to": "asset",
+      "target": ".ds-tabbar [data-ds-go=\"asset\"]"
+    },
+    {
+      "from": "trade",
+      "to": "orderbook",
+      "target": ".ds-appbar__tools [data-ds-go=\"orderbook\"]"
+    },
+    {
+      "from": "trade",
+      "to": "asset",
+      "target": ".ds-appbar__tools [data-ds-go=\"asset\"]"
+    },
+    {
+      "from": "trade",
+      "to": "stock-detail",
+      "target": "[data-ds-go=\"stock-vcb\"]"
+    },
+    {
+      "from": "trade",
+      "to": "home",
+      "target": ".ds-tabbar [data-ds-go=\"home\"]"
+    },
+    {
+      "from": "trade",
+      "to": "market",
+      "target": ".ds-tabbar [data-ds-go=\"market\"]"
+    },
+    {
+      "from": "trade",
+      "to": "club",
+      "target": ".ds-tabbar [data-ds-go=\"club\"]"
+    },
+    {
+      "from": "orderbook",
+      "to": "order-detail",
+      "target": "[data-ds-go=\"order-ld-290001\"]"
+    },
+    {
+      "from": "order-detail",
+      "to": "order-modify",
+      "target": "[data-ds-go=\"modify-ld-290001\"]"
+    },
+    {
+      "from": "order-modify",
+      "to": "stock-detail",
+      "target": "[data-ds-go=\"stock-vcb\"]"
+    },
+    {
+      "from": "order-modify",
+      "to": "orderbook"
+    },
+    {
+      "from": "club",
+      "to": "chat",
+      "target": "[data-ds-go=\"chat\"]"
+    },
+    {
+      "from": "club",
+      "to": "home",
+      "target": ".ds-tabbar [data-ds-go=\"home\"]"
+    },
+    {
+      "from": "club",
+      "to": "market",
+      "target": ".ds-tabbar [data-ds-go=\"market\"]"
+    },
+    {
+      "from": "club",
+      "to": "trade",
+      "target": ".ds-tabbar [data-ds-go=\"trade\"]"
+    },
+    {
+      "from": "club",
+      "to": "asset",
+      "target": ".ds-tabbar [data-ds-go=\"asset\"]"
+    },
+    {
+      "from": "asset",
+      "to": "stock-detail"
+    },
+    {
+      "from": "asset",
+      "to": "home",
+      "target": ".ds-tabbar [data-ds-go=\"home\"]"
+    },
+    {
+      "from": "asset",
+      "to": "market",
+      "target": ".ds-tabbar [data-ds-go=\"market\"]"
+    },
+    {
+      "from": "asset",
+      "to": "trade",
+      "target": ".ds-tabbar [data-ds-go=\"trade\"]"
+    },
+    {
+      "from": "asset",
+      "to": "club",
+      "target": ".ds-tabbar [data-ds-go=\"club\"]"
+    },
+    {
+      "from": "more",
+      "to": "profile",
+      "target": "[data-ds-go=\"profile\"]"
+    },
+    {
+      "from": "more",
+      "to": "security",
+      "target": "[data-ds-go=\"security\"]"
+    },
+    {
+      "from": "more",
+      "to": "community",
+      "target": "[data-ds-go=\"community\"]"
+    },
+    {
+      "from": "more",
+      "to": "app-settings",
+      "target": "[data-ds-go=\"app-settings\"]"
+    },
+    {
+      "from": "more",
+      "to": "account-manage",
+      "target": "[data-ds-go=\"account-manage\"]"
+    },
+    {
+      "from": "more",
+      "to": "chat",
+      "target": "[data-ds-go=\"chat\"]"
+    },
+    {
+      "from": "profile",
+      "to": "security",
+      "target": "[data-ds-go=\"security\"]"
+    },
+    {
+      "from": "profile",
+      "to": "community",
+      "target": "[data-ds-go=\"community\"]"
+    },
+    {
+      "from": "services",
+      "to": "home",
+      "target": "[data-svc-save]"
+    }
+  ]
+}

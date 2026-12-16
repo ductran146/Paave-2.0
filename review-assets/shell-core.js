@@ -217,7 +217,8 @@ function emptyState(o = {}) {
 // Mỗi section (pages[].group; dự án nhiều file = thư mục) 1 nhóm thẻ; mỗi thẻ là iframe HTML sống thu nhỏ (không dùng
 // ảnh chụp → không vỡ/mờ), chỉ tải khi cuộn tới, tối đa 3 iframe tải cùng lúc. Prototype embed: chờ review:page ready
 // rồi cắt đúng vùng màn (#dev iframe), bỏ khung máy.
-// opts: { scrollRoot, titleOf(p), href(p), onOpen(p, event), badge(p) → số|0, current: path, view: {theme,lang} }
+// opts: { scrollRoot, titleOf(p), href(p), onOpen(p, event), badge(p) → số|0, current: path, view: {theme,lang},
+//        onThumbReady(thumb) (mục 234: thẻ đã tải + cắt xong; thumb._frame, thumb._map), onLayout() (thu/mở section) }
 const BOARD_SIZE = { mobile: [390, 844], tablet: [820, 1180], desktop: [1440, 900] };
 const BOARD_CARD_W = { mobile: 220, tablet: 300, desktop: 360 };
 function boardDevice() {
@@ -231,7 +232,14 @@ function boardSectionOf(p) {
  const parts = String(p.path).split('/');
  return parts.length > 1 ? parts.slice(0, -1).join(' / ') : 'Trang';
 }
-const BOARD_ZOOM = typeof CSS !== 'undefined' && !!CSS.supports && CSS.supports('zoom', '0.5');
+// Mục 239: chỉ dùng CSS zoom ở trình duyệt có zoom chuẩn hoá (Chromium ≥ 128 — Chrome, Edge, app Electron 32 — và Firefox).
+// Safari/WebKit (kể cả Chrome trên iOS) vẫn báo hỗ trợ zoom nhưng co nội dung iframe thêm 1 lần nữa → màn nhỏ hơn khung,
+// lệch góc; ở đó dùng transform scale như trước mục 228.
+const BOARD_ZOOM = (() => {
+ if (typeof CSS === 'undefined' || !CSS.supports || !CSS.supports('zoom', '0.5')) return false;
+ const ua = navigator.userAgent, m = ua.match(/Chrome\/(\d+)/);
+ return (!!m && +m[1] >= 128) || /Firefox\//.test(ua);
+})();
 function boardRadiusKey(device) { return 'rs-board-radius:' + location.pathname.replace(/[^/]*$/, '') + device; }
 function boardRadiusRatio(device) {
  try { const t = localStorage.getItem(boardRadiusKey(device)), v = parseFloat(t); if (t !== null && v >= 0 && v < 0.5) return v; } catch {}
@@ -317,6 +325,7 @@ function renderBoard(container, pages, opts) {
    const ox = -r.left * s - (r.width * s - tw) / 2, oy = -r.top * s - 1;
    if (BOARD_ZOOM) { f.style.transform = ''; f.style.zoom = s; f.style.left = ox / s + 'px'; f.style.top = oy / s + 'px'; }
    else f.style.transform = 'translate(' + ox + 'px,' + oy + 'px) scale(' + s + ')';
+   thumb._map = { s, ox, oy }; // mục 234: toạ độ trong khung nhúng → toạ độ trong thẻ (x*s+ox, y*s+oy)
    return s;
   };
   // Góc bo của màn (mục 226): lấy góc bo lớn nhất của vùng màn và khung máy (#dev), quy ra px đang vẽ rồi nhân tỉ lệ thẻ
@@ -352,6 +361,7 @@ function renderBoard(container, pages, opts) {
        if (setBoardAspect(container, device, r.width / r.height) && n > 0) { prev = ''; setTimeout(() => crop(n - 1), 60); return; }
        const s = fit({ left: r.left, top: r.top, width: r.width, height: r.height });
        setBoardRadius(container, device, radiusOf([t, dev]) * s / thumb.offsetWidth);
+       if (opts.onThumbReady) try { opts.onThumbReady(thumb); } catch {}
       }
      } catch {}
      if (n > 0) setTimeout(() => crop(n - 1), 250);
@@ -359,6 +369,7 @@ function renderBoard(container, pages, opts) {
     crop(3);
    }
    thumb.classList.remove('loading');
+   if (!embed && opts.onThumbReady) try { opts.onThumbReady(thumb); } catch {}
    done();
   };
   const onMsg = e => {
@@ -375,6 +386,7 @@ function renderBoard(container, pages, opts) {
   f.src = embed
    ? new URL(config.entry, location.href).href.split('#')[0] + '#' + encodeURIComponent(p.path)
    : new URL('project/' + String(p.path).replace(/^\/+/, ''), location.href).href;
+  thumb._frame = f;
   thumb.append(f);
  }
  const groups = [];
@@ -398,7 +410,7 @@ function renderBoard(container, pages, opts) {
    tog.title = open ? 'Thu gọn section' : 'Mở rộng section';
   };
   setOpen(!boardCollapsed().includes(g));
-  tog.onclick = () => { const open = row.hidden; setOpen(open); boardSetCollapsed(g, !open); };
+  tog.onclick = () => { const open = row.hidden; setOpen(open); boardSetCollapsed(g, !open); if (opts.onLayout) try { opts.onLayout(); } catch {} };
   for (const p of ordered) {
    const a = document.createElement('a');
    a.className = 'board-card' + (p.kind === 'edge' ? ' edge' : '') + (opts.current && opts.current === p.path ? ' current' : '');
