@@ -2562,6 +2562,2175 @@
         "text": "Ô ngày chọn được nhưng số liệu bản mẫu chưa đổi theo. Bản thật cần tính lại số dư và danh sách giao dịch.",
         "textEn": "Dates can be picked but the sample data does not change yet. The real app should recalculate the balances and transactions."
       }
+    ],
+    "home-pnl-stock": [
+      {
+        "id": "home-pnl-stock.type",
+        "kind": "ui",
+        "target": ".ds-investorpnl .ds-tablist",
+        "title": "Loại tài khoản",
+        "titleEn": "Account type",
+        "text": "Tất cả, Cổ phiếu, Phái sinh; đang chọn Cổ phiếu. (Tab chữ)",
+        "textEn": "All, Stocks, Derivatives; Stocks is selected. (Text tab)"
+      },
+      {
+        "id": "home-pnl-stock.split",
+        "kind": "ui",
+        "target": ".ds-investorpnl .ds-splitbar:not([hidden] *)",
+        "title": "Thanh tỷ lệ",
+        "titleEn": "Split bar",
+        "text": "Ba phần lãi, hoà vốn, lỗ; độ dài theo phần trăm số nhà đầu tư. (Splitbar)",
+        "textEn": "Three parts for profit, break-even and loss; length follows the share of investors. (Splitbar)"
+      },
+      {
+        "id": "home-pnl-stock.base",
+        "kind": "func",
+        "target": ".ds-investorpnl__panel:not([hidden]):not([hidden] *)",
+        "title": "Số nhà đầu tư được tính",
+        "titleEn": "Investors counted",
+        "text": "Chỉ tính nhà đầu tư đang có vị thế cổ phiếu; dữ liệu mẫu là 60 người. Mỗi ô ghi phần trăm và số người.",
+        "textEn": "Only investors holding stocks positions count; the sample data has 60. Each cell shows the percentage and the number of people."
+      }
+    ],
+    "home-pnl-derivative": [
+      {
+        "id": "home-pnl-derivative.type",
+        "kind": "ui",
+        "target": ".ds-investorpnl .ds-tablist",
+        "title": "Loại tài khoản",
+        "titleEn": "Account type",
+        "text": "Tất cả, Cổ phiếu, Phái sinh; đang chọn Phái sinh. (Tab chữ)",
+        "textEn": "All, Stocks, Derivatives; Derivatives is selected. (Text tab)"
+      },
+      {
+        "id": "home-pnl-derivative.split",
+        "kind": "ui",
+        "target": ".ds-investorpnl .ds-splitbar:not([hidden] *)",
+        "title": "Thanh tỷ lệ",
+        "titleEn": "Split bar",
+        "text": "Ba phần lãi, hoà vốn, lỗ; độ dài theo phần trăm số nhà đầu tư. (Splitbar)",
+        "textEn": "Three parts for profit, break-even and loss; length follows the share of investors. (Splitbar)"
+      },
+      {
+        "id": "home-pnl-derivative.base",
+        "kind": "func",
+        "target": ".ds-investorpnl__panel:not([hidden]):not([hidden] *)",
+        "title": "Số nhà đầu tư được tính",
+        "titleEn": "Investors counted",
+        "text": "Chỉ tính nhà đầu tư đang có vị thế phái sinh; dữ liệu mẫu là 24 người. Mỗi ô ghi phần trăm và số người.",
+        "textEn": "Only investors holding derivatives positions count; the sample data has 24. Each cell shows the percentage and the number of people."
+      }
+    ],
+    "home-news-portfolio": [
+      {
+        "id": "home-news-portfolio.tabs",
+        "kind": "ui",
+        "target": "[aria-label=\"Tin tức\"]",
+        "title": "Nhóm tin",
+        "titleEn": "News groups",
+        "text": "Mới nhất, Danh mục. (Chip tab)",
+        "textEn": "Latest, Portfolio. (Chip tab)"
+      },
+      {
+        "id": "home-news-portfolio.list",
+        "kind": "ui",
+        "target": "[role=\"tabpanel\"] > .ds-news-list:not([hidden] *)",
+        "title": "Danh sách tin",
+        "titleEn": "News list",
+        "text": "Tiêu đề, ngày đăng và nguồn. (News list)",
+        "textEn": "Headline, date and source. (News list)"
+      },
+      {
+        "id": "home-news-portfolio.scope",
+        "kind": "func",
+        "target": "[aria-label=\"Tin tức\"]",
+        "title": "Tin theo danh mục (chưa chốt)",
+        "titleEn": "Portfolio news (not settled)",
+        "text": "Dự kiến là tin của các mã người dùng đang nắm giữ hoặc theo dõi. Bản mẫu dùng danh sách cố định; cần chủ dự án chốt lấy theo danh mục nào.",
+        "textEn": "Intended to show news about stocks the user holds or follows. The prototype uses a fixed list; the owner needs to decide which list drives it."
+      }
+    ],
+    "home-posts-news": [
+      {
+        "id": "home-posts-news.tabs",
+        "kind": "ui",
+        "target": "[aria-label=\"Bài viết\"]",
+        "title": "Nhóm bài viết",
+        "titleEn": "Post groups",
+        "text": "Dành cho Quý khách, Tin tức, Nhận định, Phân tích; cuộn ngang. (Chip tab)",
+        "textEn": "For you, News, Opinions, Analysis; scrolls sideways. (Chip tab)"
+      },
+      {
+        "id": "home-posts-news.empty",
+        "kind": "ui",
+        "target": ".ds-empty:not([hidden] *)",
+        "title": "Chưa có nội dung",
+        "titleEn": "No content yet",
+        "text": "Tên nhóm và dòng \"Nội dung đang được hoàn thiện.\". (Empty state)",
+        "textEn": "Group name and the line \"Nội dung đang được hoàn thiện.\" (content in progress). (Empty state)"
+      },
+      {
+        "id": "home-posts-news.pending",
+        "kind": "func",
+        "target": ".ds-empty:not([hidden] *)",
+        "title": "Nội dung nhóm Tin tức (chưa có)",
+        "titleEn": "News content (missing)",
+        "text": "Cần chủ dự án chốt loại bài, nguồn và thứ tự hiển thị trước khi dựng.",
+        "textEn": "The owner needs to settle post types, sources and order before this is built."
+      }
+    ],
+    "home-posts-opinion": [
+      {
+        "id": "home-posts-opinion.tabs",
+        "kind": "ui",
+        "target": "[aria-label=\"Bài viết\"]",
+        "title": "Nhóm bài viết",
+        "titleEn": "Post groups",
+        "text": "Dành cho Quý khách, Tin tức, Nhận định, Phân tích; cuộn ngang. (Chip tab)",
+        "textEn": "For you, News, Opinions, Analysis; scrolls sideways. (Chip tab)"
+      },
+      {
+        "id": "home-posts-opinion.empty",
+        "kind": "ui",
+        "target": ".ds-empty:not([hidden] *)",
+        "title": "Chưa có nội dung",
+        "titleEn": "No content yet",
+        "text": "Tên nhóm và dòng \"Nội dung đang được hoàn thiện.\". (Empty state)",
+        "textEn": "Group name and the line \"Nội dung đang được hoàn thiện.\" (content in progress). (Empty state)"
+      },
+      {
+        "id": "home-posts-opinion.pending",
+        "kind": "func",
+        "target": ".ds-empty:not([hidden] *)",
+        "title": "Nội dung nhóm Nhận định (chưa có)",
+        "titleEn": "Opinions content (missing)",
+        "text": "Cần chủ dự án chốt loại bài, nguồn và thứ tự hiển thị trước khi dựng.",
+        "textEn": "The owner needs to settle post types, sources and order before this is built."
+      }
+    ],
+    "home-posts-analysis": [
+      {
+        "id": "home-posts-analysis.tabs",
+        "kind": "ui",
+        "target": "[aria-label=\"Bài viết\"]",
+        "title": "Nhóm bài viết",
+        "titleEn": "Post groups",
+        "text": "Dành cho Quý khách, Tin tức, Nhận định, Phân tích; cuộn ngang. (Chip tab)",
+        "textEn": "For you, News, Opinions, Analysis; scrolls sideways. (Chip tab)"
+      },
+      {
+        "id": "home-posts-analysis.post",
+        "kind": "ui",
+        "target": ".ds-post:not([hidden] *)",
+        "title": "Bài phân tích",
+        "titleEn": "Analysis post",
+        "text": "Người đăng, nhãn Phân tích, tiêu đề, số liệu chính và đoạn mở đầu. (Post)",
+        "textEn": "Author, Analysis label, title, key figures and opening paragraph. (Post)"
+      },
+      {
+        "id": "home-posts-analysis.data",
+        "kind": "func",
+        "target": "[aria-label=\"Bài viết\"]",
+        "title": "Lọc theo loại bài",
+        "titleEn": "Filter by post type",
+        "text": "Chỉ hiện bài có nhãn Phân tích. Dữ liệu mẫu hiện trùng với nhóm Dành cho Quý khách.",
+        "textEn": "Shows only posts labelled Analysis. The sample data currently matches the For you group."
+      }
+    ],
+    "home-account": [
+      {
+        "id": "home-account.menu",
+        "kind": "ui",
+        "target": "[data-ds-acct-menu] [role=\"menu\"]",
+        "title": "Danh sách tiểu khoản",
+        "titleEn": "Sub-account list",
+        "text": "Xổ từ thanh đầu, rộng hết màn; nền phía sau mờ đi. Mỗi dòng có số tiểu khoản và loại. (Dropdown, Acctsel)",
+        "textEn": "Drops from the app bar at full width; the background dims. Each row shows the sub-account number and type. (Dropdown, Acctsel)"
+      },
+      {
+        "id": "home-account.current",
+        "kind": "ui",
+        "target": "[data-ds-acct-menu] [role=\"menu\"] [aria-checked=\"true\"]",
+        "title": "Tiểu khoản đang chọn",
+        "titleEn": "Current sub-account",
+        "text": "Có dấu chọn bên phải; màn này mở sẵn tiểu khoản 01, chứng khoán cơ sở.",
+        "textEn": "Marked with a tick on the right; this screen opens on sub-account 01, chứng khoán cơ sở."
+      },
+      {
+        "id": "home-account.virtual",
+        "kind": "ui",
+        "target": "[data-ds-acct-menu] [role=\"menu\"] .ds-menu__label",
+        "title": "Nhóm Tài khoản ảo",
+        "titleEn": "Virtual account group",
+        "text": "Tách riêng dưới một đường kẻ; tiền ảo do Paave cấp.",
+        "textEn": "Separated by a divider; virtual money is provided by Paave."
+      },
+      {
+        "id": "home-account.choose",
+        "kind": "func",
+        "target": "[data-ds-acct-menu] [role=\"menu\"]",
+        "title": "Đổi tiểu khoản",
+        "titleEn": "Switch sub-account",
+        "text": "Chọn xong thì danh sách đóng, thanh đầu đổi số và loại tiểu khoản. Bấm nền mờ để đóng mà không đổi.",
+        "textEn": "Choosing closes the list and updates the number and type in the app bar. Tap the dimmed background to close without changing."
+      },
+      {
+        "id": "home-account.data",
+        "kind": "func",
+        "target": "[data-ds-acct-menu] .ds-acctsel",
+        "title": "Đổi số liệu theo tiểu khoản (chưa có)",
+        "titleEn": "Data per sub-account (missing)",
+        "text": "Bản mẫu chỉ đổi tên trên thanh đầu. Bản thật cần tải lại số dư, lệnh và danh mục của tiểu khoản vừa chọn.",
+        "textEn": "The prototype only changes the app bar label. The real app must reload the balance, orders and holdings of the chosen sub-account."
+      }
+    ],
+    "market-movement-hnx": [
+      {
+        "id": "market-movement-hnx.exchange",
+        "kind": "ui",
+        "target": ".ds-tabs--pill > .ds-tablist[aria-label=\"Sàn\"]:not([hidden] *)",
+        "title": "Chọn sàn",
+        "titleEn": "Exchange switch",
+        "text": "Đang chọn HNX. Đổi sàn thì mọi khối bên dưới đổi theo, đổi sang góc nhìn khác vẫn giữ sàn. Cao 36px. (Tab viên --fill)",
+        "textEn": "HNX is selected. Every block below follows the exchange, and the choice is kept when the view changes. 36px high. (Pill tab --fill)"
+      },
+      {
+        "id": "market-movement-hnx.breadth",
+        "kind": "ui",
+        "target": ".ds-donut:not([hidden] *)",
+        "title": "Số mã tăng, giảm, đứng",
+        "titleEn": "Up, down, unchanged",
+        "text": "Giữa vòng là tổng số mã có giao dịch; bên dưới là số mã và phần trăm từng nhóm. (Donut)",
+        "textEn": "The ring centre shows the total traded stocks; below are the count and share of each group. (Donut)"
+      },
+      {
+        "id": "market-movement-hnx.money",
+        "kind": "ui",
+        "target": ".ds-fchart:not(.ds-fchart--bins):not([hidden] *)",
+        "title": "Phân bổ dòng tiền",
+        "titleEn": "Money allocation",
+        "text": "Giá trị khớp của nhóm tăng, đứng, giảm; đơn vị tỷ đồng. (Fchart)",
+        "textEn": "Matched value of stocks up, unchanged and down, in billion VND. (Fchart)"
+      },
+      {
+        "id": "market-movement-hnx.impact",
+        "kind": "ui",
+        "target": ".ds-hbars:not([hidden] *)",
+        "title": "Tác động tới chỉ số",
+        "titleEn": "Index impact",
+        "text": "Điểm đóng góp của từng mã; tổng kéo lên, kéo xuống nằm bên dưới. (Hbars, Share)",
+        "textEn": "Points contributed by each stock; total push up and pull down are shown below. (Hbars, Share)"
+      },
+      {
+        "id": "market-movement-hnx.active",
+        "kind": "ui",
+        "target": ".ds-flow:not([hidden] *)",
+        "title": "Dòng tiền chủ động",
+        "titleEn": "Active money flow",
+        "text": "Mua trừ bán chủ động, luỹ kế trong phiên, đơn vị tỷ đồng; xem lại được 5 phiên trước. (Flow)",
+        "textEn": "Active buying minus selling, cumulative within the session, in billion VND; the previous 5 sessions are available. (Flow)"
+      },
+      {
+        "id": "market-movement-hnx.spread",
+        "kind": "ui",
+        "target": ".ds-fchart--bins:not([hidden] *)",
+        "title": "Phân bố tăng giảm",
+        "titleEn": "Price change spread",
+        "text": "Số mã theo từng khoảng phần trăm thay đổi giá. (Fchart --bins)",
+        "textEn": "Number of stocks in each price-change range. (Fchart --bins)"
+      },
+      {
+        "id": "market-movement-hnx.same",
+        "kind": "func",
+        "target": ".ds-tabs--pill > .ds-tablist[aria-label=\"Sàn\"]:not([hidden] *)",
+        "title": "Cùng mẫu với HOSE",
+        "titleEn": "Same layout as HOSE",
+        "text": "Bố cục, đơn vị và cách tính như trang Biến động của HOSE; chỉ khác dữ liệu của sàn HNX.",
+        "textEn": "Layout, units and calculations match the HOSE Movement page; only the HNX data differs."
+      }
+    ],
+    "market-foreign-hnx": [
+      {
+        "id": "market-foreign-hnx.exchange",
+        "kind": "ui",
+        "target": ".ds-tabs--pill > .ds-tablist[aria-label=\"Sàn\"]:not([hidden] *)",
+        "title": "Chọn sàn",
+        "titleEn": "Exchange switch",
+        "text": "Đang chọn HNX. Đổi sàn thì mọi khối bên dưới đổi theo, đổi sang góc nhìn khác vẫn giữ sàn. Cao 36px. (Tab viên --fill)",
+        "textEn": "HNX is selected. Every block below follows the exchange, and the choice is kept when the view changes. 36px high. (Pill tab --fill)"
+      },
+      {
+        "id": "market-foreign-hnx.today",
+        "kind": "ui",
+        "target": ".ds-statgrid:not([hidden] *)",
+        "title": "Khối ngoại hôm nay",
+        "titleEn": "Foreign trading today",
+        "text": "Giá trị mua, bán và ròng của sàn, kèm giờ cập nhật. (Statgrid)",
+        "textEn": "Buy, sell and net value on this exchange, with the update time. (Statgrid)"
+      },
+      {
+        "id": "market-foreign-hnx.sessions",
+        "kind": "ui",
+        "target": ".ds-bars:not([hidden] *)",
+        "title": "Mua ròng 10 phiên",
+        "titleEn": "Net buying, 10 sessions",
+        "text": "Cột lên là mua ròng, cột xuống là bán ròng; đơn vị tỷ đồng. (Bars --dense)",
+        "textEn": "Bars up are net buying, bars down net selling, in billion VND. (Bars --dense)"
+      },
+      {
+        "id": "market-foreign-hnx.codes",
+        "kind": "ui",
+        "target": ".ds-hbars:not([hidden] *)",
+        "title": "Theo mã",
+        "titleEn": "By stock",
+        "text": "Các mã mua ròng nhiều nhất, xếp theo giá trị; đơn vị tỷ đồng. (Hbars)",
+        "textEn": "The most net bought stocks, sorted by value; in billion VND. (Hbars)"
+      },
+      {
+        "id": "market-foreign-hnx.side",
+        "kind": "func",
+        "target": ".ds-tablist[aria-label=\"Chiều\"]:not([hidden] *)",
+        "title": "Mua ròng hoặc Bán ròng",
+        "titleEn": "Net buyers or sellers",
+        "text": "Mở sẵn Mua ròng. Chỉ đổi danh sách Theo mã, hai khối phía trên giữ nguyên.",
+        "textEn": "Opens on net buy. Only the By stock list changes; the two blocks above stay the same."
+      },
+      {
+        "id": "market-foreign-hnx.same",
+        "kind": "func",
+        "target": ".ds-tabs--pill > .ds-tablist[aria-label=\"Sàn\"]:not([hidden] *)",
+        "title": "Cùng mẫu với HOSE",
+        "titleEn": "Same layout as HOSE",
+        "text": "Bố cục, đơn vị và cách tính như trang Khối ngoại của HOSE; chỉ khác dữ liệu của sàn HNX.",
+        "textEn": "Layout, units and calculations match the HOSE Foreign trading page; only the HNX data differs."
+      }
+    ],
+    "market-proprietary-hnx": [
+      {
+        "id": "market-proprietary-hnx.exchange",
+        "kind": "ui",
+        "target": ".ds-tabs--pill > .ds-tablist[aria-label=\"Sàn\"]:not([hidden] *)",
+        "title": "Chọn sàn",
+        "titleEn": "Exchange switch",
+        "text": "Đang chọn HNX. Đổi sàn thì mọi khối bên dưới đổi theo, đổi sang góc nhìn khác vẫn giữ sàn. Cao 36px. (Tab viên --fill)",
+        "textEn": "HNX is selected. Every block below follows the exchange, and the choice is kept when the view changes. 36px high. (Pill tab --fill)"
+      },
+      {
+        "id": "market-proprietary-hnx.today",
+        "kind": "ui",
+        "target": ".ds-statgrid:not([hidden] *)",
+        "title": "Tự doanh hôm nay",
+        "titleEn": "Proprietary trading today",
+        "text": "Giá trị mua, bán và ròng của sàn, kèm giờ cập nhật. (Statgrid)",
+        "textEn": "Buy, sell and net value on this exchange, with the update time. (Statgrid)"
+      },
+      {
+        "id": "market-proprietary-hnx.sessions",
+        "kind": "ui",
+        "target": ".ds-bars:not([hidden] *)",
+        "title": "Mua ròng 10 phiên",
+        "titleEn": "Net buying, 10 sessions",
+        "text": "Cột lên là mua ròng, cột xuống là bán ròng; đơn vị tỷ đồng. (Bars --dense)",
+        "textEn": "Bars up are net buying, bars down net selling, in billion VND. (Bars --dense)"
+      },
+      {
+        "id": "market-proprietary-hnx.codes",
+        "kind": "ui",
+        "target": ".ds-hbars:not([hidden] *)",
+        "title": "Theo mã",
+        "titleEn": "By stock",
+        "text": "Các mã mua ròng nhiều nhất, xếp theo giá trị; đơn vị tỷ đồng. (Hbars)",
+        "textEn": "The most net bought stocks, sorted by value; in billion VND. (Hbars)"
+      },
+      {
+        "id": "market-proprietary-hnx.side",
+        "kind": "func",
+        "target": ".ds-tablist[aria-label=\"Chiều\"]:not([hidden] *)",
+        "title": "Mua ròng hoặc Bán ròng",
+        "titleEn": "Net buyers or sellers",
+        "text": "Mở sẵn Mua ròng. Chỉ đổi danh sách Theo mã, hai khối phía trên giữ nguyên.",
+        "textEn": "Opens on net buy. Only the By stock list changes; the two blocks above stay the same."
+      },
+      {
+        "id": "market-proprietary-hnx.same",
+        "kind": "func",
+        "target": ".ds-tabs--pill > .ds-tablist[aria-label=\"Sàn\"]:not([hidden] *)",
+        "title": "Cùng mẫu với HOSE",
+        "titleEn": "Same layout as HOSE",
+        "text": "Bố cục, đơn vị và cách tính như trang Tự doanh của HOSE; chỉ khác dữ liệu của sàn HNX.",
+        "textEn": "Layout, units and calculations match the HOSE Proprietary trading page; only the HNX data differs."
+      }
+    ],
+    "market-liquidity-hnx": [
+      {
+        "id": "market-liquidity-hnx.exchange",
+        "kind": "ui",
+        "target": ".ds-tabs--pill > .ds-tablist[aria-label=\"Sàn\"]:not([hidden] *)",
+        "title": "Chọn sàn",
+        "titleEn": "Exchange switch",
+        "text": "Đang chọn HNX. Đổi sàn thì mọi khối bên dưới đổi theo, đổi sang góc nhìn khác vẫn giữ sàn. Cao 36px. (Tab viên --fill)",
+        "textEn": "HNX is selected. Every block below follows the exchange, and the choice is kept when the view changes. 36px high. (Pill tab --fill)"
+      },
+      {
+        "id": "market-liquidity-hnx.today",
+        "kind": "ui",
+        "target": ".ds-statgrid:not([hidden] *)",
+        "title": "Thanh khoản hôm nay",
+        "titleEn": "Liquidity today",
+        "text": "Giá trị và khối lượng khớp, so với phiên trước, so với trung bình, số mã giao dịch. (Statgrid --cols 2)",
+        "textEn": "Matched value and volume, change from the previous session and the average, stocks traded. (Statgrid --cols 2)"
+      },
+      {
+        "id": "market-liquidity-hnx.chart",
+        "kind": "ui",
+        "target": ".ds-fchart:not([hidden] *)",
+        "title": "Giá trị khớp 5 phiên",
+        "titleEn": "Matched value, 5 sessions",
+        "text": "Cột là giá trị khớp, đường là phần trăm so với phiên trước. (Fchart)",
+        "textEn": "Bars show matched value, the line shows % change from the previous session. (Fchart)"
+      },
+      {
+        "id": "market-liquidity-hnx.same-time",
+        "kind": "func",
+        "target": ".ds-fchart:not([hidden] *)",
+        "title": "So cùng thời điểm",
+        "titleEn": "Same-time comparison",
+        "text": "Mọi phiên lấy số liệu tới cùng giờ với hôm nay.",
+        "textEn": "Every session is cut at the same time as today."
+      },
+      {
+        "id": "market-liquidity-hnx.same",
+        "kind": "func",
+        "target": ".ds-tabs--pill > .ds-tablist[aria-label=\"Sàn\"]:not([hidden] *)",
+        "title": "Cùng mẫu với HOSE",
+        "titleEn": "Same layout as HOSE",
+        "text": "Bố cục, đơn vị và cách tính như trang Thanh khoản của HOSE; chỉ khác dữ liệu của sàn HNX.",
+        "textEn": "Layout, units and calculations match the HOSE Liquidity page; only the HNX data differs."
+      }
+    ],
+    "market-top-hnx": [
+      {
+        "id": "market-top-hnx.exchange",
+        "kind": "ui",
+        "target": ".ds-tabs--pill > .ds-tablist[aria-label=\"Sàn\"]:not([hidden] *)",
+        "title": "Chọn sàn",
+        "titleEn": "Exchange switch",
+        "text": "Đang chọn HNX. Đổi sàn thì mọi khối bên dưới đổi theo, đổi sang góc nhìn khác vẫn giữ sàn. Cao 36px. (Tab viên --fill)",
+        "textEn": "HNX is selected. Every block below follows the exchange, and the choice is kept when the view changes. 36px high. (Pill tab --fill)"
+      },
+      {
+        "id": "market-top-hnx.head",
+        "kind": "ui",
+        "target": ".ds-quote-head--rank:not([hidden] *)",
+        "title": "Tên cột",
+        "titleEn": "Column headings",
+        "text": "Hạng, mã, khối lượng khớp và % so với tham chiếu. (Quote head --rank)",
+        "textEn": "Rank, code, matched volume and % from the reference price. (Quote head --rank)"
+      },
+      {
+        "id": "market-top-hnx.row",
+        "kind": "ui",
+        "target": ".ds-quote:not([hidden] *)",
+        "title": "Dòng xếp hạng",
+        "titleEn": "Ranking row",
+        "text": "Số hạng, mã, tên công ty, giá trị và phần trăm; màu theo 5 trạng thái giá. (Quote --rank)",
+        "textEn": "Rank, code, company, value and percentage; coloured by the 5 price states. (Quote --rank)"
+      },
+      {
+        "id": "market-top-hnx.rule",
+        "kind": "func",
+        "target": ".ds-quote-list:not([hidden] *)",
+        "title": "Top cổ phiếu HNX",
+        "titleEn": "Top HNX stocks",
+        "text": "Các mã đứng đầu sàn HNX. Mở sẵn tiêu chí Khối lượng.",
+        "textEn": "Leading stocks on HNX. Opens on Volume."
+      }
+    ],
+    "market-movement-upcom": [
+      {
+        "id": "market-movement-upcom.exchange",
+        "kind": "ui",
+        "target": ".ds-tabs--pill > .ds-tablist[aria-label=\"Sàn\"]:not([hidden] *)",
+        "title": "Chọn sàn",
+        "titleEn": "Exchange switch",
+        "text": "Đang chọn UPCoM. Đổi sàn thì mọi khối bên dưới đổi theo, đổi sang góc nhìn khác vẫn giữ sàn. Cao 36px. (Tab viên --fill)",
+        "textEn": "UPCoM is selected. Every block below follows the exchange, and the choice is kept when the view changes. 36px high. (Pill tab --fill)"
+      },
+      {
+        "id": "market-movement-upcom.breadth",
+        "kind": "ui",
+        "target": ".ds-donut:not([hidden] *)",
+        "title": "Số mã tăng, giảm, đứng",
+        "titleEn": "Up, down, unchanged",
+        "text": "Giữa vòng là tổng số mã có giao dịch; bên dưới là số mã và phần trăm từng nhóm. (Donut)",
+        "textEn": "The ring centre shows the total traded stocks; below are the count and share of each group. (Donut)"
+      },
+      {
+        "id": "market-movement-upcom.money",
+        "kind": "ui",
+        "target": ".ds-fchart:not(.ds-fchart--bins):not([hidden] *)",
+        "title": "Phân bổ dòng tiền",
+        "titleEn": "Money allocation",
+        "text": "Giá trị khớp của nhóm tăng, đứng, giảm; đơn vị tỷ đồng. (Fchart)",
+        "textEn": "Matched value of stocks up, unchanged and down, in billion VND. (Fchart)"
+      },
+      {
+        "id": "market-movement-upcom.impact",
+        "kind": "ui",
+        "target": ".ds-hbars:not([hidden] *)",
+        "title": "Tác động tới chỉ số",
+        "titleEn": "Index impact",
+        "text": "Điểm đóng góp của từng mã; tổng kéo lên, kéo xuống nằm bên dưới. (Hbars, Share)",
+        "textEn": "Points contributed by each stock; total push up and pull down are shown below. (Hbars, Share)"
+      },
+      {
+        "id": "market-movement-upcom.active",
+        "kind": "ui",
+        "target": ".ds-flow:not([hidden] *)",
+        "title": "Dòng tiền chủ động",
+        "titleEn": "Active money flow",
+        "text": "Mua trừ bán chủ động, luỹ kế trong phiên, đơn vị tỷ đồng; xem lại được 5 phiên trước. (Flow)",
+        "textEn": "Active buying minus selling, cumulative within the session, in billion VND; the previous 5 sessions are available. (Flow)"
+      },
+      {
+        "id": "market-movement-upcom.spread",
+        "kind": "ui",
+        "target": ".ds-fchart--bins:not([hidden] *)",
+        "title": "Phân bố tăng giảm",
+        "titleEn": "Price change spread",
+        "text": "Số mã theo từng khoảng phần trăm thay đổi giá. (Fchart --bins)",
+        "textEn": "Number of stocks in each price-change range. (Fchart --bins)"
+      },
+      {
+        "id": "market-movement-upcom.same",
+        "kind": "func",
+        "target": ".ds-tabs--pill > .ds-tablist[aria-label=\"Sàn\"]:not([hidden] *)",
+        "title": "Cùng mẫu với HOSE",
+        "titleEn": "Same layout as HOSE",
+        "text": "Bố cục, đơn vị và cách tính như trang Biến động của HOSE; chỉ khác dữ liệu của sàn UPCoM.",
+        "textEn": "Layout, units and calculations match the HOSE Movement page; only the UPCoM data differs."
+      }
+    ],
+    "market-foreign-upcom": [
+      {
+        "id": "market-foreign-upcom.exchange",
+        "kind": "ui",
+        "target": ".ds-tabs--pill > .ds-tablist[aria-label=\"Sàn\"]:not([hidden] *)",
+        "title": "Chọn sàn",
+        "titleEn": "Exchange switch",
+        "text": "Đang chọn UPCoM. Đổi sàn thì mọi khối bên dưới đổi theo, đổi sang góc nhìn khác vẫn giữ sàn. Cao 36px. (Tab viên --fill)",
+        "textEn": "UPCoM is selected. Every block below follows the exchange, and the choice is kept when the view changes. 36px high. (Pill tab --fill)"
+      },
+      {
+        "id": "market-foreign-upcom.today",
+        "kind": "ui",
+        "target": ".ds-statgrid:not([hidden] *)",
+        "title": "Khối ngoại hôm nay",
+        "titleEn": "Foreign trading today",
+        "text": "Giá trị mua, bán và ròng của sàn, kèm giờ cập nhật. (Statgrid)",
+        "textEn": "Buy, sell and net value on this exchange, with the update time. (Statgrid)"
+      },
+      {
+        "id": "market-foreign-upcom.sessions",
+        "kind": "ui",
+        "target": ".ds-bars:not([hidden] *)",
+        "title": "Mua ròng 10 phiên",
+        "titleEn": "Net buying, 10 sessions",
+        "text": "Cột lên là mua ròng, cột xuống là bán ròng; đơn vị tỷ đồng. (Bars --dense)",
+        "textEn": "Bars up are net buying, bars down net selling, in billion VND. (Bars --dense)"
+      },
+      {
+        "id": "market-foreign-upcom.codes",
+        "kind": "ui",
+        "target": ".ds-hbars:not([hidden] *)",
+        "title": "Theo mã",
+        "titleEn": "By stock",
+        "text": "Các mã mua ròng nhiều nhất, xếp theo giá trị; đơn vị tỷ đồng. (Hbars)",
+        "textEn": "The most net bought stocks, sorted by value; in billion VND. (Hbars)"
+      },
+      {
+        "id": "market-foreign-upcom.side",
+        "kind": "func",
+        "target": ".ds-tablist[aria-label=\"Chiều\"]:not([hidden] *)",
+        "title": "Mua ròng hoặc Bán ròng",
+        "titleEn": "Net buyers or sellers",
+        "text": "Mở sẵn Mua ròng. Chỉ đổi danh sách Theo mã, hai khối phía trên giữ nguyên.",
+        "textEn": "Opens on net buy. Only the By stock list changes; the two blocks above stay the same."
+      },
+      {
+        "id": "market-foreign-upcom.same",
+        "kind": "func",
+        "target": ".ds-tabs--pill > .ds-tablist[aria-label=\"Sàn\"]:not([hidden] *)",
+        "title": "Cùng mẫu với HOSE",
+        "titleEn": "Same layout as HOSE",
+        "text": "Bố cục, đơn vị và cách tính như trang Khối ngoại của HOSE; chỉ khác dữ liệu của sàn UPCoM.",
+        "textEn": "Layout, units and calculations match the HOSE Foreign trading page; only the UPCoM data differs."
+      }
+    ],
+    "market-proprietary-upcom": [
+      {
+        "id": "market-proprietary-upcom.exchange",
+        "kind": "ui",
+        "target": ".ds-tabs--pill > .ds-tablist[aria-label=\"Sàn\"]:not([hidden] *)",
+        "title": "Chọn sàn",
+        "titleEn": "Exchange switch",
+        "text": "Đang chọn UPCoM. Đổi sàn thì mọi khối bên dưới đổi theo, đổi sang góc nhìn khác vẫn giữ sàn. Cao 36px. (Tab viên --fill)",
+        "textEn": "UPCoM is selected. Every block below follows the exchange, and the choice is kept when the view changes. 36px high. (Pill tab --fill)"
+      },
+      {
+        "id": "market-proprietary-upcom.today",
+        "kind": "ui",
+        "target": ".ds-statgrid:not([hidden] *)",
+        "title": "Tự doanh hôm nay",
+        "titleEn": "Proprietary trading today",
+        "text": "Giá trị mua, bán và ròng của sàn, kèm giờ cập nhật. (Statgrid)",
+        "textEn": "Buy, sell and net value on this exchange, with the update time. (Statgrid)"
+      },
+      {
+        "id": "market-proprietary-upcom.sessions",
+        "kind": "ui",
+        "target": ".ds-bars:not([hidden] *)",
+        "title": "Mua ròng 10 phiên",
+        "titleEn": "Net buying, 10 sessions",
+        "text": "Cột lên là mua ròng, cột xuống là bán ròng; đơn vị tỷ đồng. (Bars --dense)",
+        "textEn": "Bars up are net buying, bars down net selling, in billion VND. (Bars --dense)"
+      },
+      {
+        "id": "market-proprietary-upcom.codes",
+        "kind": "ui",
+        "target": ".ds-hbars:not([hidden] *)",
+        "title": "Theo mã",
+        "titleEn": "By stock",
+        "text": "Các mã mua ròng nhiều nhất, xếp theo giá trị; đơn vị tỷ đồng. (Hbars)",
+        "textEn": "The most net bought stocks, sorted by value; in billion VND. (Hbars)"
+      },
+      {
+        "id": "market-proprietary-upcom.side",
+        "kind": "func",
+        "target": ".ds-tablist[aria-label=\"Chiều\"]:not([hidden] *)",
+        "title": "Mua ròng hoặc Bán ròng",
+        "titleEn": "Net buyers or sellers",
+        "text": "Mở sẵn Mua ròng. Chỉ đổi danh sách Theo mã, hai khối phía trên giữ nguyên.",
+        "textEn": "Opens on net buy. Only the By stock list changes; the two blocks above stay the same."
+      },
+      {
+        "id": "market-proprietary-upcom.same",
+        "kind": "func",
+        "target": ".ds-tabs--pill > .ds-tablist[aria-label=\"Sàn\"]:not([hidden] *)",
+        "title": "Cùng mẫu với HOSE",
+        "titleEn": "Same layout as HOSE",
+        "text": "Bố cục, đơn vị và cách tính như trang Tự doanh của HOSE; chỉ khác dữ liệu của sàn UPCoM.",
+        "textEn": "Layout, units and calculations match the HOSE Proprietary trading page; only the UPCoM data differs."
+      }
+    ],
+    "market-liquidity-upcom": [
+      {
+        "id": "market-liquidity-upcom.exchange",
+        "kind": "ui",
+        "target": ".ds-tabs--pill > .ds-tablist[aria-label=\"Sàn\"]:not([hidden] *)",
+        "title": "Chọn sàn",
+        "titleEn": "Exchange switch",
+        "text": "Đang chọn UPCoM. Đổi sàn thì mọi khối bên dưới đổi theo, đổi sang góc nhìn khác vẫn giữ sàn. Cao 36px. (Tab viên --fill)",
+        "textEn": "UPCoM is selected. Every block below follows the exchange, and the choice is kept when the view changes. 36px high. (Pill tab --fill)"
+      },
+      {
+        "id": "market-liquidity-upcom.today",
+        "kind": "ui",
+        "target": ".ds-statgrid:not([hidden] *)",
+        "title": "Thanh khoản hôm nay",
+        "titleEn": "Liquidity today",
+        "text": "Giá trị và khối lượng khớp, so với phiên trước, so với trung bình, số mã giao dịch. (Statgrid --cols 2)",
+        "textEn": "Matched value and volume, change from the previous session and the average, stocks traded. (Statgrid --cols 2)"
+      },
+      {
+        "id": "market-liquidity-upcom.chart",
+        "kind": "ui",
+        "target": ".ds-fchart:not([hidden] *)",
+        "title": "Giá trị khớp 5 phiên",
+        "titleEn": "Matched value, 5 sessions",
+        "text": "Cột là giá trị khớp, đường là phần trăm so với phiên trước. (Fchart)",
+        "textEn": "Bars show matched value, the line shows % change from the previous session. (Fchart)"
+      },
+      {
+        "id": "market-liquidity-upcom.same-time",
+        "kind": "func",
+        "target": ".ds-fchart:not([hidden] *)",
+        "title": "So cùng thời điểm",
+        "titleEn": "Same-time comparison",
+        "text": "Mọi phiên lấy số liệu tới cùng giờ với hôm nay.",
+        "textEn": "Every session is cut at the same time as today."
+      },
+      {
+        "id": "market-liquidity-upcom.same",
+        "kind": "func",
+        "target": ".ds-tabs--pill > .ds-tablist[aria-label=\"Sàn\"]:not([hidden] *)",
+        "title": "Cùng mẫu với HOSE",
+        "titleEn": "Same layout as HOSE",
+        "text": "Bố cục, đơn vị và cách tính như trang Thanh khoản của HOSE; chỉ khác dữ liệu của sàn UPCoM.",
+        "textEn": "Layout, units and calculations match the HOSE Liquidity page; only the UPCoM data differs."
+      }
+    ],
+    "market-top-upcom": [
+      {
+        "id": "market-top-upcom.exchange",
+        "kind": "ui",
+        "target": ".ds-tabs--pill > .ds-tablist[aria-label=\"Sàn\"]:not([hidden] *)",
+        "title": "Chọn sàn",
+        "titleEn": "Exchange switch",
+        "text": "Đang chọn UPCoM. Đổi sàn thì mọi khối bên dưới đổi theo, đổi sang góc nhìn khác vẫn giữ sàn. Cao 36px. (Tab viên --fill)",
+        "textEn": "UPCoM is selected. Every block below follows the exchange, and the choice is kept when the view changes. 36px high. (Pill tab --fill)"
+      },
+      {
+        "id": "market-top-upcom.head",
+        "kind": "ui",
+        "target": ".ds-quote-head--rank:not([hidden] *)",
+        "title": "Tên cột",
+        "titleEn": "Column headings",
+        "text": "Hạng, mã, khối lượng khớp và % so với tham chiếu. (Quote head --rank)",
+        "textEn": "Rank, code, matched volume and % from the reference price. (Quote head --rank)"
+      },
+      {
+        "id": "market-top-upcom.row",
+        "kind": "ui",
+        "target": ".ds-quote:not([hidden] *)",
+        "title": "Dòng xếp hạng",
+        "titleEn": "Ranking row",
+        "text": "Số hạng, mã, tên công ty, giá trị và phần trăm; màu theo 5 trạng thái giá. (Quote --rank)",
+        "textEn": "Rank, code, company, value and percentage; coloured by the 5 price states. (Quote --rank)"
+      },
+      {
+        "id": "market-top-upcom.rule",
+        "kind": "func",
+        "target": ".ds-quote-list:not([hidden] *)",
+        "title": "Top cổ phiếu UPCoM",
+        "titleEn": "Top UPCoM stocks",
+        "text": "Các mã đứng đầu sàn UPCoM. Mở sẵn tiêu chí Khối lượng.",
+        "textEn": "Leading stocks on UPCoM. Opens on Volume."
+      }
+    ],
+    "market-foreign-sell": [
+      {
+        "id": "market-foreign-sell.side-tab",
+        "kind": "ui",
+        "target": ".ds-tablist[aria-label=\"Chiều\"]:not([hidden] *)",
+        "title": "Chọn chiều",
+        "titleEn": "Side switch",
+        "text": "Mua ròng, Bán ròng. (Tab viên --fill)",
+        "textEn": "Net buy, Net sell. (Pill tab --fill)"
+      },
+      {
+        "id": "market-foreign-sell.codes",
+        "kind": "ui",
+        "target": ".ds-hbars:not([hidden] *)",
+        "title": "Theo mã",
+        "titleEn": "By stock",
+        "text": "Các mã bán ròng nhiều nhất, xếp theo giá trị; thanh đỏ, số mang dấu trừ, đơn vị tỷ đồng. (Hbars)",
+        "textEn": "The most net sold stocks, sorted by value; red bars with a minus sign, in billion VND. (Hbars)"
+      },
+      {
+        "id": "market-foreign-sell.side",
+        "kind": "func",
+        "target": ".ds-tablist[aria-label=\"Chiều\"]:not([hidden] *)",
+        "title": "Mua ròng hoặc Bán ròng",
+        "titleEn": "Net buyers or sellers",
+        "text": "Đang chọn Bán ròng. Chỉ đổi danh sách Theo mã, hai khối phía trên giữ nguyên.",
+        "textEn": "Net sell is selected. Only the By stock list changes; the two blocks above stay the same."
+      }
+    ],
+    "market-proprietary-sell": [
+      {
+        "id": "market-proprietary-sell.side-tab",
+        "kind": "ui",
+        "target": ".ds-tablist[aria-label=\"Chiều\"]:not([hidden] *)",
+        "title": "Chọn chiều",
+        "titleEn": "Side switch",
+        "text": "Mua ròng, Bán ròng. (Tab viên --fill)",
+        "textEn": "Net buy, Net sell. (Pill tab --fill)"
+      },
+      {
+        "id": "market-proprietary-sell.codes",
+        "kind": "ui",
+        "target": ".ds-hbars:not([hidden] *)",
+        "title": "Theo mã",
+        "titleEn": "By stock",
+        "text": "Các mã bán ròng nhiều nhất, xếp theo giá trị; thanh đỏ, số mang dấu trừ, đơn vị tỷ đồng. (Hbars)",
+        "textEn": "The most net sold stocks, sorted by value; red bars with a minus sign, in billion VND. (Hbars)"
+      },
+      {
+        "id": "market-proprietary-sell.side",
+        "kind": "func",
+        "target": ".ds-tablist[aria-label=\"Chiều\"]:not([hidden] *)",
+        "title": "Mua ròng hoặc Bán ròng",
+        "titleEn": "Net buyers or sellers",
+        "text": "Đang chọn Bán ròng. Chỉ đổi danh sách Theo mã, hai khối phía trên giữ nguyên.",
+        "textEn": "Net sell is selected. Only the By stock list changes; the two blocks above stay the same."
+      }
+    ],
+    "market-top-gainers": [
+      {
+        "id": "market-top-gainers.criteria",
+        "kind": "ui",
+        "target": ".ds-chip-tabs__list[aria-label=\"Tiêu chí\"]:not([hidden] *)",
+        "title": "Tiêu chí xếp hạng",
+        "titleEn": "Ranking criteria",
+        "text": "Đang chọn Tăng giá. Năm tiêu chí, cao 32px, cuộn ngang. (Chip tab --sm)",
+        "textEn": "Gainers is selected. Five criteria, 32px high, scrolls sideways. (Chip tab --sm)"
+      },
+      {
+        "id": "market-top-gainers.head",
+        "kind": "ui",
+        "target": ".ds-quote-head--rank:not([hidden] *)",
+        "title": "Tên cột",
+        "titleEn": "Column headings",
+        "text": "Hạng, mã, giá và % so với tham chiếu. (Quote head --rank)",
+        "textEn": "Rank, code, price and % from the reference price. (Quote head --rank)"
+      },
+      {
+        "id": "market-top-gainers.row",
+        "kind": "ui",
+        "target": ".ds-quote:not([hidden] *)",
+        "title": "Dòng xếp hạng",
+        "titleEn": "Ranking row",
+        "text": "Số hạng, mã, tên công ty, giá trị và phần trăm; màu theo 5 trạng thái giá. (Quote --rank)",
+        "textEn": "Rank, code, company, value and percentage; coloured by the 5 price states. (Quote --rank)"
+      },
+      {
+        "id": "market-top-gainers.rule",
+        "kind": "func",
+        "target": ".ds-quote-list:not([hidden] *)",
+        "title": "Tăng giá",
+        "titleEn": "Gainers",
+        "text": "Xếp theo phần trăm tăng so với tham chiếu, cao nhất ở trên.",
+        "textEn": "Sorted by % gain from the reference price, highest first."
+      }
+    ],
+    "market-top-losers": [
+      {
+        "id": "market-top-losers.criteria",
+        "kind": "ui",
+        "target": ".ds-chip-tabs__list[aria-label=\"Tiêu chí\"]:not([hidden] *)",
+        "title": "Tiêu chí xếp hạng",
+        "titleEn": "Ranking criteria",
+        "text": "Đang chọn Giảm giá. Năm tiêu chí, cao 32px, cuộn ngang. (Chip tab --sm)",
+        "textEn": "Losers is selected. Five criteria, 32px high, scrolls sideways. (Chip tab --sm)"
+      },
+      {
+        "id": "market-top-losers.head",
+        "kind": "ui",
+        "target": ".ds-quote-head--rank:not([hidden] *)",
+        "title": "Tên cột",
+        "titleEn": "Column headings",
+        "text": "Hạng, mã, giá và % so với tham chiếu. (Quote head --rank)",
+        "textEn": "Rank, code, price and % from the reference price. (Quote head --rank)"
+      },
+      {
+        "id": "market-top-losers.row",
+        "kind": "ui",
+        "target": ".ds-quote:not([hidden] *)",
+        "title": "Dòng xếp hạng",
+        "titleEn": "Ranking row",
+        "text": "Số hạng, mã, tên công ty, giá trị và phần trăm; màu theo 5 trạng thái giá. (Quote --rank)",
+        "textEn": "Rank, code, company, value and percentage; coloured by the 5 price states. (Quote --rank)"
+      },
+      {
+        "id": "market-top-losers.rule",
+        "kind": "func",
+        "target": ".ds-quote-list:not([hidden] *)",
+        "title": "Giảm giá",
+        "titleEn": "Losers",
+        "text": "Xếp theo phần trăm giảm so với tham chiếu, giảm mạnh nhất ở trên.",
+        "textEn": "Sorted by % loss from the reference price, largest drop first."
+      }
+    ],
+    "market-top-foreign-buy": [
+      {
+        "id": "market-top-foreign-buy.criteria",
+        "kind": "ui",
+        "target": ".ds-chip-tabs__list[aria-label=\"Tiêu chí\"]:not([hidden] *)",
+        "title": "Tiêu chí xếp hạng",
+        "titleEn": "Ranking criteria",
+        "text": "Đang chọn NN mua ròng. Năm tiêu chí, cao 32px, cuộn ngang. (Chip tab --sm)",
+        "textEn": "Foreign net buy is selected. Five criteria, 32px high, scrolls sideways. (Chip tab --sm)"
+      },
+      {
+        "id": "market-top-foreign-buy.head",
+        "kind": "ui",
+        "target": ".ds-quote-head--rank:not([hidden] *)",
+        "title": "Tên cột",
+        "titleEn": "Column headings",
+        "text": "Hạng, mã, giá trị ròng và % so với tham chiếu. (Quote head --rank)",
+        "textEn": "Rank, code, net value and % from the reference price. (Quote head --rank)"
+      },
+      {
+        "id": "market-top-foreign-buy.row",
+        "kind": "ui",
+        "target": ".ds-quote:not([hidden] *)",
+        "title": "Dòng xếp hạng",
+        "titleEn": "Ranking row",
+        "text": "Số hạng, mã, tên công ty, giá trị và phần trăm; màu theo 5 trạng thái giá. (Quote --rank)",
+        "textEn": "Rank, code, company, value and percentage; coloured by the 5 price states. (Quote --rank)"
+      },
+      {
+        "id": "market-top-foreign-buy.rule",
+        "kind": "func",
+        "target": ".ds-quote-list:not([hidden] *)",
+        "title": "NN mua ròng",
+        "titleEn": "Foreign net buy",
+        "text": "Xếp theo giá trị mua ròng của nhà đầu tư nước ngoài, lớn nhất ở trên.",
+        "textEn": "Sorted by foreign net buying value, largest first."
+      }
+    ],
+    "market-top-foreign-sell": [
+      {
+        "id": "market-top-foreign-sell.criteria",
+        "kind": "ui",
+        "target": ".ds-chip-tabs__list[aria-label=\"Tiêu chí\"]:not([hidden] *)",
+        "title": "Tiêu chí xếp hạng",
+        "titleEn": "Ranking criteria",
+        "text": "Đang chọn NN bán ròng. Năm tiêu chí, cao 32px, cuộn ngang. (Chip tab --sm)",
+        "textEn": "Foreign net sell is selected. Five criteria, 32px high, scrolls sideways. (Chip tab --sm)"
+      },
+      {
+        "id": "market-top-foreign-sell.head",
+        "kind": "ui",
+        "target": ".ds-quote-head--rank:not([hidden] *)",
+        "title": "Tên cột",
+        "titleEn": "Column headings",
+        "text": "Hạng, mã, giá trị ròng và % so với tham chiếu. (Quote head --rank)",
+        "textEn": "Rank, code, net value and % from the reference price. (Quote head --rank)"
+      },
+      {
+        "id": "market-top-foreign-sell.row",
+        "kind": "ui",
+        "target": ".ds-quote:not([hidden] *)",
+        "title": "Dòng xếp hạng",
+        "titleEn": "Ranking row",
+        "text": "Số hạng, mã, tên công ty, giá trị và phần trăm; màu theo 5 trạng thái giá. (Quote --rank)",
+        "textEn": "Rank, code, company, value and percentage; coloured by the 5 price states. (Quote --rank)"
+      },
+      {
+        "id": "market-top-foreign-sell.rule",
+        "kind": "func",
+        "target": ".ds-quote-list:not([hidden] *)",
+        "title": "NN bán ròng",
+        "titleEn": "Foreign net sell",
+        "text": "Xếp theo giá trị bán ròng của nhà đầu tư nước ngoài, lớn nhất ở trên.",
+        "textEn": "Sorted by foreign net selling value, largest first."
+      }
+    ],
+    "market-watchlist-add": [
+      {
+        "id": "market-watchlist-add.search",
+        "kind": "ui",
+        "target": "#watch-add .ds-control",
+        "title": "Ô tìm mã",
+        "titleEn": "Stock search",
+        "text": "Tìm theo mã hoặc tên công ty. Cao 40px. (Input)",
+        "textEn": "Search by code or company name. 40px high. (Input)"
+      },
+      {
+        "id": "market-watchlist-add.row",
+        "kind": "ui",
+        "target": "#watch-add .ds-suggest__results > li:first-child",
+        "title": "Dòng kết quả",
+        "titleEn": "Result row",
+        "text": "Mã, tên công ty và nút Thêm cao 32px. (Suggest, Button --sm)",
+        "textEn": "Code, company name and a 32px Add button. (Suggest, Button --sm)"
+      },
+      {
+        "id": "market-watchlist-add.filter",
+        "kind": "func",
+        "target": "#watch-add .ds-control",
+        "title": "Lọc khi gõ",
+        "titleEn": "Filter while typing",
+        "text": "Danh sách lọc ngay theo từng ký tự, không cần gõ dấu. Không có kết quả thì hiện dòng báo.",
+        "textEn": "The list filters on each character; accents are not needed. A message appears when nothing matches."
+      },
+      {
+        "id": "market-watchlist-add.add",
+        "kind": "func",
+        "target": "#watch-add .ds-suggest__results",
+        "title": "Thêm mã",
+        "titleEn": "Add a stock",
+        "text": "Bấm Thêm thì mã vào cuối danh sách đang chọn, nút đổi thành Đã thêm và tắt. Bảng vẫn mở để thêm tiếp.",
+        "textEn": "Tapping Add puts the stock at the end of the current list; the button changes to Added and turns off. The sheet stays open for more."
+      }
+    ],
+    "market-watchlist-new": [
+      {
+        "id": "market-watchlist-new.name",
+        "kind": "ui",
+        "target": "#watch-new .ds-field",
+        "title": "Tên danh sách",
+        "titleEn": "List name",
+        "text": "Ô nhập tối đa 30 ký tự, con trỏ vào sẵn khi mở. (Field, Input)",
+        "textEn": "Up to 30 characters; focused when the sheet opens. (Field, Input)"
+      },
+      {
+        "id": "market-watchlist-new.ok",
+        "kind": "ui",
+        "target": "#watch-new [data-ds-newlist-ok]",
+        "title": "Nút Xác nhận",
+        "titleEn": "Confirm button",
+        "text": "Cao 44px, rộng hết bảng. (Button --primary --xl)",
+        "textEn": "44px high, full width. (Button --primary --xl)"
+      },
+      {
+        "id": "market-watchlist-new.enable",
+        "kind": "func",
+        "target": "#watch-new [data-ds-newlist-ok]",
+        "title": "Khi nào bấm được",
+        "titleEn": "When it is enabled",
+        "text": "Tắt khi chưa có tên hoặc chỉ có khoảng trắng. Phím Enter cũng xác nhận.",
+        "textEn": "Disabled while the name is empty or only spaces. Enter also confirms."
+      },
+      {
+        "id": "market-watchlist-new.create",
+        "kind": "func",
+        "target": "#watch-new .ds-field",
+        "title": "Sau khi tạo",
+        "titleEn": "After creating",
+        "text": "Danh sách mới được chọn ngay và gợi ý mã vì còn trống.",
+        "textEn": "The new list is selected at once and suggests stocks because it is empty."
+      },
+      {
+        "id": "market-watchlist-new.duplicate",
+        "kind": "func",
+        "target": "#watch-new .ds-control",
+        "title": "Trùng tên (chưa có)",
+        "titleEn": "Duplicate name (missing)",
+        "text": "Màn chưa kiểm tra tên đã tồn tại. Cần chủ dự án chốt có cho trùng hay không.",
+        "textEn": "Existing names are not checked yet. The owner needs to decide whether duplicates are allowed."
+      }
+    ],
+    "market-watchlist-clear": [
+      {
+        "id": "market-watchlist-clear.box",
+        "kind": "ui",
+        "target": "#watch-clear .ds-modal",
+        "title": "Hộp xác nhận",
+        "titleEn": "Confirmation box",
+        "text": "Tiêu đề là câu hỏi, nội dung nói rõ hậu quả và có thể thêm lại. (Modal --sm)",
+        "textEn": "The title is a question; the text states the result and that stocks can be added back. (Modal --sm)"
+      },
+      {
+        "id": "market-watchlist-clear.actions",
+        "kind": "ui",
+        "target": "#watch-clear .ds-modal__footer",
+        "title": "Giữ lại, Xoá hết",
+        "titleEn": "Keep, Remove all",
+        "text": "Nút Xoá hết màu đỏ. (Button --tertiary, --sell)",
+        "textEn": "Remove all is red. (Button --tertiary, --sell)"
+      },
+      {
+        "id": "market-watchlist-clear.clear",
+        "kind": "func",
+        "target": "#watch-clear [data-ds-watch-clear]",
+        "title": "Xoá hết mã",
+        "titleEn": "Remove all stocks",
+        "text": "Bỏ mọi mã của danh sách đang chọn, giữ lại tên danh sách. Danh sách trống thì hiện gợi ý cổ phiếu.",
+        "textEn": "Removes every stock from the current list but keeps the list itself. An empty list shows stock suggestions."
+      }
+    ],
+    "stock-financials-year": [
+      {
+        "id": "stock-financials-year.period",
+        "kind": "ui",
+        "target": ".ds-title--sm .ds-tabs--pill > .ds-tablist:not([hidden] *)",
+        "title": "Quý hoặc Năm",
+        "titleEn": "Quarter or Year",
+        "text": "Đang chọn Năm. Cao 36px. (Tab viên)",
+        "textEn": "Year is selected. 36px high. (Pill tab)"
+      },
+      {
+        "id": "stock-financials-year.chart",
+        "kind": "ui",
+        "target": "[aria-label=\"ROE theo kỳ\"]:not([hidden] *)",
+        "title": "Biểu đồ theo năm",
+        "titleEn": "Yearly chart",
+        "text": "Cột là giá trị từng năm, đường là phần trăm so với năm trước. (Fchart)",
+        "textEn": "Bars show each year, the line shows % change from the year before. (Fchart)"
+      },
+      {
+        "id": "stock-financials-year.range",
+        "kind": "func",
+        "target": ".ds-title--sm .ds-tabs--pill > .ds-tablist:not([hidden] *)",
+        "title": "Số kỳ hiển thị",
+        "titleEn": "Periods shown",
+        "text": "5 năm gần nhất. Năm đầu tiên không có phần trăm vì chưa có số liệu năm trước.",
+        "textEn": "The last 5 years. The first year has no percentage because there is no earlier data."
+      },
+      {
+        "id": "stock-financials-year.valuation",
+        "kind": "func",
+        "target": ".ds-page__block:has(.ds-kv--lines):not(.ds-page__block:has(.ds-kv--lines) ~ .ds-page__block):not([hidden] *)",
+        "title": "Định giá không đổi theo kỳ",
+        "titleEn": "Valuation ignores the period",
+        "text": "Định giá và các nhóm chỉ số bên dưới luôn tính trên 4 quý gần nhất, dù chọn Quý hay Năm.",
+        "textEn": "Valuation and the ratio groups below always use the last 4 quarters, whichever period is chosen."
+      }
+    ],
+    "stock-technical-oscillators": [
+      {
+        "id": "stock-technical-oscillators.set",
+        "kind": "ui",
+        "target": "[aria-label=\"Nhóm chỉ báo\"]:not([hidden] *)",
+        "title": "Nhóm chỉ báo",
+        "titleEn": "Indicator group",
+        "text": "Đang chọn Dao động. (Tab viên --fill)",
+        "textEn": "Oscillators is selected. (Pill tab --fill)"
+      },
+      {
+        "id": "stock-technical-oscillators.gauge",
+        "kind": "ui",
+        "target": ".ds-gauge__dial:not([hidden] *)",
+        "title": "Đồng hồ tín hiệu",
+        "titleEn": "Signal gauge",
+        "text": "Kết luận riêng của nhóm này, không phải của cả mã. (Gauge)",
+        "textEn": "The verdict for this group only, not for the whole stock. (Gauge)"
+      },
+      {
+        "id": "stock-technical-oscillators.table",
+        "kind": "ui",
+        "target": ".ds-dtable--plain:not([hidden] *)",
+        "title": "Bảng chỉ báo",
+        "titleEn": "Indicator table",
+        "text": "Tên chỉ báo kèm chu kỳ, giá trị, tín hiệu; tín hiệu tô màu Mua, Bán. (Dtable --plain)",
+        "textEn": "Indicator with its period, value and signal; the signal uses Buy and Sell colours. (Dtable --plain)"
+      },
+      {
+        "id": "stock-technical-oscillators.list",
+        "kind": "func",
+        "target": ".ds-dtable--plain:not([hidden] *)",
+        "title": "Chỉ báo được dùng",
+        "titleEn": "Indicators used",
+        "text": "RSI, Stochastic, CCI và các chỉ báo dao động khác trong bảng, tính ở khung ngày.",
+        "textEn": "RSI, Stochastic, CCI and the other oscillators in the table, on daily data."
+      },
+      {
+        "id": "stock-technical-oscillators.verdict",
+        "kind": "func",
+        "target": ".ds-gauge__counts:not([hidden] *)",
+        "title": "Cách ra kết luận (chưa có)",
+        "titleEn": "Verdict rule (missing)",
+        "text": "Đếm số chỉ báo Bán, Trung lập, Mua. Ngưỡng đổi thành Mua mạnh hay Bán mạnh cần chủ dự án chốt.",
+        "textEn": "Counts Sell, Neutral and Buy indicators. The owner needs to set the thresholds for Strong buy and Strong sell."
+      }
+    ],
+    "stock-technical-ma": [
+      {
+        "id": "stock-technical-ma.set",
+        "kind": "ui",
+        "target": "[aria-label=\"Nhóm chỉ báo\"]:not([hidden] *)",
+        "title": "Nhóm chỉ báo",
+        "titleEn": "Indicator group",
+        "text": "Đang chọn Đường MA. (Tab viên --fill)",
+        "textEn": "Moving averages is selected. (Pill tab --fill)"
+      },
+      {
+        "id": "stock-technical-ma.gauge",
+        "kind": "ui",
+        "target": ".ds-gauge__dial:not([hidden] *)",
+        "title": "Đồng hồ tín hiệu",
+        "titleEn": "Signal gauge",
+        "text": "Kết luận riêng của nhóm này, không phải của cả mã. (Gauge)",
+        "textEn": "The verdict for this group only, not for the whole stock. (Gauge)"
+      },
+      {
+        "id": "stock-technical-ma.table",
+        "kind": "ui",
+        "target": ".ds-dtable--plain:not([hidden] *)",
+        "title": "Bảng chỉ báo",
+        "titleEn": "Indicator table",
+        "text": "Tên chỉ báo kèm chu kỳ, giá trị, tín hiệu; tín hiệu tô màu Mua, Bán. (Dtable --plain)",
+        "textEn": "Indicator with its period, value and signal; the signal uses Buy and Sell colours. (Dtable --plain)"
+      },
+      {
+        "id": "stock-technical-ma.list",
+        "kind": "func",
+        "target": ".ds-dtable--plain:not([hidden] *)",
+        "title": "Chỉ báo được dùng",
+        "titleEn": "Indicators used",
+        "text": "EMA và SMA với nhiều chu kỳ, tính ở khung ngày.",
+        "textEn": "EMA and SMA over several periods, on daily data."
+      },
+      {
+        "id": "stock-technical-ma.verdict",
+        "kind": "func",
+        "target": ".ds-gauge__counts:not([hidden] *)",
+        "title": "Cách ra kết luận (chưa có)",
+        "titleEn": "Verdict rule (missing)",
+        "text": "Đếm số chỉ báo Bán, Trung lập, Mua. Ngưỡng đổi thành Mua mạnh hay Bán mạnh cần chủ dự án chốt.",
+        "textEn": "Counts Sell, Neutral and Buy indicators. The owner needs to set the thresholds for Strong buy and Strong sell."
+      }
+    ],
+    "stock-events-date": [
+      {
+        "id": "stock-events-date.month",
+        "kind": "ui",
+        "target": "#ds-dp .ds-datepicker__nav",
+        "title": "Thanh tháng",
+        "titleEn": "Month bar",
+        "text": "Mũi tên đổi tháng; bấm tên tháng để chọn nhanh tháng và năm. (Datepicker)",
+        "textEn": "Arrows change the month; tap the month name to jump to a month and year. (Datepicker)"
+      },
+      {
+        "id": "stock-events-date.days",
+        "kind": "ui",
+        "target": "#ds-dp .ds-datepicker__grid",
+        "title": "Lưới ngày",
+        "titleEn": "Day grid",
+        "text": "Tuần bắt đầu từ thứ Hai, chủ nhật chữ đỏ. Ngày đang chọn tô đặc, hôm nay có viền.",
+        "textEn": "Weeks start on Monday and Sunday is red. The selected day is filled, today is outlined."
+      },
+      {
+        "id": "stock-events-date.actions",
+        "kind": "ui",
+        "target": "#ds-dp .ds-modal__footer",
+        "title": "Hôm nay, Huỷ, Chọn",
+        "titleEn": "Today, Cancel, Choose",
+        "text": "Hôm nay chỉ đánh dấu ngày, chưa đóng bảng. (Button)",
+        "textEn": "Today only marks the date and keeps the sheet open. (Button)"
+      },
+      {
+        "id": "stock-events-date.apply",
+        "kind": "func",
+        "target": "#ds-dp [data-dp-ok]",
+        "title": "Nhận ngày",
+        "titleEn": "Apply the date",
+        "text": "Bấm Chọn mới đổi ô ngày; danh sách sự kiện và hai ô đếm cập nhật theo.",
+        "textEn": "The field changes only after Choose; the event list and the two counters then update."
+      },
+      {
+        "id": "stock-events-date.limit",
+        "kind": "func",
+        "target": "#ds-dp .ds-datepicker__grid",
+        "title": "Ngày chọn được",
+        "titleEn": "Available dates",
+        "text": "Không giới hạn, chọn được cả ngày tương lai vì có sự kiện sắp tới. Chưa chặn Từ ngày sau Đến ngày; cần chủ dự án chốt.",
+        "textEn": "No limit; future dates are allowed because events may be upcoming. A start date after the end date is not blocked yet; the owner needs to decide."
+      }
+    ],
+    "index-market": [
+      {
+        "id": "index-market.who",
+        "kind": "ui",
+        "target": "[aria-label=\"Đối tượng\"]",
+        "title": "Đối tượng",
+        "titleEn": "Investor group",
+        "text": "Khối ngoại, Toàn thị trường; đang chọn Toàn thị trường. (Chip tab)",
+        "textEn": "Foreign, Whole market; Whole market is selected. (Chip tab)"
+      },
+      {
+        "id": "index-market.table",
+        "kind": "ui",
+        "target": ".ds-dtable:has(+ .ds-bars):not([hidden] *)",
+        "title": "Mua, bán, ròng",
+        "titleEn": "Buy, sell, net",
+        "text": "Hai dòng khối lượng và giá trị; cột Ròng có dấu và màu. (Dtable)",
+        "textEn": "Two rows for volume and value; the Net column has a sign and colour. (Dtable)"
+      },
+      {
+        "id": "index-market.bars",
+        "kind": "ui",
+        "target": ".ds-bars:not([hidden] *)",
+        "title": "Giá trị ròng 5 phiên",
+        "titleEn": "Net value, 5 sessions",
+        "text": "Cột lên là mua ròng, cột xuống là bán ròng. (Bars)",
+        "textEn": "Bars up are net buying, bars down net selling. (Bars)"
+      },
+      {
+        "id": "index-market.meaning",
+        "kind": "func",
+        "target": ".ds-bars:not([hidden] *)",
+        "title": "Nghĩa của \"mua ròng toàn thị trường\" (cần chốt)",
+        "titleEn": "Meaning of whole-market net buying (to settle)",
+        "text": "Toàn thị trường luôn có tổng mua bằng tổng bán, nên số ròng phải là mua chủ động trừ bán chủ động. Cần chủ dự án xác nhận cách tính và ghi rõ trên màn.",
+        "textEn": "Across the whole market total buying always equals total selling, so a net figure must mean active buying minus active selling. The owner needs to confirm this and label it on screen."
+      }
+    ],
+    "trade-account": [
+      {
+        "id": "trade-account.menu",
+        "kind": "ui",
+        "target": "[data-ds-acct-menu] [role=\"menu\"]",
+        "title": "Danh sách tiểu khoản",
+        "titleEn": "Sub-account list",
+        "text": "Xổ từ thanh đầu, rộng hết màn; nền phía sau mờ đi. Mỗi dòng có số tiểu khoản và loại. (Dropdown, Acctsel)",
+        "textEn": "Drops from the app bar at full width; the background dims. Each row shows the sub-account number and type. (Dropdown, Acctsel)"
+      },
+      {
+        "id": "trade-account.current",
+        "kind": "ui",
+        "target": "[data-ds-acct-menu] [role=\"menu\"] [aria-checked=\"true\"]",
+        "title": "Tiểu khoản đang chọn",
+        "titleEn": "Current sub-account",
+        "text": "Có dấu chọn bên phải; màn này mở sẵn tiểu khoản 01, chứng khoán cơ sở.",
+        "textEn": "Marked with a tick on the right; this screen opens on sub-account 01, chứng khoán cơ sở."
+      },
+      {
+        "id": "trade-account.virtual",
+        "kind": "ui",
+        "target": "[data-ds-acct-menu] [role=\"menu\"] .ds-menu__label",
+        "title": "Nhóm Tài khoản ảo",
+        "titleEn": "Virtual account group",
+        "text": "Tách riêng dưới một đường kẻ; tiền ảo do Paave cấp.",
+        "textEn": "Separated by a divider; virtual money is provided by Paave."
+      },
+      {
+        "id": "trade-account.choose",
+        "kind": "func",
+        "target": "[data-ds-acct-menu] [role=\"menu\"]",
+        "title": "Đổi tiểu khoản",
+        "titleEn": "Switch sub-account",
+        "text": "Chọn xong thì danh sách đóng, thanh đầu đổi số và loại tiểu khoản. Bấm nền mờ để đóng mà không đổi.",
+        "textEn": "Choosing closes the list and updates the number and type in the app bar. Tap the dimmed background to close without changing."
+      },
+      {
+        "id": "trade-account.data",
+        "kind": "func",
+        "target": "[data-ds-acct-menu] .ds-acctsel",
+        "title": "Đổi số liệu theo tiểu khoản (chưa có)",
+        "titleEn": "Data per sub-account (missing)",
+        "text": "Bản mẫu chỉ đổi tên trên thanh đầu. Bản thật cần tải lại số dư, lệnh và danh mục của tiểu khoản vừa chọn.",
+        "textEn": "The prototype only changes the app bar label. The real app must reload the balance, orders and holdings of the chosen sub-account."
+      }
+    ],
+    "orderbook-account": [
+      {
+        "id": "orderbook-account.menu",
+        "kind": "ui",
+        "target": "[data-ds-acct-menu] [role=\"menu\"]",
+        "title": "Danh sách tiểu khoản",
+        "titleEn": "Sub-account list",
+        "text": "Xổ từ thanh đầu, rộng hết màn; nền phía sau mờ đi. Mỗi dòng có số tiểu khoản và loại. (Dropdown, Acctsel)",
+        "textEn": "Drops from the app bar at full width; the background dims. Each row shows the sub-account number and type. (Dropdown, Acctsel)"
+      },
+      {
+        "id": "orderbook-account.current",
+        "kind": "ui",
+        "target": "[data-ds-acct-menu] [role=\"menu\"] [aria-checked=\"true\"]",
+        "title": "Tiểu khoản đang chọn",
+        "titleEn": "Current sub-account",
+        "text": "Có dấu chọn bên phải; màn này mở sẵn tiểu khoản 01, chứng khoán cơ sở.",
+        "textEn": "Marked with a tick on the right; this screen opens on sub-account 01, chứng khoán cơ sở."
+      },
+      {
+        "id": "orderbook-account.virtual",
+        "kind": "ui",
+        "target": "[data-ds-acct-menu] [role=\"menu\"] .ds-menu__label",
+        "title": "Nhóm Tài khoản ảo",
+        "titleEn": "Virtual account group",
+        "text": "Tách riêng dưới một đường kẻ; tiền ảo do Paave cấp.",
+        "textEn": "Separated by a divider; virtual money is provided by Paave."
+      },
+      {
+        "id": "orderbook-account.choose",
+        "kind": "func",
+        "target": "[data-ds-acct-menu] [role=\"menu\"]",
+        "title": "Đổi tiểu khoản",
+        "titleEn": "Switch sub-account",
+        "text": "Chọn xong thì danh sách đóng, thanh đầu đổi số và loại tiểu khoản. Bấm nền mờ để đóng mà không đổi.",
+        "textEn": "Choosing closes the list and updates the number and type in the app bar. Tap the dimmed background to close without changing."
+      },
+      {
+        "id": "orderbook-account.data",
+        "kind": "func",
+        "target": "[data-ds-acct-menu] .ds-acctsel",
+        "title": "Đổi số liệu theo tiểu khoản (chưa có)",
+        "titleEn": "Data per sub-account (missing)",
+        "text": "Bản mẫu chỉ đổi tên trên thanh đầu. Bản thật cần tải lại số dư, lệnh và danh mục của tiểu khoản vừa chọn.",
+        "textEn": "The prototype only changes the app bar label. The real app must reload the balance, orders and holdings of the chosen sub-account."
+      }
+    ],
+    "trade-confirm": [
+      {
+        "id": "trade-confirm.info",
+        "kind": "ui",
+        "target": "#ord-confirm .ds-kv",
+        "title": "Nội dung lệnh",
+        "titleEn": "Order summary",
+        "text": "Mã, loại lệnh, giá, khối lượng, giá trị ước tính. (Kv --lines)",
+        "textEn": "Code, order type, price, quantity, estimated value. (Kv --lines)"
+      },
+      {
+        "id": "trade-confirm.actions",
+        "kind": "ui",
+        "target": "#ord-confirm .ds-modal__footer",
+        "title": "Huỷ và Mua hoặc Bán",
+        "titleEn": "Cancel and Buy or Sell",
+        "text": "Cao 44px. Nút chính đổi chữ và màu theo chiều lệnh. (Button --xl)",
+        "textEn": "44px high. The main button changes its label and colour with the order side. (Button --xl)"
+      },
+      {
+        "id": "trade-confirm.open",
+        "kind": "func",
+        "target": "#ord-confirm .ds-modal__title",
+        "title": "Khi nào hiện",
+        "titleEn": "When it appears",
+        "text": "Sau khi bấm nút đặt lệnh, nếu giá và khối lượng đều lớn hơn 0. Tiêu đề ghi rõ lệnh mua hay lệnh bán.",
+        "textEn": "After the order button is tapped, when price and quantity are both above 0. The title says whether it is a buy or a sell order."
+      },
+      {
+        "id": "trade-confirm.send",
+        "kind": "func",
+        "target": "#ord-confirm [data-ds-confirm-ok]",
+        "title": "Gửi lệnh",
+        "titleEn": "Send the order",
+        "text": "Bấm Mua hoặc Bán thì gửi lệnh và mở hộp thành công. Huỷ thì quay lại màn, giữ nguyên số đã nhập.",
+        "textEn": "Buy or Sell sends the order and opens the success box. Cancel returns to the screen with the entered values kept."
+      },
+      {
+        "id": "trade-confirm.auth",
+        "kind": "func",
+        "target": "#ord-confirm .ds-modal__footer",
+        "title": "Xác thực và lỗi gửi lệnh (chưa có)",
+        "titleEn": "Verification and send errors (missing)",
+        "text": "Chưa có bước nhập mã PIN, OTP và trạng thái lệnh bị từ chối ngay khi gửi. Cần chủ dự án chốt.",
+        "textEn": "There is no PIN or OTP step and no state for an order rejected on sending. The owner needs to decide."
+      }
+    ],
+    "trade-done": [
+      {
+        "id": "trade-done.icon",
+        "kind": "ui",
+        "target": "#ord-done .ds-modal__icon",
+        "title": "Biểu tượng thành công",
+        "titleEn": "Success icon",
+        "text": "Dấu chọn màu thành công; nền phía sau mờ nhoè. (Modal, Order modal --done)",
+        "textEn": "A tick in the success colour; the background is blurred. (Modal, Order modal --done)"
+      },
+      {
+        "id": "trade-done.text",
+        "kind": "ui",
+        "target": "#ord-done [data-ord=\"done\"]",
+        "title": "Nội dung báo",
+        "titleEn": "Message",
+        "text": "Nhắc lại chiều lệnh, khối lượng, mã, giá và nơi xem trạng thái.",
+        "textEn": "Repeats the side, quantity, code and price, and where to check the status."
+      },
+      {
+        "id": "trade-done.actions",
+        "kind": "ui",
+        "target": "#ord-done .ds-modal__footer",
+        "title": "Sổ lệnh, Đặt lệnh khác",
+        "titleEn": "Order book, New order",
+        "text": "Hai nút xếp dọc, cao 44px. (Button --xl)",
+        "textEn": "Two stacked buttons, 44px high. (Button --xl)"
+      },
+      {
+        "id": "trade-done.meaning",
+        "kind": "func",
+        "target": "#ord-done .ds-modal__title",
+        "title": "Thành công nghĩa là gì",
+        "titleEn": "What success means",
+        "text": "Lệnh đã được gửi, chưa phải đã khớp. Trạng thái khớp xem ở Sổ lệnh.",
+        "textEn": "The order was sent, not matched. Check the match status in the Order book."
+      },
+      {
+        "id": "trade-done.next",
+        "kind": "func",
+        "target": "#ord-done .ds-modal__footer",
+        "title": "Bước tiếp theo",
+        "titleEn": "Next step",
+        "text": "Sổ lệnh mở màn Sổ lệnh; Đặt lệnh khác đóng hộp và ở lại màn đặt lệnh.",
+        "textEn": "Order book opens that screen; New order closes the box and stays on the order screen."
+      }
+    ],
+    "trade-depth": [
+      {
+        "id": "trade-depth.head",
+        "kind": "ui",
+        "target": "#ord-depth .ds-depth__head",
+        "title": "Tổng dư mua, dư bán",
+        "titleEn": "Total bid and ask",
+        "text": "Tổng khối lượng và phần trăm mỗi bên, có thanh tỷ lệ bên dưới. (Depth)",
+        "textEn": "Total volume and share of each side, with a ratio bar below. (Depth)"
+      },
+      {
+        "id": "trade-depth.row",
+        "kind": "ui",
+        "target": "#ord-depth .ds-depth__row:nth-child(3)",
+        "title": "Dòng bước giá",
+        "titleEn": "Price level row",
+        "text": "Bên trái dư mua, bên phải dư bán; vạch nền dài theo khối lượng, giá tô màu theo 5 trạng thái.",
+        "textEn": "Bids on the left, asks on the right; the background bar follows volume and prices use the 5 state colours."
+      },
+      {
+        "id": "trade-depth.levels",
+        "kind": "func",
+        "target": "#ord-depth .ds-depth",
+        "title": "10 bước giá mỗi bên",
+        "titleEn": "10 levels per side",
+        "text": "Xem đầy đủ sổ lệnh của mã, giá tốt nhất ở trên cùng. Cuối bảng ghi giá sàn và giá trần.",
+        "textEn": "The full book for the stock, best price on top. The floor and ceiling prices are at the bottom."
+      },
+      {
+        "id": "trade-depth.pick",
+        "kind": "func",
+        "target": "#ord-depth .ds-modal__body",
+        "title": "Bấm để chọn giá (chưa có)",
+        "titleEn": "Tap to pick a price (missing)",
+        "text": "Bảng này chỉ để xem, bấm một dòng chưa điền giá vào lệnh. Cần chủ dự án chốt có cần không.",
+        "textEn": "This sheet is read-only; tapping a row does not fill the order price. The owner needs to decide whether it should."
+      }
+    ],
+    "trade-order-type": [
+      {
+        "id": "trade-order-type.option",
+        "kind": "ui",
+        "target": "#ord-type .ds-optrow:first-child",
+        "title": "Dòng loại lệnh",
+        "titleEn": "Order type row",
+        "text": "Tên đầy đủ kèm mã LO, MP, ATO, ATC và một câu giải thích; mục đang chọn có dấu chọn. (Select sheet)",
+        "textEn": "Full name with the code LO, MP, ATO or ATC and a one-line explanation; the current one has a tick. (Select sheet)"
+      },
+      {
+        "id": "trade-order-type.pick",
+        "kind": "func",
+        "target": "#ord-type .ds-optlist",
+        "title": "Chọn loại lệnh",
+        "titleEn": "Choose the type",
+        "text": "Bấm một dòng thì nhận ngay và đóng bảng, không cần nút xác nhận.",
+        "textEn": "Tapping a row applies it and closes the sheet; no confirm button."
+      },
+      {
+        "id": "trade-order-type.price",
+        "kind": "func",
+        "target": "#ord-type .ds-optlist",
+        "title": "Ô giá với MP, ATO, ATC (cần chốt)",
+        "titleEn": "Price field with MP, ATO, ATC (to settle)",
+        "text": "Các loại này không đặt giá cụ thể. Cần chủ dự án chốt: khoá ô giá hay ghi tên loại lệnh, và chỉ bật theo phiên giao dịch nào.",
+        "textEn": "These types do not use a set price. The owner needs to decide whether to lock the price field or show the type name, and in which sessions each is allowed."
+      }
+    ],
+    "trade-power": [
+      {
+        "id": "trade-power.rows",
+        "kind": "ui",
+        "target": "#ord-power .ds-kv",
+        "title": "5 dòng số liệu",
+        "titleEn": "Five figures",
+        "text": "Sức mua, tổng tiền có thể rút, số tiền có thể ứng trước, tổng tiền phong toả, tổng tiền tạm giữ. Đơn vị đồng. (Kv --lines)",
+        "textEn": "Buying power, withdrawable cash, cash available in advance, blocked cash, held cash. In VND. (Kv --lines)"
+      },
+      {
+        "id": "trade-power.view",
+        "kind": "func",
+        "target": "#ord-power .ds-modal__body",
+        "title": "Chỉ để xem",
+        "titleEn": "View only",
+        "text": "Giúp hiểu vì sao sức mua khác số tiền có. Đóng bằng nút × hoặc bấm nền mờ.",
+        "textEn": "Explains why buying power differs from cash. Close with × or by tapping the dimmed background."
+      },
+      {
+        "id": "trade-power.formula",
+        "kind": "func",
+        "target": "#ord-power .ds-kv__row:first-child",
+        "title": "Công thức sức mua (chưa có)",
+        "titleEn": "Buying power formula (missing)",
+        "text": "Số mẫu chưa kèm cách tính, nhất là với tài khoản ký quỹ. Cần chủ dự án cung cấp.",
+        "textEn": "The sample figures have no formula, especially for margin accounts. The owner needs to provide it."
+      }
+    ],
+    "order-modify-power": [
+      {
+        "id": "order-modify-power.rows",
+        "kind": "ui",
+        "target": "#ord-power .ds-kv",
+        "title": "5 dòng số liệu",
+        "titleEn": "Five figures",
+        "text": "Sức mua, tổng tiền có thể rút, số tiền có thể ứng trước, tổng tiền phong toả, tổng tiền tạm giữ. Đơn vị đồng. (Kv --lines)",
+        "textEn": "Buying power, withdrawable cash, cash available in advance, blocked cash, held cash. In VND. (Kv --lines)"
+      },
+      {
+        "id": "order-modify-power.view",
+        "kind": "func",
+        "target": "#ord-power .ds-modal__body",
+        "title": "Chỉ để xem",
+        "titleEn": "View only",
+        "text": "Giúp hiểu vì sao sức mua khác số tiền có. Đóng bằng nút × hoặc bấm nền mờ.",
+        "textEn": "Explains why buying power differs from cash. Close with × or by tapping the dimmed background."
+      },
+      {
+        "id": "order-modify-power.formula",
+        "kind": "func",
+        "target": "#ord-power .ds-kv__row:first-child",
+        "title": "Công thức sức mua (chưa có)",
+        "titleEn": "Buying power formula (missing)",
+        "text": "Số mẫu chưa kèm cách tính, nhất là với tài khoản ký quỹ. Cần chủ dự án cung cấp.",
+        "textEn": "The sample figures have no formula, especially for margin accounts. The owner needs to provide it."
+      }
+    ],
+    "orderbook-history-filter": [
+      {
+        "id": "orderbook-history-filter.status",
+        "kind": "ui",
+        "target": "#oh-filter .ds-orderhist__grp:nth-child(1)",
+        "title": "Trạng thái",
+        "titleEn": "Status",
+        "text": "Tất cả, Đã khớp, Khớp một phần, Đã huỷ, Từ chối; chọn một. (Checkbox dạng radio)",
+        "textEn": "All, Matched, Partly matched, Cancelled, Rejected; pick one. (Radio)"
+      },
+      {
+        "id": "orderbook-history-filter.side",
+        "kind": "ui",
+        "target": "#oh-filter .ds-orderhist__radios[aria-label=\"Chiều lệnh\"]",
+        "title": "Chiều lệnh",
+        "titleEn": "Order side",
+        "text": "Tất cả, Mua, Bán; chọn một.",
+        "textEn": "All, Buy, Sell; pick one."
+      },
+      {
+        "id": "orderbook-history-filter.actions",
+        "kind": "ui",
+        "target": "#oh-filter [data-oh-apply]",
+        "title": "Nút Xem kết quả",
+        "titleEn": "Show results button",
+        "text": "Ghi sẵn số lệnh sẽ hiện, ví dụ \"Xem 12 lệnh\".",
+        "textEn": "Shows how many orders will be listed, for example \"Xem 12 lệnh\" (View 12 orders)."
+      },
+      {
+        "id": "orderbook-history-filter.live",
+        "kind": "func",
+        "target": "#oh-filter .ds-modal__body",
+        "title": "Lọc ngay khi chọn",
+        "titleEn": "Filter at once",
+        "text": "Danh sách phía sau và số trên nút đổi ngay; nút chính chỉ để đóng bảng. Đóng bằng × vẫn giữ bộ lọc.",
+        "textEn": "The list behind and the number on the button change at once; the main button only closes the sheet. Closing with × keeps the filter."
+      },
+      {
+        "id": "orderbook-history-filter.reset",
+        "kind": "func",
+        "target": "#oh-filter [data-oh-reset]",
+        "title": "Đặt lại",
+        "titleEn": "Reset",
+        "text": "Đưa cả hai nhóm về Tất cả.",
+        "textEn": "Sets both groups back to All."
+      }
+    ],
+    "orderbook-cancel": [
+      {
+        "id": "orderbook-cancel.box",
+        "kind": "ui",
+        "target": "#ob-cancel .ds-modal",
+        "title": "Hộp xác nhận",
+        "titleEn": "Confirmation box",
+        "text": "Tiêu đề ghi số lệnh sẽ huỷ; nội dung nói rõ không thể khôi phục. (Modal --sm)",
+        "textEn": "The title states how many orders will be cancelled; the text says it cannot be undone. (Modal --sm)"
+      },
+      {
+        "id": "orderbook-cancel.actions",
+        "kind": "ui",
+        "target": "#ob-cancel .ds-modal__footer",
+        "title": "Giữ lại, Huỷ lệnh",
+        "titleEn": "Keep, Cancel orders",
+        "text": "Cao 44px, nút Huỷ lệnh màu đỏ. (Button --xl)",
+        "textEn": "44px high; the cancel button is red. (Button --xl)"
+      },
+      {
+        "id": "orderbook-cancel.text-rule",
+        "kind": "func",
+        "target": "#ob-cancel [data-ob-text]",
+        "title": "Một lệnh hay nhiều lệnh",
+        "titleEn": "One or several orders",
+        "text": "Một lệnh thì ghi rõ chiều và mã; nhiều lệnh thì chỉ ghi số lượng.",
+        "textEn": "For one order the side and code are named; for several only the number is shown."
+      },
+      {
+        "id": "orderbook-cancel.after",
+        "kind": "func",
+        "target": "#ob-cancel [data-ob-ok]",
+        "title": "Sau khi huỷ",
+        "titleEn": "After cancelling",
+        "text": "Các lệnh đã chọn chuyển sang Đã huỷ, số trên chip trạng thái cập nhật và màn thoát chế độ chọn nhiều.",
+        "textEn": "The selected orders become Cancelled, the status chip counts update and selection mode ends."
+      },
+      {
+        "id": "orderbook-cancel.partial",
+        "kind": "func",
+        "target": "#ob-cancel [data-ob-text]",
+        "title": "Lệnh khớp một phần (cần chốt)",
+        "titleEn": "Partly matched orders (to settle)",
+        "text": "Chỉ huỷ được phần chưa khớp. Hộp này chưa nói điều đó; cần chủ dự án chốt câu chữ.",
+        "textEn": "Only the unmatched part can be cancelled. This box does not say so yet; the owner needs to approve the wording."
+      }
+    ],
+    "order-detail-cancel": [
+      {
+        "id": "order-detail-cancel.info",
+        "kind": "ui",
+        "target": "#od-cancel .ds-kv",
+        "title": "Lệnh sẽ huỷ",
+        "titleEn": "Order to cancel",
+        "text": "Giá và khối lượng của lệnh; tiêu đề có chiều lệnh và mã. (Kv --lines)",
+        "textEn": "Price and quantity of the order; the title has the side and code. (Kv --lines)"
+      },
+      {
+        "id": "order-detail-cancel.actions",
+        "kind": "ui",
+        "target": "#od-cancel .ds-modal__footer",
+        "title": "Giữ lại, Xác nhận",
+        "titleEn": "Keep, Confirm",
+        "text": "Cao 44px. Nút chính ở đây màu thương hiệu, khác hộp huỷ ở Sổ lệnh dùng màu đỏ. (Button --xl)",
+        "textEn": "44px high. The main button uses the brand colour here, while the Order book cancel box uses red. (Button --xl)"
+      },
+      {
+        "id": "order-detail-cancel.after",
+        "kind": "func",
+        "target": "#od-cancel [data-od-ok]",
+        "title": "Sau khi huỷ",
+        "titleEn": "After cancelling",
+        "text": "Trạng thái đổi thành Đã huỷ và nút Huỷ lệnh ẩn đi; vẫn ở lại màn Chi tiết lệnh.",
+        "textEn": "The status changes to Cancelled and the cancel button disappears; the Order detail screen stays open."
+      },
+      {
+        "id": "order-detail-cancel.consistency",
+        "kind": "func",
+        "target": "#od-cancel .ds-modal__footer",
+        "title": "Cần thống nhất với Sổ lệnh",
+        "titleEn": "Align with the Order book",
+        "text": "Cùng việc huỷ lệnh nhưng chữ và màu nút đang khác nhau ở hai nơi. Chờ chủ dự án chọn một kiểu.",
+        "textEn": "The same action has different button text and colour in two places. The owner needs to pick one."
+      }
+    ],
+    "order-modify-confirm": [
+      {
+        "id": "order-modify-confirm.info",
+        "kind": "ui",
+        "target": "#om-confirm .ds-kv",
+        "title": "Giá trị mới",
+        "titleEn": "New values",
+        "text": "Giá, khối lượng, loại lệnh và giá trị ước tính sau khi sửa. (Kv --lines)",
+        "textEn": "Price, quantity, order type and estimated value after the change. (Kv --lines)"
+      },
+      {
+        "id": "order-modify-confirm.actions",
+        "kind": "ui",
+        "target": "#om-confirm .ds-modal__footer",
+        "title": "Huỷ, Xác nhận sửa",
+        "titleEn": "Cancel, Confirm changes",
+        "text": "Cao 44px. (Button --xl)",
+        "textEn": "44px high. (Button --xl)"
+      },
+      {
+        "id": "order-modify-confirm.send",
+        "kind": "func",
+        "target": "#om-confirm [data-om-ok]",
+        "title": "Gửi yêu cầu sửa",
+        "titleEn": "Send the change",
+        "text": "Xác nhận thì mở hộp thành công. Huỷ thì quay lại, giữ số đang sửa.",
+        "textEn": "Confirming opens the success box. Cancel goes back with the edited values kept."
+      },
+      {
+        "id": "order-modify-confirm.old",
+        "kind": "func",
+        "target": "#om-confirm .ds-kv",
+        "title": "Giá trị cũ (chưa có)",
+        "titleEn": "Old values (missing)",
+        "text": "Hộp chỉ hiện số mới, chưa đặt cạnh số cũ để so sánh. Cần chủ dự án chốt có cần không.",
+        "textEn": "The box shows only the new values, not the old ones for comparison. The owner needs to decide whether to add them."
+      }
+    ],
+    "order-modify-done": [
+      {
+        "id": "order-modify-done.icon",
+        "kind": "ui",
+        "target": "#om-done .ds-modal__icon",
+        "title": "Biểu tượng thành công",
+        "titleEn": "Success icon",
+        "text": "Dấu chọn màu thành công; nền phía sau mờ nhoè. (Order modal --done)",
+        "textEn": "A tick in the success colour; the background is blurred. (Order modal --done)"
+      },
+      {
+        "id": "order-modify-done.text",
+        "kind": "ui",
+        "target": "#om-done [data-ord=\"done\"]",
+        "title": "Nội dung báo",
+        "titleEn": "Message",
+        "text": "Ghi chiều lệnh, mã, khối lượng và giá mới.",
+        "textEn": "States the side, code, new quantity and new price."
+      },
+      {
+        "id": "order-modify-done.next",
+        "kind": "func",
+        "target": "#om-done [data-ds-go]",
+        "title": "Xem sổ lệnh",
+        "titleEn": "View the order book",
+        "text": "Đóng hộp và mở Sổ lệnh. Đây là lối đi duy nhất của hộp này.",
+        "textEn": "Closes the box and opens the Order book. It is the only action in this box."
+      }
+    ],
+    "club-community": [
+      {
+        "id": "club-community.tabs",
+        "kind": "ui",
+        "target": ".ds-tabs--lg > .ds-tablist",
+        "title": "Dải tab",
+        "titleEn": "Tab strip",
+        "text": "Đang chọn Cộng đồng.",
+        "textEn": "Community is selected."
+      },
+      {
+        "id": "club-community.empty",
+        "kind": "ui",
+        "target": ".ds-empty:not([hidden] *)",
+        "title": "Chưa có nội dung",
+        "titleEn": "No content yet",
+        "text": "Tên mục và dòng \"Nội dung đang được hoàn thiện.\". (Empty state)",
+        "textEn": "Section name and the line \"Nội dung đang được hoàn thiện.\" (content in progress). (Empty state)"
+      },
+      {
+        "id": "club-community.pending",
+        "kind": "func",
+        "target": ".ds-empty:not([hidden] *)",
+        "title": "Nội dung Cộng đồng (chưa có)",
+        "titleEn": "Community content (missing)",
+        "text": "Cần chủ dự án chốt: ai được đăng bài, loại bài và cách kiểm duyệt.",
+        "textEn": "The owner needs to settle who can post, the post types and moderation."
+      }
+    ],
+    "club-challenges-all": [
+      {
+        "id": "club-challenges-all.tabs",
+        "kind": "ui",
+        "target": ".ds-chip-tabs--sm > .ds-chip-tabs__list:not([hidden] *)",
+        "title": "Dải tab",
+        "titleEn": "Tab strip",
+        "text": "Đang chọn Tất cả thử thách.",
+        "textEn": "All challenges is selected."
+      },
+      {
+        "id": "club-challenges-all.empty",
+        "kind": "ui",
+        "target": ".ds-empty:not([hidden] *)",
+        "title": "Chưa có nội dung",
+        "titleEn": "No content yet",
+        "text": "Tên mục và dòng \"Nội dung đang được hoàn thiện.\". (Empty state)",
+        "textEn": "Section name and the line \"Nội dung đang được hoàn thiện.\" (content in progress). (Empty state)"
+      },
+      {
+        "id": "club-challenges-all.pending",
+        "kind": "func",
+        "target": ".ds-empty:not([hidden] *)",
+        "title": "Nội dung Tất cả thử thách (chưa có)",
+        "titleEn": "All challenges content (missing)",
+        "text": "Cần chủ dự án chốt: danh sách thử thách, thời gian và cách cộng kết quả các thử thách.",
+        "textEn": "The owner needs to settle the challenge list, dates and how results are combined."
+      }
+    ],
+    "club-challenge": [
+      {
+        "id": "club-challenge.tabs",
+        "kind": "ui",
+        "target": ".ds-chip-tabs--sm > .ds-chip-tabs__list:not([hidden] *)",
+        "title": "Dải tab",
+        "titleEn": "Tab strip",
+        "text": "Đang chọn Thử thách.",
+        "textEn": "Challenge is selected."
+      },
+      {
+        "id": "club-challenge.empty",
+        "kind": "ui",
+        "target": ".ds-empty:not([hidden] *)",
+        "title": "Chưa có nội dung",
+        "titleEn": "No content yet",
+        "text": "Tên mục và dòng \"Nội dung đang được hoàn thiện.\". (Empty state)",
+        "textEn": "Section name and the line \"Nội dung đang được hoàn thiện.\" (content in progress). (Empty state)"
+      },
+      {
+        "id": "club-challenge.pending",
+        "kind": "func",
+        "target": ".ds-empty:not([hidden] *)",
+        "title": "Nội dung Thử thách (chưa có)",
+        "titleEn": "Challenge content (missing)",
+        "text": "Cần chủ dự án chốt: chọn một thử thách thế nào, điều kiện tham gia và giải thưởng.",
+        "textEn": "The owner needs to settle how a challenge is chosen, who can join and the prizes."
+      }
+    ],
+    "club-agents": [
+      {
+        "id": "club-agents.tabs",
+        "kind": "ui",
+        "target": ".ds-tabs--lg > .ds-tablist",
+        "title": "Dải tab",
+        "titleEn": "Tab strip",
+        "text": "Đang chọn Tác nhân.",
+        "textEn": "Agents is selected."
+      },
+      {
+        "id": "club-agents.empty",
+        "kind": "ui",
+        "target": ".ds-empty:not([hidden] *)",
+        "title": "Chưa có nội dung",
+        "titleEn": "No content yet",
+        "text": "Tên mục và dòng \"Nội dung đang được hoàn thiện.\". (Empty state)",
+        "textEn": "Section name and the line \"Nội dung đang được hoàn thiện.\" (content in progress). (Empty state)"
+      },
+      {
+        "id": "club-agents.pending",
+        "kind": "func",
+        "target": ".ds-empty:not([hidden] *)",
+        "title": "Nội dung Tác nhân (chưa có)",
+        "titleEn": "Agents content (missing)",
+        "text": "Cần chủ dự án chốt: danh sách tác nhân, thông tin mỗi tác nhân và cách theo dõi.",
+        "textEn": "The owner needs to settle the agent list, what each shows and how to follow one."
+      }
+    ],
+    "post-detail-more": [
+      {
+        "id": "post-detail-more.menu",
+        "kind": "ui",
+        "target": "#pd-more .ds-menu",
+        "title": "4 lựa chọn",
+        "titleEn": "Four options",
+        "text": "Sao chép liên kết, Chia sẻ, Tắt thông báo, Báo cáo; mỗi dòng có icon. (Offcanvas --bottom, Menu)",
+        "textEn": "Copy link, Share, Mute, Report; each row has an icon. (Offcanvas --bottom, Menu)"
+      },
+      {
+        "id": "post-detail-more.title",
+        "kind": "ui",
+        "target": "#pd-more .ds-modal__title",
+        "title": "Tên người đăng",
+        "titleEn": "Author name",
+        "text": "Tiêu đề bảng là tên người đăng bài.",
+        "textEn": "The sheet title is the author of the post."
+      },
+      {
+        "id": "post-detail-more.actions",
+        "kind": "func",
+        "target": "#pd-more .ds-menu",
+        "title": "Hành động (chưa có)",
+        "titleEn": "Actions (missing)",
+        "text": "Bản mẫu bấm dòng nào cũng chỉ đóng bảng. Bản thật cần phản hồi sau mỗi việc, ví dụ báo đã sao chép.",
+        "textEn": "In the prototype every row just closes the sheet. The real app needs feedback for each action, such as a copied message."
+      },
+      {
+        "id": "post-detail-more.report",
+        "kind": "func",
+        "target": "#pd-more .ds-menu__item:last-child",
+        "title": "Báo cáo bài đăng (cần chốt)",
+        "titleEn": "Report a post (to settle)",
+        "text": "Cần chủ dự án chốt danh sách lý do và nơi xử lý báo cáo.",
+        "textEn": "The owner needs to settle the list of reasons and who handles reports."
+      }
+    ],
+    "asset-account": [
+      {
+        "id": "asset-account.menu",
+        "kind": "ui",
+        "target": "[data-ds-acct-menu] [role=\"menu\"]",
+        "title": "Danh sách tiểu khoản",
+        "titleEn": "Sub-account list",
+        "text": "Xổ từ thanh đầu, rộng hết màn; nền phía sau mờ đi. Mỗi dòng có số tiểu khoản và loại. (Dropdown, Acctsel)",
+        "textEn": "Drops from the app bar at full width; the background dims. Each row shows the sub-account number and type. (Dropdown, Acctsel)"
+      },
+      {
+        "id": "asset-account.current",
+        "kind": "ui",
+        "target": "[data-ds-acct-menu] [role=\"menu\"] [aria-checked=\"true\"]",
+        "title": "Tiểu khoản đang chọn",
+        "titleEn": "Current sub-account",
+        "text": "Có dấu chọn bên phải; màn này mở sẵn tiểu khoản 02, ký quỹ.",
+        "textEn": "Marked with a tick on the right; this screen opens on sub-account 02, ký quỹ."
+      },
+      {
+        "id": "asset-account.virtual",
+        "kind": "ui",
+        "target": "[data-ds-acct-menu] [role=\"menu\"] .ds-menu__label",
+        "title": "Nhóm Tài khoản ảo",
+        "titleEn": "Virtual account group",
+        "text": "Tách riêng dưới một đường kẻ; tiền ảo do Paave cấp.",
+        "textEn": "Separated by a divider; virtual money is provided by Paave."
+      },
+      {
+        "id": "asset-account.choose",
+        "kind": "func",
+        "target": "[data-ds-acct-menu] [role=\"menu\"]",
+        "title": "Đổi tiểu khoản",
+        "titleEn": "Switch sub-account",
+        "text": "Chọn xong thì danh sách đóng, thanh đầu đổi số và loại tiểu khoản. Bấm nền mờ để đóng mà không đổi.",
+        "textEn": "Choosing closes the list and updates the number and type in the app bar. Tap the dimmed background to close without changing."
+      },
+      {
+        "id": "asset-account.data",
+        "kind": "func",
+        "target": "[data-ds-acct-menu] .ds-acctsel",
+        "title": "Đổi số liệu theo tiểu khoản (chưa có)",
+        "titleEn": "Data per sub-account (missing)",
+        "text": "Bản mẫu chỉ đổi tên trên thanh đầu. Bản thật cần tải lại số dư, lệnh và danh mục của tiểu khoản vừa chọn.",
+        "textEn": "The prototype only changes the app bar label. The real app must reload the balance, orders and holdings of the chosen sub-account."
+      }
+    ],
+    "asset-statement-vsd": [
+      {
+        "id": "asset-statement-vsd.source",
+        "kind": "ui",
+        "target": ".ds-tabs--pill > .ds-tablist:not([hidden] *)",
+        "title": "Nguồn tiền",
+        "titleEn": "Cash source",
+        "text": "Đang chọn Tiền tại VSD. Cao 36px. (Tab viên --fill)",
+        "textEn": "Cash at VSD is selected. 36px high. (Pill tab --fill)"
+      },
+      {
+        "id": "asset-statement-vsd.range",
+        "kind": "ui",
+        "target": ".ds-asset-dates:not([hidden] *)",
+        "title": "Khoảng ngày",
+        "titleEn": "Date range",
+        "text": "Riêng cho nguồn này, không dùng chung với Tiền tại công ty. (Datepicker)",
+        "textEn": "Separate for this source, not shared with Cash at the company. (Datepicker)"
+      },
+      {
+        "id": "asset-statement-vsd.balance",
+        "kind": "ui",
+        "target": ".ds-cashsum:not([hidden] *)",
+        "title": "Đầu kỳ, cuối kỳ",
+        "titleEn": "Opening and closing balance",
+        "text": "Số dư tiền tại VSD đầu và cuối khoảng ngày. (Cash summary)",
+        "textEn": "VSD cash balance at the start and end of the range. (Cash summary)"
+      },
+      {
+        "id": "asset-statement-vsd.items",
+        "kind": "func",
+        "target": ".ds-stmt-list:not([hidden] *)",
+        "title": "Giao dịch tại VSD",
+        "titleEn": "VSD transactions",
+        "text": "Dữ liệu mẫu có phí lưu ký và cổ tức bằng tiền. Bấm một dòng để mở ghi có, ghi nợ, phí và thuế.",
+        "textEn": "The sample data has custody fees and cash dividends. Tap a row for credit, debit, fee and tax."
+      },
+      {
+        "id": "asset-statement-vsd.filter",
+        "kind": "func",
+        "target": ".ds-asset-dates:not([hidden] *)",
+        "title": "Lọc theo ngày (chưa có)",
+        "titleEn": "Date filter (missing)",
+        "text": "Ô ngày chọn được nhưng số liệu bản mẫu chưa đổi theo.",
+        "textEn": "Dates can be picked but the sample figures do not change yet."
+      }
+    ],
+    "asset-pnl-date": [
+      {
+        "id": "asset-pnl-date.month",
+        "kind": "ui",
+        "target": "#ds-dp .ds-datepicker__nav",
+        "title": "Thanh tháng",
+        "titleEn": "Month bar",
+        "text": "Mũi tên đổi tháng; bấm tên tháng để chọn nhanh tháng và năm. (Datepicker)",
+        "textEn": "Arrows change the month; tap the month name to jump to a month and year. (Datepicker)"
+      },
+      {
+        "id": "asset-pnl-date.days",
+        "kind": "ui",
+        "target": "#ds-dp .ds-datepicker__grid",
+        "title": "Lưới ngày",
+        "titleEn": "Day grid",
+        "text": "Tuần bắt đầu từ thứ Hai, chủ nhật chữ đỏ. Ngày đang chọn tô đặc, hôm nay có viền.",
+        "textEn": "Weeks start on Monday and Sunday is red. The selected day is filled, today is outlined."
+      },
+      {
+        "id": "asset-pnl-date.actions",
+        "kind": "ui",
+        "target": "#ds-dp .ds-modal__footer",
+        "title": "Hôm nay, Huỷ, Chọn",
+        "titleEn": "Today, Cancel, Choose",
+        "text": "Hôm nay chỉ đánh dấu ngày, chưa đóng bảng. (Button)",
+        "textEn": "Today only marks the date and keeps the sheet open. (Button)"
+      },
+      {
+        "id": "asset-pnl-date.apply",
+        "kind": "func",
+        "target": "#ds-dp [data-dp-ok]",
+        "title": "Nhận ngày",
+        "titleEn": "Apply the date",
+        "text": "Bấm Chọn mới đổi ô ngày. Số liệu bản mẫu chưa tính lại theo ngày mới.",
+        "textEn": "The field changes only after Choose. The sample figures are not recalculated yet."
+      },
+      {
+        "id": "asset-pnl-date.limit",
+        "kind": "func",
+        "target": "#ds-dp .ds-datepicker__grid",
+        "title": "Ngày chọn được",
+        "titleEn": "Available dates",
+        "text": "Không chọn được ngày sau hôm nay. Chưa chặn Từ ngày sau Đến ngày; cần chủ dự án chốt.",
+        "textEn": "Dates after today are disabled. A start date after the end date is not blocked yet; the owner needs to decide."
+      }
+    ],
+    "asset-statement-date": [
+      {
+        "id": "asset-statement-date.month",
+        "kind": "ui",
+        "target": "#ds-dp .ds-datepicker__nav",
+        "title": "Thanh tháng",
+        "titleEn": "Month bar",
+        "text": "Mũi tên đổi tháng; bấm tên tháng để chọn nhanh tháng và năm. (Datepicker)",
+        "textEn": "Arrows change the month; tap the month name to jump to a month and year. (Datepicker)"
+      },
+      {
+        "id": "asset-statement-date.days",
+        "kind": "ui",
+        "target": "#ds-dp .ds-datepicker__grid",
+        "title": "Lưới ngày",
+        "titleEn": "Day grid",
+        "text": "Tuần bắt đầu từ thứ Hai, chủ nhật chữ đỏ. Ngày đang chọn tô đặc, hôm nay có viền.",
+        "textEn": "Weeks start on Monday and Sunday is red. The selected day is filled, today is outlined."
+      },
+      {
+        "id": "asset-statement-date.actions",
+        "kind": "ui",
+        "target": "#ds-dp .ds-modal__footer",
+        "title": "Hôm nay, Huỷ, Chọn",
+        "titleEn": "Today, Cancel, Choose",
+        "text": "Hôm nay chỉ đánh dấu ngày, chưa đóng bảng. (Button)",
+        "textEn": "Today only marks the date and keeps the sheet open. (Button)"
+      },
+      {
+        "id": "asset-statement-date.apply",
+        "kind": "func",
+        "target": "#ds-dp [data-dp-ok]",
+        "title": "Nhận ngày",
+        "titleEn": "Apply the date",
+        "text": "Bấm Chọn mới đổi ô ngày. Số liệu bản mẫu chưa tính lại theo ngày mới.",
+        "textEn": "The field changes only after Choose. The sample figures are not recalculated yet."
+      },
+      {
+        "id": "asset-statement-date.limit",
+        "kind": "func",
+        "target": "#ds-dp .ds-datepicker__grid",
+        "title": "Ngày chọn được",
+        "titleEn": "Available dates",
+        "text": "Không chọn được ngày sau hôm nay. Chưa chặn Từ ngày sau Đến ngày; cần chủ dự án chốt.",
+        "textEn": "Dates after today are disabled. A start date after the end date is not blocked yet; the owner needs to decide."
+      }
+    ],
+    "app-settings-language": [
+      {
+        "id": "app-settings-language.option",
+        "kind": "ui",
+        "target": "#lang-sheet .ds-optrow:first-child",
+        "title": "Dòng ngôn ngữ",
+        "titleEn": "Language row",
+        "text": "Cờ và tên ngôn ngữ viết bằng chính ngôn ngữ đó; mục đang chọn có dấu chọn. (Select sheet, Flag)",
+        "textEn": "Flag and the language name in its own language; the current one has a tick. (Select sheet, Flag)"
+      },
+      {
+        "id": "app-settings-language.pick",
+        "kind": "func",
+        "target": "#lang-sheet .ds-optlist",
+        "title": "Đổi ngôn ngữ",
+        "titleEn": "Change language",
+        "text": "Bấm một dòng thì nhận ngay và đóng bảng; ô chọn đổi cờ và tên.",
+        "textEn": "Tapping a row applies it and closes the sheet; the field updates its flag and name."
+      },
+      {
+        "id": "app-settings-language.translate",
+        "kind": "func",
+        "target": "#lang-sheet .ds-optlist",
+        "title": "Dịch giao diện (chưa có)",
+        "titleEn": "Translate the interface (missing)",
+        "text": "Bản mẫu chưa đổi chữ trong ứng dụng. Cần bản dịch cho tiếng Anh, Hàn, Trung.",
+        "textEn": "The prototype does not change the app text. Translations into English, Korean and Chinese are needed."
+      }
     ]
   },
   "flows": [
