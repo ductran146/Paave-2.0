@@ -8,7 +8,7 @@
 // come from shell-core.js, loaded before this file.
 const frame = $('preview');
 // Mục 234: đặc tả + flow + thanh công cụ nổi nằm ở specs.js (nạp sau file này); view.js chỉ báo sự kiện qua specsHook.
-function specsHook(type, arg) { if (window.RS_SPECS) { try { RS_SPECS.hook(type, arg); } catch (e) { console.error('[specs]', e); } } }
+function specsHook(type, arg) { if (window.RS_SPECS) { try { RS_SPECS.hook(type, arg); } catch (e) { console.error('[specs]', e); } } if (window.RS_MEASURE) { try { RS_MEASURE.hook(type, arg); } catch (e) { console.error('[measure]', e); } } }
 // ---- Prototype 1 file (REVIEW_MANIFEST + ?embed=1) — xem docs/review-manifest-contract.md ----
 // EMBED: màn thật nằm trong iframe con (#fr) bên trong file prototype; mọi thao tác
 // chọn/ghim/định vị phải làm trên iframe con đó, với scale = rect.width / innerWidth.
@@ -608,7 +608,6 @@ function renderBoardView() {
   },
   onThumbReady: t => specsHook('thumb', t),
   onLayout: () => specsHook('board-layout'),
-  badge: p => pageRecords(records, p).filter(c => c.status === 'open').length,
   view: EMBED ? { theme: embedView.theme, lang: embedView.lang } : null,
  });
 }

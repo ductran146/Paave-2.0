@@ -632,3 +632,39 @@ body.rs-comments-open{--rs-r:var(--rs-comments-w,var(--rs-panel-w))}
 }
 /* Mục 247: có số → ngoại lệ ngay sau màn cha, thụt vào */
 .page-section .page-row.edge-child{padding-left:32px}
+/* Mục 249: thanh công cụ cao 32px (viền 1 + đệm 2 + nút 26) */
+.rs-toolbar{height:32px;box-sizing:border-box;padding:2px;border-radius:9px}
+.rs-tb-btn,.rs-tb-more{height:26px;border-radius:6px}
+.rs-tb-btn{width:30px}
+.rs-tb-btn .icon,.rs-tb-btn .icon svg{width:16px;height:16px}
+.rs-tb-more{width:16px}
+.rs-tb-more .icon svg{width:12px;height:12px}
+.rs-tb-sep{height:16px;margin:0 2px}
+.rs-toolbar .view-mode button{width:30px;height:26px;border-radius:6px}
+.rs-toolbar .view-mode .icon,.rs-toolbar .view-mode .icon svg{width:16px;height:16px}
+/* Mục 250: nút mũi tên chọn luồng — icon nằm giữa, nền hover gọn */
+.rs-tb-more{width:16px;height:20px;border-radius:5px;align-self:center}
+.rs-tb-more .icon{width:12px;height:12px;display:inline-flex;align-items:center;justify-content:center}
+.rs-tb-more .icon svg{width:12px;height:12px;display:block}
+/* Mục 252: flow mặc định xám, bấm đường nào đường đó xanh; nút thanh công cụ vuông, có khoảng cách */
+.rs-flow-line{stroke:#9aa1b0;opacity:1}
+.rs-flow-dot{fill:#9aa1b0;opacity:1}
+.rs-flow-hit{fill:none;stroke:transparent;stroke-width:14;pointer-events:stroke;cursor:pointer}
+.rs-flow-edge:hover .rs-flow-line:not(.hot){stroke:#687186}
+.rs-flow-edge:hover .rs-flow-dot:not(.hot){fill:#687186}
+.rs-flow-line.hot{stroke:#3155df;stroke-width:2.5}
+.rs-flow-dot.hot{fill:#3155df}
+.rs-toolbar{gap:4px;padding:2px 3px}
+.rs-tb-btn,.rs-toolbar .view-mode button{width:26px;height:26px}
+.rs-toolbar .view-mode{gap:4px}
+.rs-tb-split{gap:2px}
+.rs-tb-more{width:20px;height:20px}
+.rs-tb-sep{margin:0 2px}
+/* Mục 253: nét flow 1.5px, đầu tam giác đặc theo màu trạng thái */
+.rs-flow-line{stroke-width:1.5;marker-end:url(#rsArrow)}
+.rs-flow-edge:hover .rs-flow-line:not(.hot){marker-end:url(#rsArrowHover)}
+.rs-flow-line.hot{stroke-width:1.5;marker-end:url(#rsArrowHot)}
+/* Mục 256: nút thanh công cụ đang bật nền "đen" theo tông brand (navy rất tối, không dùng #000); tooltip chữ regular 12px */
+.rs-tb-btn[aria-pressed=true]{background:#1a1f36;color:#fff}
+.rs-tb-btn[aria-pressed=true]:hover{background:#2a3150;color:#fff}
+[data-tooltip]::after,.rs-tip{font-size:12px;font-weight:400;line-height:16px}

@@ -11,6 +11,7 @@
  const ST_KEY = 'rs-overlays:' + DIR;
  const ACCENT = '#e4572e';
  const state = { flow: false, ui: false, func: false, flowAll: false, kind: 'ui' };
+ const SVGNS = 'http://www.w3.org/2000/svg';
  try { Object.assign(state, JSON.parse(localStorage.getItem(ST_KEY) || '{}')); } catch {}
  const saveState = () => { try { localStorage.setItem(ST_KEY, JSON.stringify(state)); } catch {} };
  const SPECS_URL = (() => { try { return new URL('review-specs.json', new URL(config.entry, location.href)).href; } catch { return null; } })();
@@ -143,7 +144,6 @@
  // Mục 240: nút Bình luận — panel phải hiện Bình luận hoặc Đặc tả (nút Đặc tả chức năng), không chia tab trong panel.
  const bCom = document.createElement('button'); bCom.type = 'button'; bCom.className = 'rs-tb-btn rs-tb-com';
  bCom.setAttribute('aria-label', 'Bình luận'); bCom.dataset.tooltip = 'Bình luận'; bCom.append(iconEl('comments'));
- const comBadge = node('span', '', 'rs-tb-badge'); comBadge.hidden = true; bCom.append(comBadge);
  bCom.onclick = () => { if (sideShows('comments')) { sidebar(false); } else { setSideTab('comments'); sidebar(true); } syncBar(); };
  bar.append(split, node('span', undefined, 'rs-tb-sep'), bSpec, bCom);
  // Mục 236: công tắc chế độ xem (Từng màn | Theo section) chuyển từ header xuống đầu thanh công cụ — vẫn cố định 1 chỗ ở cả 2 chế độ.
@@ -179,7 +179,6 @@
   [[bFlow, state.flow, hasFlowData()], [bSpec, !!specKind(), data || canEdit()], [bCom, sideShows('comments'), true]].forEach(([b, on, has]) => {
    b.setAttribute('aria-pressed', String(!!on)); b.classList.toggle('rs-tb-empty', !has);
   });
-  const n = parseInt(($('count') || {}).textContent, 10) || 0; comBadge.hidden = !n; comBadge.textContent = n > 99 ? '99+' : String(n);
   positionBar();
  }
  function positionBar() {
@@ -478,14 +477,9 @@
   const card = thumb.closest('.board-card'); if (!card) return;
   const p = thumb._page, scr = thumbScreen(thumb);
   thumb.querySelectorAll('.rs-thumb-mark').forEach(x => x.remove());
-  card.querySelectorAll('.board-spec-badge').forEach(x => x.remove());
   if (scr) thumb._edges = edgesFrom(p.path, scr.doc); else thumb._edges = null;
   if (thumb._edges && thumb._edges.some(e => e.el && !e.target)) boardGoSeen = true;
   const { items } = specsFor(keysFor(p));
-  if (specKind() && items.length) {
-   const b = node('span', String(items.length), 'board-spec-badge'); b.title = items.length + ' mục đặc tả'; b.setAttribute('aria-label', items.length + ' mục đặc tả');
-   const meta = card.querySelector('.board-meta'); if (meta) meta.append(b);
-  }
   const kind = specKind();
   if (kind && scr) {
    const pts = kindItems(items, kind).map(it => {
@@ -509,7 +503,9 @@
   if (!svg) { svg = document.createElementNS(SVGNS, 'svg'); svg.setAttribute('class', 'rs-flow-svg'); svg.setAttribute('aria-hidden', 'true'); bv.append(svg); }
   svg.replaceChildren();
   const defs = document.createElementNS(SVGNS, 'defs');
-  defs.innerHTML = '<marker id="rsArrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1.5L8.5 5L1 8.5" fill="none" stroke="context-stroke" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>';
+  // Mục 253: đầu mũi tên là tam giác đặc bo góc, cỡ cố định (không theo nét); 3 màu theo trạng thái, CSS chọn marker
+  const tri = (id, c) => '<marker id="' + id + '" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M1.6 1.1Q1 .8 1 1.5V8.5Q1 9.2 1.6 8.9L9.1 5.5Q9.8 5 9.1 4.5Z" fill="' + c + '"/></marker>';
+  defs.innerHTML = tri('rsArrow', '#9aa1b0') + tri('rsArrowHover', '#687186') + tri('rsArrowHot', '#3155df');
   svg.append(defs);
   svg.setAttribute('width', bv.scrollWidth); svg.setAttribute('height', bv.scrollHeight);
   const B = bv.getBoundingClientRect(), loc = r => ({ left: r.left - B.left + bv.scrollLeft, top: r.top - B.top + bv.scrollTop, right: r.right - B.left + bv.scrollLeft, bottom: r.bottom - B.top + bv.scrollTop, width: r.width, height: r.height });
@@ -522,7 +518,7 @@
   document.querySelectorAll('#boardView .board-thumb').forEach(t => (t._edges || []).forEach(e => push(t._page.path, e.to, e.el)));
   mergedFlows().forEach(f => push(pagePathFor(f.from), pagePathFor(f.to), null));
   const list = edges.filter(e => state.flowAll || e.from === cur || e.to === cur);
-  const lane = {};
+  const lane = {}, pairN = {}, drawn = [];
   list.forEach(e => {
    const A = boxOf(e.from), Bx = boxOf(e.to); if (!A || !Bx) return;
    let sx, sy;
@@ -536,17 +532,35 @@
    if (sameRow && tr.left > A.r.right && tr.left - A.r.right < 80) { const xm = tr.left - g; pts = [[sx, sy], [xm, sy], [xm, ty], [tr.left - 2, ty]]; }
    else {
     const x1 = A.r.right + g + off, laneY = tr.top - 12 - off, x2 = tr.left - g;
-    pts = [[sx, sy], [x1, sy], [x1, laneY], [x2, laneY], [x2, ty], [tr.left - 2, ty]];
+    // Mục 254: x1 và x2 cùng một khe giữa 2 cột (lệch < 24px) → đi thẳng một đường dọc, bỏ đoạn vòng lên laneY
+    // (trước đây sinh nấc lệch vài px, hoặc móc chữ U khi laneY nằm trên sy).
+    if (Math.abs(x1 - x2) < 24) { const xm = x2 - off; pts = [[sx, sy], [xm, sy], [xm, ty], [tr.left - 2, ty]]; }
+    else pts = [[sx, sy], [x1, sy], [x1, laneY], [x2, laneY], [x2, ty], [tr.left - 2, ty]];
    }
-   const hot = e.from === cur || e.to === cur;
-   const path = document.createElementNS(SVGNS, 'path'); path.setAttribute('d', roundPath(pts, 8));
-   path.setAttribute('class', 'rs-flow-line' + (hot ? ' hot' : '')); path.setAttribute('marker-end', 'url(#rsArrow)');
+   // Mục 252: mặc định xám; bấm vào đường nào thì đường đó xanh (bấm lại hoặc bấm chỗ khác để bỏ chọn)
+   const pk = e.from + '>' + e.to, key = pk + '#' + (pairN[pk] = (pairN[pk] || 0) + 1);
+   const hot = key === flowSel, d = roundPath(pts, 8);
+   const grp = document.createElementNS(SVGNS, 'g'); grp.setAttribute('class', 'rs-flow-edge' + (hot ? ' hot' : '')); grp.dataset.k = key;
+   const hit = document.createElementNS(SVGNS, 'path'); hit.setAttribute('d', d); hit.setAttribute('class', 'rs-flow-hit');
+   const path = document.createElementNS(SVGNS, 'path'); path.setAttribute('d', d);
+   path.setAttribute('class', 'rs-flow-line' + (hot ? ' hot' : ''));
    const dot = document.createElementNS(SVGNS, 'circle'); dot.setAttribute('cx', sx); dot.setAttribute('cy', sy); dot.setAttribute('r', 4.5); dot.setAttribute('class', 'rs-flow-dot' + (hot ? ' hot' : ''));
-   svg.append(path, dot);
+   grp.append(hit, path, dot); drawn.push(grp);
   });
+  drawn.sort((a, b) => a.classList.contains('hot') - b.classList.contains('hot')).forEach(g => svg.append(g)); // đường đang chọn nằm trên cùng
+  if (flowSel && !drawn.some(g => g.dataset.k === flowSel)) flowSel = null;
  }
+ let flowSel = null;
+ document.addEventListener('click', e => {
+  if (!boardMode || !state.flow) return;
+  const g = e.target.closest && e.target.closest('.rs-flow-edge');
+  if (g) { e.preventDefault(); e.stopPropagation(); flowSel = flowSel === g.dataset.k ? null : g.dataset.k; drawFlows(); return; }
+  if (flowSel && e.target.closest && e.target.closest('#boardView')) { flowSel = null; drawFlows(); }
+ }, true);
  function roundPath(pts, r) {
-  const clean = pts.filter((p, i) => i === 0 || Math.abs(p[0] - pts[i - 1][0]) > 0.5 || Math.abs(p[1] - pts[i - 1][1]) > 0.5);
+  const dedup = pts.filter((p, i) => i === 0 || Math.abs(p[0] - pts[i - 1][0]) > 0.5 || Math.abs(p[1] - pts[i - 1][1]) > 0.5);
+  // bỏ điểm giữa nằm thẳng hàng (cùng x hoặc cùng y với 2 điểm kề) để không có góc bo giả
+  const clean = dedup.filter((p, i) => { if (i === 0 || i === dedup.length - 1) return true; const a = dedup[i - 1], c = dedup[i + 1]; return !((Math.abs(a[0] - p[0]) < .5 && Math.abs(c[0] - p[0]) < .5) || (Math.abs(a[1] - p[1]) < .5 && Math.abs(c[1] - p[1]) < .5)); });
   let d = 'M' + clean[0][0] + ' ' + clean[0][1];
   for (let i = 1; i < clean.length - 1; i++) {
    const [px, py] = clean[i - 1], [cx, cy] = clean[i], [nx, ny] = clean[i + 1];

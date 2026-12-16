@@ -25,6 +25,11 @@
       "name": "Tài sản",
       "nameEn": "Assets",
       "no": "5"
+    },
+    {
+      "name": "Guideline",
+      "nameEn": "Guideline",
+      "no": "6"
     }
   ],
   "pages": [
@@ -143,6 +148,18 @@
     {
       "id": "account-manage",
       "no": "5.7"
+    },
+    {
+      "id": "guide-button",
+      "no": "6.1"
+    },
+    {
+      "id": "guide-image",
+      "no": "6.2"
+    },
+    {
+      "id": "guide-logo",
+      "no": "6.3"
     }
   ],
   "retired": {
