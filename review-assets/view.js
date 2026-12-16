@@ -675,11 +675,13 @@ function renderPagesPanel() {
  const en = embedView.lang === 'en';
  const titleOf = p => (en && p.titleEn) ? p.titleEn : p.title;
  // Ngoại lệ: bỏ tiền tố "Tên màn cha · " (đã có màn cha ngay trên / nhóm Ngoại lệ).
+ // Mục 257: trang có parent (có trong danh sách) thụt vào như ngoại lệ, kể cả khi không phải edge.
+ const hasParentRow = p => !!(p.parent && p.parent !== p.path && pages.some(x => x.path === p.parent));
  const edgeTitle = p => { const parent = manifestRow(p.parent), prefix = parent ? titleOf(parent) + ' · ' : '', t = titleOf(p); return prefix && t.startsWith(prefix) ? t.slice(prefix.length) : t; };
  const numbered = hasPageNumbers();
  const makeRow = (p, label) => {
   const row = document.createElement('button'); row.type = 'button';
-  row.className = 'page-row' + (isCurrent(p) ? ' current' : '') + (p.kind === 'edge' ? ' edge' : '') + (numbered && p.kind === 'edge' && p.parent ? ' edge-child' : '');
+  row.className = 'page-row' + (isCurrent(p) ? ' current' : '') + (p.kind === 'edge' ? ' edge' : '') + (hasParentRow(p) && (numbered || p.kind !== 'edge') ? ' edge-child' : '');
   const name = node('span'); const lab = node('strong', label); name.append(iconEl(p.kind === 'edge' ? 'pageAlert' : 'pageDoc'), lab); row.addEventListener('mouseenter', () => showRowTip(row, lab)); row.addEventListener('mouseleave', hideRowTip);
   row.append(name);
   if (myRole) { const count = isOwner ? openCount(p) : pageRecords(records, p).length; row.append(node('span', String(count), 'page-badge')); }
@@ -708,8 +710,13 @@ function renderPagesPanel() {
    const body = node('div', undefined, 'page-section-body');
    if (numbered) {
     // Mục 247: có số → giữ thứ tự số, ngoại lệ nằm ngay sau màn cha (thụt vào), không gom nhóm "Ngoại lệ".
-    members.forEach(p => body.append(makeRow(p, pageLabel(p, p.kind === 'edge' ? edgeTitle(p) : titleOf(p)))));
-   } else normal.forEach(p => body.append(makeRow(p, titleOf(p))));
+    members.forEach(p => body.append(makeRow(p, pageLabel(p, p.kind === 'edge' || hasParentRow(p) ? edgeTitle(p) : titleOf(p)))));
+   } else {
+    // Không có số: trang con (có parent, không phải edge) đứng ngay sau trang cha trong nhóm.
+    const tops = normal.filter(p => !hasParentRow(p) || !normal.some(x => x.path === p.parent)), placed = new Set();
+    const add = p => { if (placed.has(p.path)) return; placed.add(p.path); body.append(makeRow(p, hasParentRow(p) ? edgeTitle(p) : titleOf(p))); normal.filter(c => c.parent === p.path && c.path !== p.path).forEach(add); };
+    tops.forEach(add); normal.forEach(add);
+   }
    if (edges.length && !numbered) {
     const exOpen = !!panelExOpen[g];
     const ex = node('div', undefined, 'page-ex' + (exOpen ? ' open' : ''));
