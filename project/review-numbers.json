@@ -66,12 +66,68 @@
       "no": "2.1.1"
     },
     {
+      "id": "market-foreign",
+      "no": "2.1.2"
+    },
+    {
+      "id": "market-proprietary",
+      "no": "2.1.3"
+    },
+    {
+      "id": "market-liquidity",
+      "no": "2.1.4"
+    },
+    {
+      "id": "market-board",
+      "no": "2.1.5"
+    },
+    {
+      "id": "market-portfolio",
+      "no": "2.1.6"
+    },
+    {
+      "id": "market-watchlist",
+      "no": "2.1.7"
+    },
+    {
+      "id": "market-top",
+      "no": "2.1.8"
+    },
+    {
+      "id": "market-themes",
+      "no": "2.1.9"
+    },
+    {
+      "id": "market-indices",
+      "no": "2.1.10"
+    },
+    {
       "id": "stock-detail",
       "no": "2.2"
     },
     {
       "id": "edge:events-empty",
       "no": "2.2.1"
+    },
+    {
+      "id": "stock-news",
+      "no": "2.2.2"
+    },
+    {
+      "id": "stock-events",
+      "no": "2.2.3"
+    },
+    {
+      "id": "stock-financials",
+      "no": "2.2.4"
+    },
+    {
+      "id": "stock-company",
+      "no": "2.2.5"
+    },
+    {
+      "id": "stock-technical",
+      "no": "2.2.6"
     },
     {
       "id": "index-detail",
@@ -84,6 +140,10 @@
     {
       "id": "trade",
       "no": "3.1"
+    },
+    {
+      "id": "trade-lite",
+      "no": "3.1.1"
     },
     {
       "id": "orderbook",
@@ -100,6 +160,10 @@
     {
       "id": "edge:orderhist-empty",
       "no": "3.2.3"
+    },
+    {
+      "id": "orderbook-history",
+      "no": "3.2.4"
     },
     {
       "id": "order-detail",
@@ -124,6 +188,18 @@
     {
       "id": "asset",
       "no": "5.1"
+    },
+    {
+      "id": "asset-portfolio",
+      "no": "5.1.1"
+    },
+    {
+      "id": "asset-pnl",
+      "no": "5.1.2"
+    },
+    {
+      "id": "asset-statement",
+      "no": "5.1.3"
     },
     {
       "id": "more",
